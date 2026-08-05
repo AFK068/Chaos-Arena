@@ -22,6 +22,49 @@ namespace ChaosArena.Platform.Tests
             Assert.That(value.Y, Is.EqualTo(0f));
         }
 
+        [TestCase(130f, 130f, 130f, 130f)] // bottom-left pivot
+        [TestCase(-130f, 130f, -130f, 130f)] // bottom-right pivot
+        public void NormalizeStickLocalPoint_VisualCenterIsNeutralForEitherBottomPivot(
+            float localX, float localY, float centerX, float centerY)
+        {
+            var value = MobileControlMath.NormalizeStickLocalPoint(localX, localY, centerX, centerY, 130f);
+
+            Assert.That(value.X, Is.EqualTo(0f));
+            Assert.That(value.Y, Is.EqualTo(0f));
+        }
+
+        [TestCase(130f, 0f, 130f)] // bottom-left pivot: visual bottom edge
+        [TestCase(-130f, 0f, -130f)] // bottom-right pivot: visual bottom edge
+        public void NormalizeStickLocalPoint_BottomEdgeIsFullDownForEitherBottomPivot(
+            float localX, float localY, float centerX)
+        {
+            var value = MobileControlMath.NormalizeStickLocalPoint(localX, localY, centerX, 130f, 130f);
+
+            Assert.That(value.X, Is.EqualTo(0f));
+            Assert.That(value.Y, Is.EqualTo(-1f));
+        }
+
+        [Test]
+        public void NormalizeStickLocalPoint_UsesCenteredHalfTravelAndClampsDiagonal()
+        {
+            var halfDown = MobileControlMath.NormalizeStickLocalPoint(130f, 65f, 130f, 130f, 130f);
+            var diagonal = MobileControlMath.NormalizeStickLocalPoint(260f, 260f, 130f, 130f, 130f);
+
+            Assert.That(halfDown.X, Is.EqualTo(0f));
+            Assert.That(halfDown.Y, Is.EqualTo(-0.5f));
+            Assert.That(diagonal.X, Is.EqualTo(0.70710677f).Within(0.0001f));
+            Assert.That(diagonal.Y, Is.EqualTo(0.70710677f).Within(0.0001f));
+        }
+
+        [Test]
+        public void NormalizeStickLocalPoint_RejectsZeroRadius()
+        {
+            var value = MobileControlMath.NormalizeStickLocalPoint(100f, 100f, 0f, 0f, 0f);
+
+            Assert.That(value.X, Is.EqualTo(0f));
+            Assert.That(value.Y, Is.EqualTo(0f));
+        }
+
         [Test]
         public void ToAnchors_ConvertsNotchedLandscapeSafeArea()
         {

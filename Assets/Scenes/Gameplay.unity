@@ -344,12 +344,15 @@ MonoBehaviour:
   - {fileID: -2529445605319588213, guid: 37efca4911b954f9086d852055a37055, type: 3}
   playerSize: {x: 100, y: 100}
   fps: 8
-  moveSpeed: 800
-  spacing: 160
+  runDuration: 1.4
+  travelWidthFraction: 0.56
+  labelHoldDuration: 0.4
+  legacyMoveSpeed: 800
+  spacing: 334
   font: {fileID: 11400000, guid: 6737c4ba58f3d4255a3168249cd54a82, type: 2}
   textColor: {r: 1, g: 1, b: 1, a: 1}
-  fontSize: 36
-  fadeDuration: 0.3
+  fontSize: 52
+  fadeDuration: 0.15
 --- !u!4 &240938932
 Transform:
   m_ObjectHideFlags: 0
@@ -2380,6 +2383,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5efca691b754c80b1d6a2f2d53b4100, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::MobileControlsController
+  buttonFrame: {fileID: 649223268058989734, guid: 3b0abc9aa0ff44d56a117eb089344871, type: 3}
+  pauseGlyph: {fileID: 21300000, guid: a4b7f7c8d99b4915ae6f21c4a2b55ef4, type: 3}
 --- !u!1001 &1869167586
 PrefabInstance:
   m_ObjectHideFlags: 0

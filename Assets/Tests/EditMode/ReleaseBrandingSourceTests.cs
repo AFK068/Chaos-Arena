@@ -38,6 +38,11 @@ namespace ChaosArena.Platform.Tests
             var source = File.ReadAllText(TemplatePath);
 
             Assert.That(source, Does.Contain("viewport-fit=cover"));
+            Assert.That(source, Does.Contain("100dvh"));
+            Assert.That(source, Does.Contain("aspect-ratio: 16 / 9"));
+            Assert.That(source, Does.Contain("inset: 0"));
+            Assert.That(source, Does.Not.Contain("window.visualViewport"));
+            Assert.That(source, Does.Not.Contain("syncGameViewport"));
             Assert.That(source, Does.Contain("touch-action: none"));
             Assert.That(source, Does.Contain("TemplateData/favicon.png"));
             Assert.That(source, Does.Contain("createUnityInstance"));

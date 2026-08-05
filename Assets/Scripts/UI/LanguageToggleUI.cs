@@ -9,7 +9,10 @@ public sealed class LanguageToggleUI : MonoBehaviour
     private void OnEnable()
     {
         if (LocalizationService.Instance != null)
+        {
             LocalizationService.Instance.LanguageChanged += OnLanguageChanged;
+            LocalizationService.Instance.LanguageModeChanged += RefreshLabel;
+        }
 
         RefreshLabel();
     }
@@ -17,7 +20,10 @@ public sealed class LanguageToggleUI : MonoBehaviour
     private void OnDisable()
     {
         if (LocalizationService.Instance != null)
+        {
             LocalizationService.Instance.LanguageChanged -= OnLanguageChanged;
+            LocalizationService.Instance.LanguageModeChanged -= RefreshLabel;
+        }
     }
 
     public void ToggleLanguage()
@@ -25,8 +31,13 @@ public sealed class LanguageToggleUI : MonoBehaviour
         if (LocalizationService.Instance == null)
             return;
 
-        LocalizationService.Instance.SetManualLanguage(
-            LocalizationLanguagePolicy.NextManualLanguage(LocalizationService.Instance.CurrentLanguage));
+        var service = LocalizationService.Instance;
+        var nextManualLanguage = LocalizationLanguagePolicy.NextLanguageMode(
+            service.UsesManualLanguage, service.CurrentLanguage);
+        if (nextManualLanguage == null)
+            service.UsePlatformLanguage();
+        else
+            service.SetManualLanguage(nextManualLanguage);
     }
 
     public void UseRussian() => LocalizationService.Instance?.UseRussian();
@@ -42,11 +53,15 @@ public sealed class LanguageToggleUI : MonoBehaviour
         if (label == null)
             return;
 
-        label.text = LocalizationService.Instance?.CurrentLanguage switch
+        var service = LocalizationService.Instance;
+        var languageCode = service?.CurrentLanguage switch
         {
             LocalizationLanguagePolicy.Russian => "RU",
             LocalizationLanguagePolicy.Turkish => "TR",
             _ => "EN"
         };
+        label.text = service != null && !service.UsesManualLanguage
+            ? $"AUTO · {languageCode}"
+            : languageCode;
     }
 }

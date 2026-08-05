@@ -10,13 +10,22 @@ using UnityEngine.UI;
 /// </summary>
 public sealed class MobileControlsController : MonoBehaviour
 {
-    // At 844x390 (a compact landscape WebGL viewport), CanvasScaler's 0.5
-    // match yields ~0.40. These become ~104px sticks and ~57px buttons.
+    // The WebGL template letterboxes to 16:9. At 844x390 the resulting
+    // CanvasScaler factor is ~0.36, producing a ~94px stick and 49px actions.
     private const float ControlSize = 260f;
-    private const float ButtonSize = 144f;
-    private const float PauseButtonSize = 112f;
-    private const float EdgePadding = 20f;
-    private const float ClusterGap = 12f;
+    private const float ActionButtonWidth = 250f;
+    // At the smallest supported landscape viewport (844x390) a 136-unit
+    // target renders just over 48 physical pixels after 16:9 containment.
+    private const float ActionButtonHeight = 136f;
+    private const float PauseButtonSize = 96f;
+    private const float MinimumTouchTargetSize = 136f;
+    private const float HorizontalEdgePadding = 28f;
+    private const float BottomEdgePadding = 56f;
+    private const float ControlGap = 18f;
+
+    [Header("Visuals")]
+    [SerializeField] private Sprite buttonFrame;
+    [SerializeField] private Sprite pauseGlyph;
 
     private PlayerMovement _movement;
     private PlayerShoot _shoot;
@@ -31,9 +40,11 @@ public sealed class MobileControlsController : MonoBehaviour
     private bool _landscapeGameplayActive;
     private bool _landscapeVisibilityInitialized;
     private MobileHand _hand;
-    private TextMeshProUGUI _handLabel;
+    private RectTransform _moveStickRect;
+    private RectTransform _dashButtonRect;
+    private RectTransform _interactButtonRect;
+    private RectTransform _pauseButtonRect;
     private readonly List<MobileLabel> _localizedLabels = new();
-    private readonly List<MobileControlPlacement> _handPlacements = new();
 
     private void Awake()
     {
@@ -108,56 +119,41 @@ public sealed class MobileControlsController : MonoBehaviour
         _safeAreaRoot = CreateRect("SafeArea", _overlay.transform);
         Stretch(_safeAreaRoot);
 
-        var moveStick = CreateStick("MoveStick", new Vector2(EdgePadding, EdgePadding));
+        var moveStick = CreateStick("MoveStick");
         moveStick.ValueChanged += value => _movement?.SetMoveInput(value);
 
-        CreateButton("DashButton", LocalizationCatalog.MobileDash,
-            new Vector2(EdgePadding + ControlSize + ClusterGap, EdgePadding), () => _movement?.TryMobileDash());
-        CreateButton("InteractButton", LocalizationCatalog.MobileInteract,
-            new Vector2(EdgePadding + ControlSize + ClusterGap, EdgePadding + ButtonSize + ClusterGap),
-            () => _interactor?.TryInteract());
-        CreateButton("PauseButton", "II",
-            new Vector2(EdgePadding + ControlSize + ClusterGap + 16f, EdgePadding + (ButtonSize + ClusterGap) * 2f),
-            () => _pauseMenu?.Toggle(), PauseButtonSize);
-        var handButton = CreateButton("HandSelector", GetHandLocalizationKey(),
-            new Vector2(EdgePadding + ControlSize - PauseButtonSize, EdgePadding + (ButtonSize + ClusterGap) * 2f),
-            ToggleHand, PauseButtonSize);
-        _handLabel = handButton.GetComponentInChildren<TextMeshProUGUI>();
+        _dashButtonRect = CreateButton("DashButton", LocalizationCatalog.MobileDash,
+            new Vector2(ActionButtonWidth, ActionButtonHeight), () => _movement?.TryMobileDash(), MobileButtonStyle.Action);
+        _interactButtonRect = CreateButton("InteractButton", LocalizationCatalog.MobileInteract,
+            new Vector2(ActionButtonWidth, ActionButtonHeight), () => _interactor?.TryInteract(), MobileButtonStyle.Action);
+        _pauseButtonRect = CreatePauseButton();
         ApplyHandLayout();
     }
 
-    private MobileTouchStick CreateStick(string name, Vector2 clusterPosition)
+    private MobileTouchStick CreateStick(string name)
     {
-        var baseRect = CreateRect(name, _safeAreaRoot);
-        RegisterHandPlacement(baseRect, clusterPosition);
-        baseRect.sizeDelta = Vector2.one * ControlSize;
-        var image = baseRect.gameObject.AddComponent<Image>();
-        image.color = new Color(0.08f, 0.12f, 0.2f, 0.62f);
+        _moveStickRect = CreateRect(name, _safeAreaRoot);
+        _moveStickRect.sizeDelta = Vector2.one * ControlSize;
+        var image = _moveStickRect.gameObject.AddComponent<Image>();
+        ApplyPixelFrame(image, new Color(1f, 1f, 1f, 0.78f));
 
-        var knob = CreateRect("Knob", baseRect);
+        var knob = CreateRect("Knob", _moveStickRect);
         knob.anchorMin = knob.anchorMax = new Vector2(0.5f, 0.5f);
         knob.sizeDelta = Vector2.one * (ControlSize * 0.42f);
         var knobImage = knob.gameObject.AddComponent<Image>();
-        knobImage.color = new Color(0.55f, 0.82f, 1f, 0.84f);
+        ApplyPixelFrame(knobImage, new Color(0.92f, 0.52f, 0.56f, 0.96f));
         knobImage.raycastTarget = false;
 
-        var stick = baseRect.gameObject.AddComponent<MobileTouchStick>();
+        var stick = _moveStickRect.gameObject.AddComponent<MobileTouchStick>();
         stick.Initialize(knob);
         return stick;
     }
 
-    private RectTransform CreateButton(string name, string localizationKey, Vector2 clusterPosition,
-        UnityEngine.Events.UnityAction action, float size = ButtonSize)
+    private RectTransform CreateButton(string name, string localizationKey, Vector2 size,
+        UnityEngine.Events.UnityAction action, MobileButtonStyle style)
     {
-        var buttonRect = CreateRect(name, _safeAreaRoot);
-        RegisterHandPlacement(buttonRect, clusterPosition);
-        buttonRect.sizeDelta = Vector2.one * size;
-
-        var image = buttonRect.gameObject.AddComponent<Image>();
-        image.color = new Color(0.13f, 0.23f, 0.38f, 0.86f);
-        var button = buttonRect.gameObject.AddComponent<Button>();
-        button.targetGraphic = image;
-        button.onClick.AddListener(action);
+        var isUtility = style == MobileButtonStyle.Utility;
+        var buttonRect = CreateButtonFrame(name, size, action, isUtility);
 
         var textRect = CreateRect("Label", buttonRect);
         Stretch(textRect);
@@ -166,12 +162,75 @@ public sealed class MobileControlsController : MonoBehaviour
         text.alignment = TextAlignmentOptions.Center;
         text.font = Resources.Load<TMP_FontAsset>("Fonts & Materials/Press Start 2P Font");
         text.enableAutoSizing = true;
-        text.fontSizeMin = 10f;
-        text.fontSizeMax = localizationKey == "II" ? 26f : 18f;
-        text.color = Color.white;
+        text.margin = isUtility
+            ? new Vector4(18f, 14f, 18f, 14f)
+            : new Vector4(28f, 16f, 28f, 16f);
+        text.fontSizeMin = isUtility ? 14f : 16f;
+        text.fontSizeMax = isUtility ? 26f : 32f;
+        text.overflowMode = TextOverflowModes.Ellipsis;
+        text.color = new Color(0.88f, 0.84f, 0.84f, 1f);
         text.raycastTarget = false;
         _localizedLabels.Add(new MobileLabel(text, localizationKey));
         return buttonRect;
+    }
+
+    private RectTransform CreatePauseButton()
+    {
+        var buttonRect = CreateButtonFrame("PauseButton", Vector2.one * PauseButtonSize,
+            () => _pauseMenu?.Toggle(), true);
+        var glyphRect = CreateRect("PauseGlyph", buttonRect);
+        Stretch(glyphRect);
+        glyphRect.offsetMin = Vector2.one * 22f;
+        glyphRect.offsetMax = Vector2.one * -22f;
+
+        var glyphImage = glyphRect.gameObject.AddComponent<Image>();
+        glyphImage.sprite = pauseGlyph;
+        glyphImage.preserveAspect = true;
+        glyphImage.raycastTarget = false;
+        return buttonRect;
+    }
+
+    private RectTransform CreateButtonFrame(string name, Vector2 size,
+        UnityEngine.Events.UnityAction action, bool isUtility)
+    {
+        var buttonRect = CreateRect(name, _safeAreaRoot);
+        buttonRect.sizeDelta = size;
+
+        var image = buttonRect.gameObject.AddComponent<Image>();
+        ApplyPixelFrame(image, isUtility ? new Color(1f, 1f, 1f, 0.74f) : Color.white);
+        var hitPadding = MobileControlMath.GetRaycastPaddingForMinimumTarget(
+            Mathf.Min(size.x, size.y), MinimumTouchTargetSize);
+        image.raycastPadding = Vector4.one * hitPadding;
+        var button = buttonRect.gameObject.AddComponent<Button>();
+        button.targetGraphic = image;
+        button.colors = CreateButtonColors(isUtility);
+        button.onClick.AddListener(action);
+        return buttonRect;
+    }
+
+    private static ColorBlock CreateButtonColors(bool isUtility)
+    {
+        return new ColorBlock
+        {
+            normalColor = isUtility ? new Color(1f, 1f, 1f, 0.74f) : Color.white,
+            highlightedColor = isUtility ? new Color(1f, 0.85f, 0.69f, 0.9f) : new Color(1f, 0.85f, 0.69f, 1f),
+            pressedColor = isUtility ? new Color(0.63f, 0.31f, 0.31f, 0.96f) : new Color(0.63f, 0.31f, 0.31f, 1f),
+            selectedColor = isUtility ? new Color(1f, 1f, 1f, 0.78f) : Color.white,
+            disabledColor = new Color(0.53f, 0.53f, 0.53f, 0.5f),
+            colorMultiplier = 1f,
+            fadeDuration = 0.08f
+        };
+    }
+
+    private void ApplyPixelFrame(Image image, Color color)
+    {
+        image.color = color;
+        if (buttonFrame == null)
+            return;
+
+        image.sprite = buttonFrame;
+        image.type = Image.Type.Sliced;
+        image.pixelsPerUnitMultiplier = 4f;
     }
 
     private void RefreshSafeArea()
@@ -186,22 +245,42 @@ public sealed class MobileControlsController : MonoBehaviour
         _safeAreaRoot.offsetMax = Vector2.zero;
     }
 
-    private void RegisterHandPlacement(RectTransform rect, Vector2 clusterPosition)
-    {
-        _handPlacements.Add(new MobileControlPlacement(rect, clusterPosition));
-    }
-
     private void ApplyHandLayout()
     {
-        var placement = MobileControlMath.GetHandPlacement(_hand);
-        foreach (var control in _handPlacements)
-        {
-            control.Rect.anchorMin = new Vector2(placement.AnchorX, 0f);
-            control.Rect.anchorMax = new Vector2(placement.AnchorX, 0f);
-            control.Rect.pivot = new Vector2(placement.AnchorX, 0f);
-            control.Rect.anchoredPosition = new Vector2(control.ClusterPosition.x * placement.HorizontalSign,
-                control.ClusterPosition.y);
-        }
+        var movementSide = MobileControlMath.GetHandPlacement(_hand);
+        var interactionHand = MobileControlMath.GetOppositeHand(_hand);
+        var interactionSide = MobileControlMath.GetHandPlacement(interactionHand);
+
+        PlaceBottomControl(_moveStickRect, movementSide, new Vector2(HorizontalEdgePadding, BottomEdgePadding));
+        PlaceBottomControl(_dashButtonRect, interactionSide,
+            new Vector2(HorizontalEdgePadding, BottomEdgePadding));
+        PlaceBottomControl(_interactButtonRect, interactionSide, new Vector2(HorizontalEdgePadding,
+            MobileControlMath.GetStackedControlOffsetY(BottomEdgePadding, ActionButtonHeight, ControlGap)));
+
+        // The safe-area left-middle remains clear of the status HUD, minimap,
+        // first-room tutorial and the bottom control clusters in both hand modes.
+        PlaceLeftMiddle(_pauseButtonRect);
+    }
+
+    private static void PlaceBottomControl(RectTransform rect, MobileHandPlacement placement, Vector2 offset)
+    {
+        if (rect == null)
+            return;
+
+        rect.anchorMin = rect.anchorMax = new Vector2(placement.AnchorX, 0f);
+        rect.pivot = new Vector2(placement.AnchorX, 0f);
+        rect.anchoredPosition = new Vector2(offset.x * placement.HorizontalSign, offset.y);
+    }
+
+    private static void PlaceLeftMiddle(RectTransform rect)
+    {
+        if (rect == null)
+            return;
+
+        var placement = MobileControlMath.GetLeftMiddlePlacement(HorizontalEdgePadding);
+        rect.anchorMin = rect.anchorMax = new Vector2(placement.AnchorX, placement.AnchorY);
+        rect.pivot = new Vector2(placement.AnchorX, placement.AnchorY);
+        rect.anchoredPosition = new Vector2(placement.PositionX, placement.PositionY);
     }
 
     private void UpdateLandscapeVisibility()
@@ -221,6 +300,11 @@ public sealed class MobileControlsController : MonoBehaviour
     private void OnPauseOverlayVisibilityChanged(bool isOpen)
     {
         _pauseOverlayOpen = isOpen;
+        if (!isOpen)
+        {
+            _hand = MobileHandPreference.Load(new PlayerPrefsMobileHandStore());
+            ApplyHandLayout();
+        }
         UpdateLandscapeVisibility();
     }
 
@@ -228,22 +312,7 @@ public sealed class MobileControlsController : MonoBehaviour
     {
         foreach (var label in _localizedLabels)
             label.Text.text = LocalizationService.GetText(label.Key);
-        if (_handLabel != null)
-            _handLabel.text = LocalizationService.GetText(GetHandLocalizationKey());
     }
-
-    private void ToggleHand()
-    {
-        _hand = MobileHandPreference.Toggle(new PlayerPrefsMobileHandStore());
-        PlayerPrefs.Save();
-        ApplyHandLayout();
-        if (_handLabel != null)
-            _handLabel.text = LocalizationService.GetText(GetHandLocalizationKey());
-    }
-
-    private string GetHandLocalizationKey() => _hand == MobileHand.Left
-        ? LocalizationCatalog.MobileHandLeft
-        : LocalizationCatalog.MobileHandRight;
 
     private void ClearMobileGameplayInput()
     {
@@ -280,16 +349,10 @@ public sealed class MobileControlsController : MonoBehaviour
         public string Key { get; }
     }
 
-    private readonly struct MobileControlPlacement
+    private enum MobileButtonStyle
     {
-        public MobileControlPlacement(RectTransform rect, Vector2 clusterPosition)
-        {
-            Rect = rect;
-            ClusterPosition = clusterPosition;
-        }
-
-        public RectTransform Rect { get; }
-        public Vector2 ClusterPosition { get; }
+        Action,
+        Utility
     }
 
     private sealed class PlayerPrefsMobileHandStore : IMobileHandPreferenceStore

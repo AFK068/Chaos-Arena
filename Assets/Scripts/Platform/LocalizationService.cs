@@ -5,7 +5,7 @@ namespace ChaosArena.Platform
 {
     public sealed class LocalizationService : MonoBehaviour
     {
-        private const string ManualLanguagePreferenceKey = "settings.language.manual";
+        public const string ManualLanguagePreferenceKey = "settings.language.manual";
 
         public static LocalizationService Instance { get; private set; }
 
@@ -16,6 +16,7 @@ namespace ChaosArena.Platform
         public bool UsesManualLanguage => _selection.UsesManualLanguage;
 
         public event Action<string>? LanguageChanged;
+        public event Action? LanguageModeChanged;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Bootstrap()
@@ -58,20 +59,26 @@ namespace ChaosArena.Platform
 
         public void SetManualLanguage(string languageCode)
         {
+            var modeChanged = !_selection.UsesManualLanguage;
             _selection.SetManualLanguage(languageCode);
             PlayerPrefs.SetString(ManualLanguagePreferenceKey, _selection.CurrentLanguage);
             PlayerPrefs.Save();
             ApplyCurrentLanguage();
+            if (modeChanged)
+                LanguageModeChanged?.Invoke();
         }
 
         public void ResetToAuto() => UsePlatformLanguage();
 
         public void UsePlatformLanguage()
         {
+            var modeChanged = _selection.UsesManualLanguage;
             _selection.UsePlatformLanguage();
             PlayerPrefs.DeleteKey(ManualLanguagePreferenceKey);
             PlayerPrefs.Save();
             ApplyCurrentLanguage();
+            if (modeChanged)
+                LanguageModeChanged?.Invoke();
         }
 
         public string Get(string key) => LocalizationCatalog.Get(key, CurrentLanguage);

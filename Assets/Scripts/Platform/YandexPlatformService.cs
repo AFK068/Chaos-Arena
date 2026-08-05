@@ -164,6 +164,8 @@ namespace ChaosArena.Platform
         public void OnYandexGamesError(string message)
         {
             Debug.LogWarning($"Yandex Games SDK is unavailable; continuing without platform features. {message}");
+            if (!IsBridgeReady)
+                OnYandexGamesInitialized(FallbackLanguage);
         }
 
         // Called by SDK game_api_pause/game_api_resume events.

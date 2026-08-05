@@ -38,7 +38,9 @@ public sealed class MobileTouchStick : MonoBehaviour, IPointerDownHandler, IDrag
             return;
 
         var radius = Mathf.Max(1f, Mathf.Min(_baseTransform.rect.width, _baseTransform.rect.height) * 0.5f);
-        var value = MobileControlMath.NormalizeStick(localPoint.x / radius, localPoint.y / radius);
+        var rectCenter = _baseTransform.rect.center;
+        var value = MobileControlMath.NormalizeStickLocalPoint(
+            localPoint.x, localPoint.y, rectCenter.x, rectCenter.y, radius);
         var direction = new Vector2(value.X, value.Y);
         _knobTransform.anchoredPosition = direction * (radius * 0.55f);
         ValueChanged?.Invoke(direction);

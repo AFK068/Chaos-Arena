@@ -1,7 +1,9 @@
 using System.Collections;
 using ChaosArena.Platform;
+using ChaosArena.YandexPlatform;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 public class FloorTransitionFX : MonoBehaviour
@@ -18,16 +20,21 @@ public class FloorTransitionFX : MonoBehaviour
 
     [Header("Animation")]
     [SerializeField] private float fps = 8f;
-    [SerializeField] private float moveSpeed = 600f;
-    [SerializeField] private float spacing = 240f;
+    [SerializeField, Min(FloorTransitionTiming.MinimumRunDuration)] private float runDuration = FloorTransitionTiming.DefaultRunDuration;
+    [SerializeField, Range(0.1f, 1f)] private float travelWidthFraction = FloorTransitionTiming.DefaultTravelWidthFraction;
+    [SerializeField, Min(0f)] private float labelHoldDuration = FloorTransitionTiming.DefaultLabelHoldDuration;
+    // Keep legacy scenes readable without treating their old pixels-per-second value as seconds.
+    [FormerlySerializedAs("moveSpeed")]
+    [SerializeField, HideInInspector] private float legacyMoveSpeed = 600f;
+    [SerializeField] private float spacing = 334f;
 
     [Header("Text")]
     [SerializeField] private TMPro.TMP_FontAsset font;
     [SerializeField] private Color textColor = Color.white;
-    [SerializeField] private float fontSize = 36f;
+    [SerializeField] private float fontSize = 52f;
 
     [Header("Timing")]
-    [SerializeField] private float fadeDuration = 0.3f;
+    [SerializeField] private float fadeDuration = 0.15f;
 
     private CanvasGroup _canvasGroup;
     private Image _monster;
@@ -47,7 +54,8 @@ public class FloorTransitionFX : MonoBehaviour
         var canvas = gameObject.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         canvas.sortingOrder = 200;
-        gameObject.AddComponent<CanvasScaler>();
+        var scaler = gameObject.AddComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ConstantPixelSize;
         gameObject.AddComponent<GraphicRaycaster>();
 
         _canvasRect = GetComponent<RectTransform>();
@@ -80,7 +88,7 @@ public class FloorTransitionFX : MonoBehaviour
         else
             Debug.LogError("Press Start 2P Font is missing from Resources.", this);
         var labelRect = _label.GetComponent<RectTransform>();
-        labelRect.sizeDelta = new Vector2(300f, 80f);
+        labelRect.sizeDelta = new Vector2(520f, 96f);
         labelRect.anchoredPosition = new Vector2(-9999f, 0f);
     }
 
@@ -119,19 +127,27 @@ public class FloorTransitionFX : MonoBehaviour
         onMidpoint?.Invoke();
 
         float halfW = _canvasRect.rect.width > 0f ? _canvasRect.rect.width * 0.5f : Screen.width * 0.5f;
-        float startX = -halfW - 200f;
-        float endX = halfW + 200f;
+        float travelEndpoint = FloorTransitionTiming.GetCentralTravelEndpoint(halfW, travelWidthFraction);
+        float startX = -travelEndpoint;
+        float endX = travelEndpoint;
 
         SetSprite(_monster, monsterFrames, 0);
         SetSprite(_player, playerFrames, 0);
 
         float frameTimer = 0f;
         int frameIndex = 0;
-        float x = startX;
+        float elapsed = 0f;
+        float safeRunDuration = FloorTransitionTiming.ClampRunDuration(runDuration);
 
-        while (x < endX)
+        while (elapsed < safeRunDuration)
         {
-            x += moveSpeed * Time.deltaTime;
+            elapsed = Mathf.Min(elapsed + Time.deltaTime, safeRunDuration);
+            float x = FloorTransitionTiming.GetCenterHoldPosition(
+                startX,
+                endX,
+                elapsed,
+                safeRunDuration,
+                labelHoldDuration);
 
             // [monster] [-spacing] [label] [+spacing] [player]
             _monster.GetComponent<RectTransform>().anchoredPosition = new Vector2(x - spacing, 0f);

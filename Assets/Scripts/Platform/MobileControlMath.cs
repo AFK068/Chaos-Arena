@@ -19,6 +19,21 @@ namespace ChaosArena.Platform
             return new MobileStickVector(x * inverseMagnitude, y * inverseMagnitude);
         }
 
+        /// <summary>
+        /// Converts a touch point expressed in a RectTransform's local space to
+        /// a stick value. Local-space zero is the transform pivot, not always
+        /// the visible stick centre, so callers must provide the rect centre.
+        /// </summary>
+        public static MobileStickVector NormalizeStickLocalPoint(float localX, float localY,
+            float rectCenterX, float rectCenterY, float radius, float deadZone = 0.12f)
+        {
+            if (radius <= 0.0001f)
+                return MobileStickVector.Zero;
+
+            return NormalizeStick((localX - rectCenterX) / radius,
+                (localY - rectCenterY) / radius, deadZone);
+        }
+
         public static MobileSafeArea ToAnchors(float safeX, float safeY, float safeWidth, float safeHeight,
             float screenWidth, float screenHeight)
         {
@@ -89,11 +104,59 @@ namespace ChaosArena.Platform
             return NormalizeStick(lastX, lastY);
         }
 
+        /// <summary>
+        /// One-thumb dash remembers the released stick long enough to move the
+        /// thumb to the button. It deliberately does not invent a direction once
+        /// that grace period expires.
+        /// </summary>
+        public static MobileStickVector ResolveOneThumbDashDirection(float currentX, float currentY,
+            float lastX, float lastY, float lastNonZeroTime, float now,
+            float maxAge = 1.5f)
+        {
+            return ResolveDashDirection(currentX, currentY, lastX, lastY, lastNonZeroTime, now, maxAge);
+        }
+
         public static MobileHandPlacement GetHandPlacement(MobileHand hand)
         {
             return hand == MobileHand.Left
                 ? new MobileHandPlacement(0f, 1f)
                 : new MobileHandPlacement(1f, -1f);
+        }
+
+        public static MobileHand GetOppositeHand(MobileHand hand) =>
+            hand == MobileHand.Left ? MobileHand.Right : MobileHand.Left;
+
+        public static float GetStackedControlOffsetY(float bottomPadding, float lowerControlHeight, float gap)
+        {
+            return bottomPadding + lowerControlHeight + gap;
+        }
+
+        /// <summary>
+        /// Keeps a compact visible utility control accessible without reducing
+        /// its actual touch target below the mobile minimum.
+        /// </summary>
+        public static float GetRaycastPaddingForMinimumTarget(float visualSize, float minimumTargetSize)
+        {
+            if (visualSize <= 0f || minimumTargetSize <= visualSize)
+                return 0f;
+
+            return (minimumTargetSize - visualSize) * 0.5f;
+        }
+
+        /// <summary>Places a compact control at the left-middle of the safe area.</summary>
+        public static MobileSidePlacement GetLeftMiddlePlacement(float edgePadding)
+        {
+            var inset = edgePadding < 0f ? 0f : edgePadding;
+            return new MobileSidePlacement(0f, 0.5f, inset, 0f);
+        }
+
+        public static MobileUiRect GetAnchoredRect(float canvasWidth, float canvasHeight,
+            float anchorX, float anchorY, float pivotX, float pivotY,
+            float positionX, float positionY, float width, float height)
+        {
+            var originX = canvasWidth * anchorX + positionX - width * pivotX;
+            var originY = canvasHeight * anchorY + positionY - height * pivotY;
+            return new MobileUiRect(originX, originY, originX + width, originY + height);
         }
 
         private static float Clamp01(float value) => value < 0f ? 0f : value > 1f ? 1f : value;
@@ -141,5 +204,40 @@ namespace ChaosArena.Platform
 
         public float AnchorX { get; }
         public float HorizontalSign { get; }
+    }
+
+    public readonly struct MobileSidePlacement
+    {
+        public MobileSidePlacement(float anchorX, float anchorY, float positionX, float positionY)
+        {
+            AnchorX = anchorX;
+            AnchorY = anchorY;
+            PositionX = positionX;
+            PositionY = positionY;
+        }
+
+        public float AnchorX { get; }
+        public float AnchorY { get; }
+        public float PositionX { get; }
+        public float PositionY { get; }
+    }
+
+    public readonly struct MobileUiRect
+    {
+        public MobileUiRect(float minX, float minY, float maxX, float maxY)
+        {
+            MinX = minX;
+            MinY = minY;
+            MaxX = maxX;
+            MaxY = maxY;
+        }
+
+        public float MinX { get; }
+        public float MinY { get; }
+        public float MaxX { get; }
+        public float MaxY { get; }
+
+        public bool Overlaps(MobileUiRect other) =>
+            MinX < other.MaxX && MaxX > other.MinX && MinY < other.MaxY && MaxY > other.MinY;
     }
 }

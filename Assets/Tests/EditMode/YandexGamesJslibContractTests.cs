@@ -32,6 +32,24 @@ namespace ChaosArena.Platform.Tests
         }
 
         [Test]
+        public void StartupBridge_PassesYandexEnvironmentLanguageIntoLocalizationService()
+        {
+            var jslib = File.ReadAllText("Assets/Plugins/WebGL/YandexGames.jslib");
+            var platform = File.ReadAllText("Assets/Scripts/Platform/YandexPlatformService.cs");
+            var localization = File.ReadAllText("Assets/Scripts/Platform/LocalizationService.cs");
+
+            var languageRead = jslib.IndexOf("sdk.environment.i18n", System.StringComparison.Ordinal);
+            var initializationCallback = jslib.IndexOf(
+                "send('OnYandexGamesInitialized', bridge.language)", System.StringComparison.Ordinal);
+
+            Assert.That(languageRead, Is.GreaterThanOrEqualTo(0));
+            Assert.That(initializationCallback, Is.GreaterThan(languageRead));
+            Assert.That(platform, Does.Contain("NotifyLanguageReady();"));
+            Assert.That(platform, Does.Contain("OnYandexGamesInitialized(FallbackLanguage);"));
+            Assert.That(localization, Does.Contain("YandexPlatformService.LanguageReady += OnPlatformLanguageReady"));
+        }
+
+        [Test]
         public void MainMenu_HasNoBrowserQuitAction()
         {
             var menu = File.ReadAllText("Assets/Scripts/UI/MainMenuUI.cs");
