@@ -51,6 +51,19 @@ namespace ChaosArena.Platform.Tests
             AssertEditorEnabled("McpPlugin.Common.dll.meta");
         }
 
+        [Test]
+        public void McpEditorBootstrap_DoesNotStartDuringBatchPlayerBuilds()
+        {
+            var startup = File.ReadAllText(Path.Combine(EmbeddedPackagePath, "Editor/Scripts/Startup.cs"));
+            var batchGuard = startup.IndexOf("if (Application.isBatchMode)", System.StringComparison.Ordinal);
+            var pluginBootstrap = startup.IndexOf("UnityMcpPluginEditor.Instance.BuildMcpPluginIfNeeded();", System.StringComparison.Ordinal);
+
+            Assert.That(batchGuard, Is.GreaterThanOrEqualTo(0));
+            Assert.That(pluginBootstrap, Is.GreaterThan(batchGuard));
+            Assert.That(startup, Does.Contain("if (Application.isBatchMode)\n                return;"));
+            Assert.That(startup, Does.Contain("[InitializeOnLoad]"));
+        }
+
         private static void AssertEditorEnabled(string fileName)
         {
             var importer = File.ReadAllText(Path.Combine("Assets/Plugins/NuGet", fileName));

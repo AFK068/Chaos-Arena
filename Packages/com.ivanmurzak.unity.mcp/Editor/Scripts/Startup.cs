@@ -26,6 +26,15 @@ namespace com.IvanMurzak.Unity.MCP.Editor
 
         static Startup()
         {
+            // A batch-mode process only exists to compile, test, or build the player.  Starting
+            // the editor-facing MCP connection here can restore a persisted KeepConnected=true
+            // setting and emit connection failures into the build log when no local hub exists.
+            // Those errors correctly fail StrictMode, but the MCP editor integration is not part
+            // of a player build in the first place.  Leave the normal interactive Editor path
+            // untouched so MCP still starts and reconnects there.
+            if (Application.isBatchMode)
+                return;
+
             UnityMcpPluginEditor.Instance.BuildMcpPluginIfNeeded();
             UnityMcpPluginEditor.Instance.AddUnityLogCollectorIfNeeded(() => new BufferedFileLogStorage());
 
