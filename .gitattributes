@@ -65,6 +65,9 @@ Packages/packages-lock.json linguist-generated
 # Unity LFS
 *.cubemap               lfs
 *.unitypackage          lfs
+# Legacy scene template was committed as an LFS object before Unity YAML files
+# moved back to regular Git. Keep this exact path hydrated in fresh checkouts.
+Assets/Settings/Scenes/URP2DSceneTemplate.unity lfs
 
 # 3D models
 *.3dm                   lfs
