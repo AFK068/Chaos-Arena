@@ -193,6 +193,9 @@ namespace ChaosArena.Platform.Tests
             var gameplayScene = ReadProjectFile("Assets/Scenes/Gameplay.unity");
 
             Assert.That(overlay, Does.Not.Contain("AimAndFireStick"));
+            Assert.That(overlay, Does.Contain("DesktopPauseControl"));
+            Assert.That(overlay, Does.Contain("CreateOverlay(isTouchDevice)"));
+            Assert.That(overlay, Does.Not.Contain("if (!isTouchDevice || _overlay != null)"));
             Assert.That(overlay, Does.Contain("TryMobileDash"));
             Assert.That(overlay, Does.Contain("PlaceLeftMiddle(_pauseButtonRect"));
             Assert.That(overlay, Does.Contain("private const float PauseButtonSize = 96f"));

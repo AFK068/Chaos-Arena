@@ -32,19 +32,12 @@ public sealed class LanguageToggleUI : MonoBehaviour
             return;
 
         var service = LocalizationService.Instance;
-        var nextManualLanguage = LocalizationLanguagePolicy.NextLanguageMode(
-            service.UsesManualLanguage, service.CurrentLanguage);
-        if (nextManualLanguage == null)
-            service.UsePlatformLanguage();
-        else
-            service.SetManualLanguage(nextManualLanguage);
+        service.SetManualLanguage(LocalizationLanguagePolicy.NextManualLanguage(service.CurrentLanguage));
     }
 
     public void UseRussian() => LocalizationService.Instance?.UseRussian();
     public void UseEnglish() => LocalizationService.Instance?.UseEnglish();
     public void UseTurkish() => LocalizationService.Instance?.UseTurkish();
-    public void UsePlatformLanguage() => LocalizationService.Instance?.UsePlatformLanguage();
-    public void ResetToAuto() => LocalizationService.Instance?.ResetToAuto();
 
     private void OnLanguageChanged(string _) => RefreshLabel();
 
@@ -60,8 +53,6 @@ public sealed class LanguageToggleUI : MonoBehaviour
             LocalizationLanguagePolicy.Turkish => "TR",
             _ => "EN"
         };
-        label.text = service != null && !service.UsesManualLanguage
-            ? $"AUTO · {languageCode}"
-            : languageCode;
+        label.text = languageCode;
     }
 }

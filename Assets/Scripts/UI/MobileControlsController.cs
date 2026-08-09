@@ -5,8 +5,9 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Runtime-only landscape touch overlay. It deliberately calls the same player
-/// intent methods as input actions, leaving keyboard, mouse and gamepad intact.
+/// Runtime landscape controls overlay. Touch devices receive the one-hand
+/// controls; desktop receives only a clickable pause button so fullscreen
+/// browser players are not forced to rely on Escape.
 /// </summary>
 public sealed class MobileControlsController : MonoBehaviour
 {
@@ -60,7 +61,7 @@ public sealed class MobileControlsController : MonoBehaviour
 
     private void OnTouchDeviceReady(bool isTouchDevice)
     {
-        if (!isTouchDevice || _overlay != null)
+        if (_overlay != null)
             return;
 
         _pauseMenu = FindFirstObjectByType<PauseMenu>();
@@ -69,13 +70,16 @@ public sealed class MobileControlsController : MonoBehaviour
             _pauseMenu.OverlayVisibilityChanged += OnPauseOverlayVisibilityChanged;
             _pauseOverlayOpen = _pauseMenu.IsOverlayOpen;
         }
-        if (LocalizationService.Instance != null)
+        if (isTouchDevice && LocalizationService.Instance != null)
             LocalizationService.Instance.LanguageChanged += OnLanguageChanged;
-        _autoAim = GetComponent<MobileAutoAimController>();
-        if (_autoAim == null)
-            _autoAim = gameObject.AddComponent<MobileAutoAimController>();
-        _hand = MobileHandPreference.Load(new PlayerPrefsMobileHandStore());
-        CreateOverlay();
+        if (isTouchDevice)
+        {
+            _autoAim = GetComponent<MobileAutoAimController>();
+            if (_autoAim == null)
+                _autoAim = gameObject.AddComponent<MobileAutoAimController>();
+            _hand = MobileHandPreference.Load(new PlayerPrefsMobileHandStore());
+        }
+        CreateOverlay(isTouchDevice);
         RefreshSafeArea();
         UpdateLandscapeVisibility();
     }
@@ -103,9 +107,10 @@ public sealed class MobileControlsController : MonoBehaviour
             LocalizationService.Instance.LanguageChanged -= OnLanguageChanged;
     }
 
-    private void CreateOverlay()
+    private void CreateOverlay(bool isTouchDevice)
     {
-        _overlay = new GameObject("MobileControls", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+        var overlayName = isTouchDevice ? "MobileControls" : "DesktopPauseControl";
+        _overlay = new GameObject(overlayName, typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
         _overlay.transform.SetParent(null, false);
 
         var canvas = _overlay.GetComponent<Canvas>();
@@ -119,13 +124,16 @@ public sealed class MobileControlsController : MonoBehaviour
         _safeAreaRoot = CreateRect("SafeArea", _overlay.transform);
         Stretch(_safeAreaRoot);
 
-        var moveStick = CreateStick("MoveStick");
-        moveStick.ValueChanged += value => _movement?.SetMoveInput(value);
+        if (isTouchDevice)
+        {
+            var moveStick = CreateStick("MoveStick");
+            moveStick.ValueChanged += value => _movement?.SetMoveInput(value);
 
-        _dashButtonRect = CreateButton("DashButton", LocalizationCatalog.MobileDash,
-            new Vector2(ActionButtonWidth, ActionButtonHeight), () => _movement?.TryMobileDash(), MobileButtonStyle.Action);
-        _interactButtonRect = CreateButton("InteractButton", LocalizationCatalog.MobileInteract,
-            new Vector2(ActionButtonWidth, ActionButtonHeight), () => _interactor?.TryInteract(), MobileButtonStyle.Action);
+            _dashButtonRect = CreateButton("DashButton", LocalizationCatalog.MobileDash,
+                new Vector2(ActionButtonWidth, ActionButtonHeight), () => _movement?.TryMobileDash(), MobileButtonStyle.Action);
+            _interactButtonRect = CreateButton("InteractButton", LocalizationCatalog.MobileInteract,
+                new Vector2(ActionButtonWidth, ActionButtonHeight), () => _interactor?.TryInteract(), MobileButtonStyle.Action);
+        }
         _pauseButtonRect = CreatePauseButton();
         ApplyHandLayout();
     }

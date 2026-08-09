@@ -56,25 +56,22 @@ namespace ChaosArena.Platform.Tests
         }
 
         [Test]
-        public void LanguageModeCycleIncludesReachablePlatformAutoMode()
+        public void SettingsLanguageCycleContainsEachLanguageExactlyOnce()
         {
-            Assert.That(LocalizationLanguagePolicy.NextLanguageMode(false, "ru"), Is.EqualTo("en"));
-            Assert.That(LocalizationLanguagePolicy.NextLanguageMode(true, "en"), Is.EqualTo("ru"));
-            Assert.That(LocalizationLanguagePolicy.NextLanguageMode(true, "ru"), Is.EqualTo("tr"));
-            Assert.That(LocalizationLanguagePolicy.NextLanguageMode(true, "tr"), Is.Null);
+            Assert.That(LocalizationLanguagePolicy.NextManualLanguage("en"), Is.EqualTo("ru"));
+            Assert.That(LocalizationLanguagePolicy.NextManualLanguage("ru"), Is.EqualTo("tr"));
+            Assert.That(LocalizationLanguagePolicy.NextManualLanguage("tr"), Is.EqualTo("en"));
         }
 
         [Test]
-        public void SettingsLanguageControlCanReturnToAutoAndClearsTheManualOverride()
+        public void SettingsLanguageControlShowsOnlyTheCurrentLanguageCode()
         {
             var toggle = System.IO.File.ReadAllText("Assets/Scripts/UI/LanguageToggleUI.cs");
-            var service = System.IO.File.ReadAllText("Assets/Scripts/Platform/LocalizationService.cs");
             var settingsPrefab = System.IO.File.ReadAllText("Assets/Prefabs/PlayerUI/SettingsPanel.prefab");
 
-            Assert.That(toggle, Does.Contain("NextLanguageMode"));
-            Assert.That(toggle, Does.Contain("service.UsePlatformLanguage();"));
-            Assert.That(toggle, Does.Contain("AUTO · {languageCode}"));
-            Assert.That(service, Does.Contain("PlayerPrefs.DeleteKey(ManualLanguagePreferenceKey);"));
+            Assert.That(toggle, Does.Contain("NextManualLanguage(service.CurrentLanguage)"));
+            Assert.That(toggle, Does.Contain("label.text = languageCode;"));
+            Assert.That(toggle, Does.Not.Contain("AUTO"));
             Assert.That(settingsPrefab, Does.Contain("m_MethodName: ToggleLanguage"));
         }
 
