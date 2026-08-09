@@ -56,12 +56,26 @@ namespace ChaosArena.Platform.Tests
         }
 
         [Test]
-        public void ManualLanguageCycleIsEnglishRussianTurkish()
+        public void LanguageModeCycleIncludesReachablePlatformAutoMode()
         {
-            Assert.That(LocalizationLanguagePolicy.NextManualLanguage("en"), Is.EqualTo("ru"));
-            Assert.That(LocalizationLanguagePolicy.NextManualLanguage("ru"), Is.EqualTo("tr"));
-            Assert.That(LocalizationLanguagePolicy.NextManualLanguage("tr"), Is.EqualTo("en"));
-            Assert.That(LocalizationLanguagePolicy.NextManualLanguage("unknown"), Is.EqualTo("ru"));
+            Assert.That(LocalizationLanguagePolicy.NextLanguageMode(false, "ru"), Is.EqualTo("en"));
+            Assert.That(LocalizationLanguagePolicy.NextLanguageMode(true, "en"), Is.EqualTo("ru"));
+            Assert.That(LocalizationLanguagePolicy.NextLanguageMode(true, "ru"), Is.EqualTo("tr"));
+            Assert.That(LocalizationLanguagePolicy.NextLanguageMode(true, "tr"), Is.Null);
+        }
+
+        [Test]
+        public void SettingsLanguageControlCanReturnToAutoAndClearsTheManualOverride()
+        {
+            var toggle = System.IO.File.ReadAllText("Assets/Scripts/UI/LanguageToggleUI.cs");
+            var service = System.IO.File.ReadAllText("Assets/Scripts/Platform/LocalizationService.cs");
+            var settingsPrefab = System.IO.File.ReadAllText("Assets/Prefabs/PlayerUI/SettingsPanel.prefab");
+
+            Assert.That(toggle, Does.Contain("NextLanguageMode"));
+            Assert.That(toggle, Does.Contain("service.UsePlatformLanguage();"));
+            Assert.That(toggle, Does.Contain("AUTO · {languageCode}"));
+            Assert.That(service, Does.Contain("PlayerPrefs.DeleteKey(ManualLanguagePreferenceKey);"));
+            Assert.That(settingsPrefab, Does.Contain("m_MethodName: ToggleLanguage"));
         }
 
         [Test]
@@ -73,7 +87,8 @@ namespace ChaosArena.Platform.Tests
                     LocalizationCatalog.NewRun, LocalizationCatalog.Settings, LocalizationCatalog.Quit,
                     LocalizationCatalog.BestFloor, LocalizationCatalog.Deaths, LocalizationCatalog.TotalCoins,
                     LocalizationCatalog.Kills, LocalizationCatalog.Sounds, LocalizationCatalog.Music,
-                    LocalizationCatalog.Return, LocalizationCatalog.SettingsTitle, LocalizationCatalog.Paused,
+                    LocalizationCatalog.Return, LocalizationCatalog.SettingsTitle,
+                    LocalizationCatalog.Paused,
                     LocalizationCatalog.Continue, LocalizationCatalog.GameOver, LocalizationCatalog.EnemiesSlain,
                     LocalizationCatalog.CoinsCollected, LocalizationCatalog.RunTime, LocalizationCatalog.FloorReached,
                     LocalizationCatalog.MainMenu, LocalizationCatalog.GameTitle, LocalizationCatalog.FloorFormat, LocalizationCatalog.Item,
@@ -227,7 +242,7 @@ namespace ChaosArena.Platform.Tests
             foreach (var component in text.GetComponentsInParent<Component>(true))
             {
                 if (component == null || component.GetType().Name is not
-                        ("LanguageToggleUI" or "CoinDisplay" or "MainMenuStats" or "GameOverUI"))
+                        ("LanguageToggleUI" or "MobileHandToggleUI" or "CoinDisplay" or "MainMenuStats" or "GameOverUI"))
                     continue;
 
                 var serializedComponent = new SerializedObject(component);

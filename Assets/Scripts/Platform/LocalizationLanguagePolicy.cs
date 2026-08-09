@@ -39,5 +39,23 @@ namespace ChaosArena.Platform
                 Russian => Turkish,
                 _ => English
             };
+
+        /// <summary>
+        /// The settings control exposes every state, including platform-driven
+        /// auto mode: AUTO → EN → RU → TR → AUTO.
+        /// A null result means return to platform language.
+        /// </summary>
+        public static string? NextLanguageMode(bool usesManualLanguage, string? currentLanguage)
+        {
+            if (!usesManualLanguage)
+                return English;
+
+            return NormalizeSupportedLanguage(currentLanguage) switch
+            {
+                English => Russian,
+                Russian => Turkish,
+                _ => null
+            };
+        }
     }
 }

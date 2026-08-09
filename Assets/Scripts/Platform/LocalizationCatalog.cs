@@ -40,6 +40,22 @@ namespace ChaosArena.Platform
         public const string MobileHandRight = "mobile.hand_right";
         public const string TutorialDesktop = "tutorial.desktop";
         public const string TutorialMobile = "tutorial.mobile";
+        public const string TutorialDesktopMoveControl = "tutorial.desktop.move.control";
+        public const string TutorialDesktopMoveAction = "tutorial.desktop.move.action";
+        public const string TutorialDesktopAimControl = "tutorial.desktop.aim.control";
+        public const string TutorialDesktopAimAction = "tutorial.desktop.aim.action";
+        public const string TutorialDesktopDashControl = "tutorial.desktop.dash.control";
+        public const string TutorialDesktopDashAction = "tutorial.desktop.dash.action";
+        public const string TutorialDesktopInteractControl = "tutorial.desktop.interact.control";
+        public const string TutorialDesktopInteractAction = "tutorial.desktop.interact.action";
+        public const string TutorialTouchMoveControl = "tutorial.touch.move.control";
+        public const string TutorialTouchMoveAction = "tutorial.touch.move.action";
+        public const string TutorialTouchAimControl = "tutorial.touch.aim.control";
+        public const string TutorialTouchAimAction = "tutorial.touch.aim.action";
+        public const string TutorialTouchDashControl = "tutorial.touch.dash.control";
+        public const string TutorialTouchDashAction = "tutorial.touch.dash.action";
+        public const string TutorialTouchInteractControl = "tutorial.touch.interact.control";
+        public const string TutorialTouchInteractAction = "tutorial.touch.interact.action";
         public const string PickupRageNotice = "pickup.rage.notice";
         public const string PickupDashChargeNotice = "pickup.dash_charge.notice";
 
@@ -123,8 +139,26 @@ namespace ChaosArena.Platform
                 [MobileInteract] = new("Use", "Взаим.", "Kullan"),
                 [MobileHandLeft] = new("LEFT HAND", "ЛЕВАЯ РУКА", "SOL EL"),
                 [MobileHandRight] = new("RIGHT HAND", "ПРАВАЯ РУКА", "SAĞ EL"),
-                [TutorialDesktop] = new("WASD  MOVE\nARROWS  AIM + SHOOT\nSHIFT  DASH\nE / F  USE", "WASD  ДВИЖЕНИЕ\nСТРЕЛКИ  ПРИЦЕЛ + ВЫСТРЕЛ\nSHIFT  РЫВОК\nE / F  ИСПОЛЬЗОВАТЬ", "WASD  HAREKET\nOKLAR  NİŞAN + ATEŞ\nSHIFT  ATIL\nE / F  KULLAN"),
-                [TutorialMobile] = new("MOVE STICK  MOVE\nAUTO AIM + FIRE\nDASH  QUICK MOVE\nUSE  INTERACT", "СТИК ДВИЖЕНИЯ  ДВИЖЕНИЕ\nАВТОПРИЦЕЛ + ОГОНЬ\nРЫВОК  БЫСТРОЕ ДВИЖЕНИЕ\nИСП.  ВЗАИМОДЕЙСТВИЕ", "HAREKET ÇUBUĞU  HAREKET\nOTOMATİK NİŞAN VE ATEŞ\nATIL  HIZLI HAREKET\nKULLAN  ETKİLEŞİM"),
+                // Legacy aggregate keys remain localized for external callers. The
+                // tutorial itself uses the compact single-line row keys below.
+                [TutorialDesktop] = new("WASD · ARROWS · SHIFT · E / F", "WASD · СТРЕЛКИ · SHIFT · E / F", "WASD · OKLAR · SHIFT · E / F"),
+                [TutorialMobile] = new("STICK · AUTO AIM · DASH · INTERACT", "СТИК · АВТОПРИЦЕЛ · РЫВОК · ВЗАИМ.", "ÇUBUK · OTOMATİK NİŞAN · ATIL · ETKİLEŞİM"),
+                [TutorialDesktopMoveControl] = new("WASD", "WASD", "WASD"),
+                [TutorialDesktopMoveAction] = new("MOVE", "ДВИЖЕНИЕ", "HAREKET"),
+                [TutorialDesktopAimControl] = new("ARROWS", "СТРЕЛКИ", "OKLAR"),
+                [TutorialDesktopAimAction] = new("AIM & FIRE", "ПРИЦЕЛ И ОГОНЬ", "NİŞAN VE ATEŞ"),
+                [TutorialDesktopDashControl] = new("SHIFT", "SHIFT", "SHIFT"),
+                [TutorialDesktopDashAction] = new("DASH", "РЫВОК", "ATIL"),
+                [TutorialDesktopInteractControl] = new("E / F", "E / F", "E / F"),
+                [TutorialDesktopInteractAction] = new("INTERACT", "ДЕЙСТВИЕ", "ETKİLEŞİM"),
+                [TutorialTouchMoveControl] = new("STICK", "СТИК", "ÇUBUK"),
+                [TutorialTouchMoveAction] = new("MOVE", "ДВИЖЕНИЕ", "HAREKET"),
+                [TutorialTouchAimControl] = new("AUTO-AIM", "АВТОПРИЦЕЛ", "OTOMATİK NİŞAN"),
+                [TutorialTouchAimAction] = new("FIRE", "ОГОНЬ", "ATEŞ"),
+                [TutorialTouchDashControl] = new("DASH", "РЫВОК", "ATIL"),
+                [TutorialTouchDashAction] = new("QUICK MOVE", "БЫСТРЫЙ ХОД", "HIZLI HAREKET"),
+                [TutorialTouchInteractControl] = new("INTERACT", "ВЗАИМ.", "ETKİLEŞİM"),
+                [TutorialTouchInteractAction] = new("PICK UP / OPEN", "ПОДНЯТЬ / ОТКРЫТЬ", "AL / AÇ"),
                 [PickupRageNotice] = new("RAGE!\nMove speed +50%  |  Fire rate x2\nDash cooldown halved", "ЯРОСТЬ!\nСкорость +50%  |  Темп огня x2\nОткат рывка вдвое меньше", "ÖFKE!\nHız +%50  |  Ateş hızı x2\nAtıl bekleme süresi yarıya iner"),
                 [PickupDashChargeNotice] = new("DASH CHARGE RESTORED", "ЗАРЯД РЫВКА ВОССТАНОВЛЕН", "ATIL YÜKÜ YENİLENDİ"),
 

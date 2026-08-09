@@ -197,8 +197,8 @@ TextureImporter:
       name: 4
       rect:
         serializedVersion: 2
-        x: 1659
-        y: 15
+        x: 2
+        y: 2
         width: 59
         height: 169
       alignment: 0
@@ -219,8 +219,8 @@ TextureImporter:
       name: 9
       rect:
         serializedVersion: 2
-        x: 3934
-        y: 13
+        x: 63
+        y: 2
         width: 386
         height: 165
       alignment: 0
@@ -241,8 +241,8 @@ TextureImporter:
       name: 17
       rect:
         serializedVersion: 2
-        x: 7881
-        y: 15
+        x: 451
+        y: 2
         width: 69
         height: 161
       alignment: 0
@@ -263,8 +263,8 @@ TextureImporter:
       name: 3
       rect:
         serializedVersion: 2
-        x: 1194
-        y: 15
+        x: 522
+        y: 2
         width: 22
         height: 111
       alignment: 0
@@ -285,8 +285,8 @@ TextureImporter:
       name: 5
       rect:
         serializedVersion: 2
-        x: 2145
-        y: 15
+        x: 546
+        y: 2
         width: 91
         height: 108
       alignment: 0
@@ -307,8 +307,8 @@ TextureImporter:
       name: 6
       rect:
         serializedVersion: 2
-        x: 2635
-        y: 15
+        x: 639
+        y: 2
         width: 116
         height: 108
       alignment: 0
@@ -329,8 +329,8 @@ TextureImporter:
       name: 7
       rect:
         serializedVersion: 2
-        x: 3115
-        y: 13
+        x: 757
+        y: 2
         width: 168
         height: 131
       alignment: 0
@@ -351,8 +351,8 @@ TextureImporter:
       name: 10
       rect:
         serializedVersion: 2
-        x: 4327
-        y: 13
+        x: 927
+        y: 2
         width: 249
         height: 108
       alignment: 0
@@ -373,8 +373,8 @@ TextureImporter:
       name: 16
       rect:
         serializedVersion: 2
-        x: 7387
-        y: 15
+        x: 1178
+        y: 2
         width: 90
         height: 132
       alignment: 0
@@ -395,8 +395,8 @@ TextureImporter:
       name: Sum2_11
       rect:
         serializedVersion: 2
-        x: 8368
-        y: 15
+        x: 1270
+        y: 2
         width: 51
         height: 151
       alignment: 0
@@ -417,8 +417,8 @@ TextureImporter:
       name: 18
       rect:
         serializedVersion: 2
-        x: 8846
-        y: 12
+        x: 1323
+        y: 2
         width: 57
         height: 145
       alignment: 0
@@ -439,8 +439,8 @@ TextureImporter:
       name: Sum2_13
       rect:
         serializedVersion: 2
-        x: 9338
-        y: 15
+        x: 1382
+        y: 2
         width: 43
         height: 133
       alignment: 0
@@ -461,8 +461,8 @@ TextureImporter:
       name: 19
       rect:
         serializedVersion: 2
-        x: 9834
-        y: 15
+        x: 1427
+        y: 2
         width: 22
         height: 109
       alignment: 0
@@ -483,8 +483,8 @@ TextureImporter:
       name: 1
       rect:
         serializedVersion: 2
-        x: 235
-        y: 14
+        x: 1451
+        y: 2
         width: 17
         height: 24
       alignment: 0
@@ -505,8 +505,8 @@ TextureImporter:
       name: 2
       rect:
         serializedVersion: 2
-        x: 711
-        y: 11
+        x: 1470
+        y: 2
         width: 22
         height: 42
       alignment: 0
@@ -527,8 +527,8 @@ TextureImporter:
       name: Sum2_18
       rect:
         serializedVersion: 2
-        x: 3160
-        y: 14
+        x: 1494
+        y: 2
         width: 6
         height: 6
       alignment: 0
@@ -549,8 +549,8 @@ TextureImporter:
       name: 8
       rect:
         serializedVersion: 2
-        x: 3593
-        y: 13
+        x: 1502
+        y: 2
         width: 246
         height: 95
       alignment: 0
@@ -571,8 +571,8 @@ TextureImporter:
       name: 11
       rect:
         serializedVersion: 2
-        x: 4838
-        y: 13
+        x: 1750
+        y: 2
         width: 224
         height: 74
       alignment: 0
@@ -593,8 +593,8 @@ TextureImporter:
       name: 12
       rect:
         serializedVersion: 2
-        x: 5320
-        y: 15
+        x: 2
+        y: 173
         width: 222
         height: 73
       alignment: 0
@@ -615,8 +615,8 @@ TextureImporter:
       name: 13
       rect:
         serializedVersion: 2
-        x: 5798
-        y: 15
+        x: 226
+        y: 173
         width: 225
         height: 72
       alignment: 0
@@ -637,8 +637,8 @@ TextureImporter:
       name: 14
       rect:
         serializedVersion: 2
-        x: 6313
-        y: 15
+        x: 453
+        y: 173
         width: 196
         height: 84
       alignment: 0
@@ -659,8 +659,8 @@ TextureImporter:
       name: 15
       rect:
         serializedVersion: 2
-        x: 6874
-        y: 13
+        x: 651
+        y: 173
         width: 128
         height: 92
       alignment: 0
@@ -681,8 +681,8 @@ TextureImporter:
       name: Sum2_25
       rect:
         serializedVersion: 2
-        x: 7882
-        y: 13
+        x: 781
+        y: 173
         width: 9
         height: 7
       alignment: 0
@@ -703,8 +703,8 @@ TextureImporter:
       name: 20
       rect:
         serializedVersion: 2
-        x: 10315
-        y: 15
+        x: 792
+        y: 173
         width: 22
         height: 37
       alignment: 0
@@ -725,8 +725,8 @@ TextureImporter:
       name: 21
       rect:
         serializedVersion: 2
-        x: 10798
-        y: 13
+        x: 816
+        y: 173
         width: 17
         height: 24
       alignment: 0

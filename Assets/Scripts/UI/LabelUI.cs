@@ -18,6 +18,11 @@ public class LabelUI : MonoBehaviour
     private Coroutine _fadeCoroutine;
     private RectTransform _labelRect;
     private Transform _player;
+    private Canvas _canvas;
+
+    // Physical pixels. The placement helper uses Screen.safeArea, which is
+    // reported in physical screen pixels even when CanvasScaler is active.
+    private const float TooltipScreenMargin = 12f;
 
     private readonly List<ProximityLabel> _stack = new();
 
@@ -27,9 +32,9 @@ public class LabelUI : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
-        var canvas = gameObject.AddComponent<Canvas>();
-        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = 100;
+        _canvas = gameObject.AddComponent<Canvas>();
+        _canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        _canvas.sortingOrder = 100;
         var scaler = gameObject.AddComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1920f, 1080f);
@@ -103,7 +108,15 @@ public class LabelUI : MonoBehaviour
     {
         if (_followTarget == null) return;
         var screenPos = Camera.main.WorldToScreenPoint(_followTarget.position + _worldOffset);
-        _labelRect.position = screenPos;
+        var scaleFactor = _canvas != null ? Mathf.Max(0.0001f, _canvas.scaleFactor) : 1f;
+        // RectTransform size is expressed in reference-canvas units. Convert it
+        // to physical screen pixels before comparing against Screen.safeArea.
+        var screenSize = _labelRect.rect.size * scaleFactor;
+        var placement = TooltipPlacementMath.PlaceAboveThenBelow(
+            screenPos, screenSize, Screen.safeArea, TooltipScreenMargin, _labelRect.localEulerAngles.z);
+
+        _labelRect.pivot = placement.Pivot;
+        _labelRect.position = placement.ScreenPosition;
     }
 
     public void Register(ProximityLabel label, Transform player)

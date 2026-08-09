@@ -216,7 +216,7 @@ public class PlayerMovement : MonoBehaviour
     /// <summary>Touch dash may use a just-released stick direction, unlike manual Dash.</summary>
     public void TryMobileDash()
     {
-        var direction = MobileControlMath.ResolveDashDirection(
+        var direction = MobileControlMath.ResolveOneThumbDashDirection(
             _moveInput.x, _moveInput.y,
             _lastNonZeroMoveDirection.x, _lastNonZeroMoveDirection.y,
             _lastNonZeroMoveTime, Time.unscaledTime);
