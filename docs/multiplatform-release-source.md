@@ -1,13 +1,23 @@
 # Chaos Arena multiplatform source profile
 
-Release ID: `chaos-arena-multiplatform-2026.08.17-rc1`
+Release ID: `chaos-arena-multiplatform-2026.08.17-rc2`
 
-Local tag: `chaos-arena-multiplatform-2026.08.17-rc1-source`
+Local tag: `chaos-arena-multiplatform-2026.08.17-rc2-source`
+
+This source supersedes the local RC1 candidate after browser QA found that the
+Unity Minimal template kept a fixed `960x600` desktop canvas. RC1 and its local
+tag remain immutable; RC2 uses a neutral responsive template for NeutralWebGL,
+GamePix and GameMonetize.
 
 The release manifest resolves the exact commit behind this tag. The tag and
 commit are prepared locally only; publishing either one requires a separate
 OWNER GO. Platform archives are release assets and must not be committed to
 ordinary Git history.
+
+Chaos Arena remains one game in one private repository; all platform profiles
+share this source line. The RC2 tag and closed release assets are prepared
+locally for a private GitHub Release or equivalent private artifact storage,
+but publication requires a separate OWNER GO.
 
 ## Integration pins
 

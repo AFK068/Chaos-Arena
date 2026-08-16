@@ -130,6 +130,9 @@ public static class ChaosMultiplatformBuild
             GamePix.Editor.UnityConfigurator.SetWebGLSettings(
                 safeMode: true,
                 GamePix.Editor.AssetsCompression.NoOverride);
+            RequireNeutralTemplate();
+            PlayerSettings.WebGL.template = "PROJECT:ChaosNeutral";
+            AssetDatabase.SaveAssets();
             var succeeded = GamePix.Editor.Builder.BuildArchive(
                 output,
                 GamePix.Editor.AssetsCompression.NoOverride,
@@ -170,7 +173,8 @@ public static class ChaosMultiplatformBuild
                 break;
             case "neutral":
                 AddProfileDefines(defines, "CHAOS_PLATFORM_NEUTRAL");
-                PlayerSettings.WebGL.template = "APPLICATION:Minimal";
+                RequireNeutralTemplate();
+                PlayerSettings.WebGL.template = "PROJECT:ChaosNeutral";
                 break;
             case "crazygames":
                 AddProfileDefines(defines, "CHAOS_PLATFORM_CRAZYGAMES");
@@ -184,11 +188,13 @@ public static class ChaosMultiplatformBuild
                 break;
             case "gamepix":
                 AddProfileDefines(defines, "CHAOS_PLATFORM_GAMEPIX");
-                PlayerSettings.WebGL.template = "APPLICATION:Minimal";
+                RequireNeutralTemplate();
+                PlayerSettings.WebGL.template = "PROJECT:ChaosNeutral";
                 break;
             case "gamemonetize":
                 AddProfileDefines(defines, "CHAOS_PLATFORM_GAMEMONETIZE");
-                PlayerSettings.WebGL.template = "APPLICATION:Minimal";
+                RequireNeutralTemplate();
+                PlayerSettings.WebGL.template = "PROJECT:ChaosNeutral";
                 RequireGameMonetizeUnconfigured();
                 break;
             default:
@@ -263,6 +269,11 @@ public static class ChaosMultiplatformBuild
     {
         if (!File.Exists(path))
             throw new FileNotFoundException("Required profile file is missing.", path);
+    }
+
+    private static void RequireNeutralTemplate()
+    {
+        RequireFile("Assets/WebGLTemplates/ChaosNeutral/index.html");
     }
 
     private static string ReadArgument(string name)

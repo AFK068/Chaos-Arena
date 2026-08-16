@@ -57,5 +57,25 @@ namespace ChaosArena.Platform.Tests
             StringAssert.Contains("CHAOS_PLATFORM_GAMEPIX", source);
             StringAssert.Contains("CHAOS_PLATFORM_GAMEMONETIZE", source);
         }
+
+        [Test]
+        public void NeutralTemplateIsResponsiveAndUsedByNonPortalProfiles()
+        {
+            var template = File.ReadAllText(Path.Combine(
+                ProjectRoot,
+                "Assets/WebGLTemplates/ChaosNeutral/index.html"));
+            var build = File.ReadAllText(Path.Combine(
+                ProjectRoot,
+                "Assets/Editor/Multiplatform/ChaosMultiplatformBuild.cs"));
+
+            StringAssert.Contains("width=device-width", template);
+            StringAssert.Contains("width: 100vw", template);
+            StringAssert.Contains("height: 100dvh", template);
+            StringAssert.DoesNotContain("width: 960px", template);
+            StringAssert.DoesNotContain("height: 600px", template);
+            Assert.That(
+                build.Split(new[] { "PROJECT:ChaosNeutral" }, System.StringSplitOptions.None).Length - 1,
+                Is.GreaterThanOrEqualTo(4));
+        }
     }
 }
