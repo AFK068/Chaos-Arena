@@ -1,4 +1,5 @@
 using System;
+using UnityEngine;
 
 namespace ChaosArena.Platform
 {
@@ -31,6 +32,13 @@ namespace ChaosArena.Platform
                 return Turkish;
             return English;
         }
+
+        public static string FromSystemLanguage(SystemLanguage systemLanguage) => systemLanguage switch
+        {
+            SystemLanguage.Russian or SystemLanguage.Belarusian or SystemLanguage.Ukrainian => Russian,
+            SystemLanguage.Turkish => Turkish,
+            _ => English
+        };
 
         public static string NextManualLanguage(string? currentLanguage) =>
             NormalizeSupportedLanguage(currentLanguage) switch

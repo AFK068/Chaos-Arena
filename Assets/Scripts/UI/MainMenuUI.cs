@@ -9,7 +9,7 @@ public class MainMenuUI : MonoBehaviour
     private void Start()
     {
         AudioManager.Instance?.PlayMenuMusic();
-        YandexPlatformService.NotifyMainMenuInteractive();
+        GamePlatform.NotifyMainMenuInteractive();
     }
 
     public void OnNewRun() => GameManager.Instance.StartRun();

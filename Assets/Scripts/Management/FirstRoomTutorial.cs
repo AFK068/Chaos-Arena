@@ -35,7 +35,7 @@ public sealed class FirstRoomTutorial : MonoBehaviour
             _pauseMenu.OverlayVisibilityChanged += OnPauseOverlayVisibilityChanged;
         if (LocalizationService.Instance != null)
             LocalizationService.Instance.LanguageChanged += OnLanguageChanged;
-        YandexPlatformService.TouchDeviceReady += OnTouchDeviceReady;
+        GamePlatform.TouchDeviceReady += OnTouchDeviceReady;
 
         CreateVisual();
         RefreshText();
@@ -51,7 +51,7 @@ public sealed class FirstRoomTutorial : MonoBehaviour
             _pauseMenu.OverlayVisibilityChanged -= OnPauseOverlayVisibilityChanged;
         if (LocalizationService.Instance != null)
             LocalizationService.Instance.LanguageChanged -= OnLanguageChanged;
-        YandexPlatformService.TouchDeviceReady -= OnTouchDeviceReady;
+        GamePlatform.TouchDeviceReady -= OnTouchDeviceReady;
     }
 
     private void CreateVisual()
@@ -107,7 +107,7 @@ public sealed class FirstRoomTutorial : MonoBehaviour
         var language = LocalizationService.Instance != null
             ? LocalizationService.Instance.CurrentLanguage
             : LocalizationLanguagePolicy.English;
-        var platform = YandexPlatformService.IsTouchDevice
+        var platform = GamePlatform.IsTouchDevice
             ? FirstRoomTutorialLayout.Platform.Touch
             : FirstRoomTutorialLayout.Platform.Desktop;
         var rows = FirstRoomTutorialLayout.GetRows(platform, language);

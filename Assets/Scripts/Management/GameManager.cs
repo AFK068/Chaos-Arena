@@ -41,7 +41,7 @@ public class GameManager : MonoBehaviour
     {
         CurrentRun.Reset();
         PlayerInventory.Clear();
-        YandexPlatformService.SetGameplayIntent(true);
+        GamePlatform.SetGameplayIntent(true);
         SceneManager.LoadScene(gameplayScene);
     }
 
@@ -49,7 +49,7 @@ public class GameManager : MonoBehaviour
     {
         CurrentRun.Reset();
         PlayerInventory.Clear();
-        YandexPlatformService.SetGameplayIntent(true);
+        GamePlatform.SetGameplayIntent(true);
         SceneManager.LoadScene(gameplayScene);
     }
 
@@ -76,16 +76,16 @@ public class GameManager : MonoBehaviour
         CancelGameOverRestart();
         CurrentRun.StopTimer();
         PlayerStats.RecordRun(CurrentRun);
-        YandexPlatformService.SetGameplayIntent(false);
-        YandexPlatformService.SetLocalPause(false);
+        GamePlatform.SetGameplayIntent(false);
+        GamePlatform.SetLocalPause(false);
         SceneManager.LoadScene(gameOverScene);
     }
 
     public void GoToMainMenu()
     {
         CancelGameOverRestart();
-        YandexPlatformService.SetGameplayIntent(false);
-        YandexPlatformService.SetLocalPause(false);
+        GamePlatform.SetGameplayIntent(false);
+        GamePlatform.SetLocalPause(false);
         SceneManager.LoadScene(mainMenuScene);
     }
 

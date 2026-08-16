@@ -102,6 +102,13 @@ InitTestScene*.unity*
 # Auto-generated scenes by play mode tests
 /[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
 
+# Unity Test Framework runtime receipts must not become player Resources.
+/Assets/Resources/PerformanceTestRun*.json
+/Assets/Resources/PerformanceTestRun*.json.meta
+
+# Codex/Unity-generated local solution view.
+/chaos-arena-multiplatform.slnx
+
 
 # ==== Claude Code local context ==== #
 Assets/Scripts/.claude/

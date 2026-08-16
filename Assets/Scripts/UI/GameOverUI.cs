@@ -26,7 +26,9 @@ public class GameOverUI : MonoBehaviour
             return;
 
         _newRunRequested = true;
-        if (!YandexAdsService.RequestFullscreenBefore(() => gameManager.CompleteGameOverRestart(requestToken)))
+        if (!GamePlatform.RequestInterstitialBefore(
+                PlatformAdBreak.RunEnd,
+                () => gameManager.CompleteGameOverRestart(requestToken)))
         {
             _newRunRequested = false;
             gameManager.CancelGameOverRestart();
@@ -41,7 +43,7 @@ public class GameOverUI : MonoBehaviour
 
         _newRunRequested = false;
         gameManager.CancelGameOverRestart();
-        YandexAdsService.CancelPendingFullscreenRequest();
+        GamePlatform.CancelPendingInterstitialRequest();
         gameManager.GoToMainMenu();
     }
 

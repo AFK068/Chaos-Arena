@@ -27,7 +27,7 @@ namespace ChaosArena.Platform.Tests
 
             Assert.That(jslib, Does.Contain("sdk.deviceInfo.type"));
             Assert.That(jslib, Does.Contain("OnYandexGamesDeviceTypeDetected"));
-            Assert.That(controls, Does.Contain("YandexPlatformService.TouchDeviceReady"));
+            Assert.That(controls, Does.Contain("GamePlatform.TouchDeviceReady"));
             Assert.That(controls, Does.Not.Contain("Touchscreen.current"));
         }
 
@@ -46,7 +46,7 @@ namespace ChaosArena.Platform.Tests
             Assert.That(initializationCallback, Is.GreaterThan(languageRead));
             Assert.That(platform, Does.Contain("NotifyLanguageReady();"));
             Assert.That(platform, Does.Contain("OnYandexGamesInitialized(FallbackLanguage);"));
-            Assert.That(localization, Does.Contain("YandexPlatformService.LanguageReady += OnPlatformLanguageReady"));
+            Assert.That(localization, Does.Contain("GamePlatform.LanguageReady += OnPlatformLanguageReady"));
         }
 
         [Test]

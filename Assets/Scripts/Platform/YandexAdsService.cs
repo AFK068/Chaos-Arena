@@ -1,3 +1,4 @@
+#if !CHAOS_PLATFORM_FOREIGN
 using System;
 using System.Runtime.InteropServices;
 using UnityEngine;
@@ -127,3 +128,4 @@ namespace ChaosArena.Platform
         }
     }
 }
+#endif

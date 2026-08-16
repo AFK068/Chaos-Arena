@@ -1,0 +1,20 @@
+{
+  "name": "CrazyGames.CrazySDK.Editor",
+  "rootNamespace": "CrazyGames",
+  "references": [
+    "CrazyGames.CrazySDK"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [
+    "CHAOS_PLATFORM_CRAZYGAMES"
+  ],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

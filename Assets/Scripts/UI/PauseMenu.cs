@@ -32,7 +32,7 @@ public class PauseMenu : MonoBehaviour
     public void Pause()
     {
         _isPaused = true;
-        YandexPlatformService.SetLocalPause(true);
+        GamePlatform.SetLocalPause(true);
         if (pausePanel != null) pausePanel.SetActive(true);
         NotifyOverlayVisibility();
     }
@@ -40,7 +40,7 @@ public class PauseMenu : MonoBehaviour
     public void Resume()
     {
         _isPaused = false;
-        YandexPlatformService.SetLocalPause(false);
+        GamePlatform.SetLocalPause(false);
         if (pausePanel != null) pausePanel.SetActive(false);
         NotifyOverlayVisibility();
     }
@@ -70,7 +70,7 @@ public class PauseMenu : MonoBehaviour
     void OnDestroy()
     {
         if (_isPaused)
-            YandexPlatformService.SetLocalPause(false);
+            GamePlatform.SetLocalPause(false);
     }
 
     private void NotifyOverlayVisibility() => OverlayVisibilityChanged?.Invoke(IsOverlayOpen);

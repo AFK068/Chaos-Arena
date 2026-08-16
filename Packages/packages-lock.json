@@ -10,6 +10,12 @@
         "extensions.unity.playerprefsex": "2.1.5"
       }
     },
+    "com.playgama.bridge": {
+      "version": "file:com.playgama.bridge",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {}
+    },
     "com.unity.2d.animation": {
       "version": "13.0.2",
       "depth": 0,

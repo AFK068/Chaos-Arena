@@ -1,3 +1,4 @@
+#if !CHAOS_PLATFORM_FOREIGN
 using System;
 using System.Runtime.InteropServices;
 using UnityEngine;
@@ -8,7 +9,7 @@ namespace ChaosArena.Platform
     /// Minimal, fail-open Yandex Games lifecycle integration. It deliberately
     /// excludes ads, player data, saves, and translated UI content.
     /// </summary>
-    public sealed class YandexPlatformService : MonoBehaviour
+    public sealed class YandexPlatformService : MonoBehaviour, IGamePlatform
     {
         private const string FallbackLanguage = "en";
 
@@ -50,6 +51,29 @@ namespace ChaosArena.Platform
         public static bool IsTouchDevice { get; private set; }
         public static bool IsTouchDeviceKnown { get; private set; }
 
+        public string ProfileId => "yandex";
+        public GamePlatformCapabilities Capabilities => new(
+            interstitialAds: true,
+            rewardedAds: false,
+            banners: false,
+            platformSave: true,
+            platformLanguage: true);
+
+        bool IGamePlatform.IsReady => IsBridgeReady;
+        string IGamePlatform.LanguageCode => LanguageCode;
+        bool IGamePlatform.IsTouchDevice => IsTouchDevice;
+        bool IGamePlatform.IsTouchDeviceKnown => IsTouchDeviceKnown;
+        event Action<string> IGamePlatform.LanguageReady
+        {
+            add => LanguageReady += value;
+            remove => LanguageReady -= value;
+        }
+        event Action<bool> IGamePlatform.TouchDeviceReady
+        {
+            add => TouchDeviceReady += value;
+            remove => TouchDeviceReady -= value;
+        }
+
         public static event Action<bool> TouchDeviceReady
         {
             add
@@ -62,6 +86,7 @@ namespace ChaosArena.Platform
         }
 
         private readonly GameplayStateMachine _state = new();
+        private RuntimePauseCoordinator? _pauseCoordinator;
         private bool _menuIsInteractive;
         private bool _gameReadyReported;
 
@@ -99,7 +124,9 @@ namespace ChaosArena.Platform
 
             Instance = this;
             DontDestroyOnLoad(gameObject);
+            _pauseCoordinator = new RuntimePauseCoordinator(new UnityRuntimePauseTarget());
             _state.GameplayStateChanged += ReportGameplayState;
+            GamePlatform.Install(this);
 
 #if UNITY_WEBGL && !UNITY_EDITOR
             YandexGames_Initialize(gameObject.name);
@@ -116,6 +143,8 @@ namespace ChaosArena.Platform
         private void OnDestroy()
         {
             _state.GameplayStateChanged -= ReportGameplayState;
+            _pauseCoordinator?.Release();
+            GamePlatform.Uninstall(this);
             if (Instance == this)
                 Instance = null;
         }
@@ -123,6 +152,14 @@ namespace ChaosArena.Platform
         public static void NotifyMainMenuInteractive() => Instance?.MarkMainMenuInteractive();
         public static void SetGameplayIntent(bool active) => Instance?.SetGameplayIntentInternal(active);
         public static void SetLocalPause(bool paused) => Instance?.SetLocalPauseInternal(paused);
+
+        void IGamePlatform.NotifyMainMenuInteractive() => MarkMainMenuInteractive();
+        void IGamePlatform.SetGameplayIntent(bool active) => SetGameplayIntentInternal(active);
+        void IGamePlatform.SetLocalPause(bool paused) => SetLocalPauseInternal(paused);
+        bool IGamePlatform.RequestInterstitialBefore(PlatformAdBreak adBreak, Action continuation) =>
+            YandexAdsService.RequestFullscreenBefore(continuation);
+        bool IGamePlatform.CancelPendingInterstitialRequest() =>
+            YandexAdsService.CancelPendingFullscreenRequest();
 
         private void MarkMainMenuInteractive()
         {
@@ -206,8 +243,7 @@ namespace ChaosArena.Platform
         {
             // Platform resume never reactivates sound or simulation while the
             // local pause owner still holds them.
-            AudioListener.pause = _state.ShouldPauseAudio;
-            Time.timeScale = _state.ShouldPauseSimulation ? 0f : 1f;
+            _pauseCoordinator?.Reconcile(_state.ShouldPauseSimulation, _state.ShouldPauseAudio);
         }
 
         private void NotifyLanguageReady()
@@ -289,3 +325,4 @@ namespace ChaosArena.Platform
         }
     }
 }
+#endif

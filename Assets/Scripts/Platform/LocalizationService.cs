@@ -42,13 +42,13 @@ namespace ChaosArena.Platform
             if (PlayerPrefs.HasKey(ManualLanguagePreferenceKey))
                 _selection.SetManualLanguage(PlayerPrefs.GetString(ManualLanguagePreferenceKey));
 
-            YandexPlatformService.LanguageReady += OnPlatformLanguageReady;
+            GamePlatform.LanguageReady += OnPlatformLanguageReady;
             ApplyCurrentLanguage(notify: false);
         }
 
         private void OnDestroy()
         {
-            YandexPlatformService.LanguageReady -= OnPlatformLanguageReady;
+            GamePlatform.LanguageReady -= OnPlatformLanguageReady;
             if (Instance == this)
                 Instance = null;
         }

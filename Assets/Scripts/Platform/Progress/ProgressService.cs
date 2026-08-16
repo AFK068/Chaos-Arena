@@ -52,7 +52,7 @@ namespace ChaosArena.Platform
 
         public void TickCloudSync() => _cloudSync?.Tick();
 
-        internal string SerializeSnapshot() => ProgressDocumentCodec.Serialize(_repository.Snapshot);
+        public string SerializeSnapshot() => ProgressDocumentCodec.Serialize(_repository.Snapshot);
 
     }
 }

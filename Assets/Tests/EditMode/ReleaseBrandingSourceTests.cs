@@ -18,7 +18,13 @@ namespace ChaosArena.Platform.Tests
 
             Assert.That(settings, Does.Contain("companyName: Antion"));
             Assert.That(settings, Does.Contain("bundleVersion: 0.0.0.1"));
+#if CHAOS_PLATFORM_FOREIGN
+            Assert.That(settings, Does.Not.Contain("webGLTemplate: PROJECT:Yandex"));
+            var profiles = File.ReadAllText("Assets/Editor/Multiplatform/ChaosMultiplatformBuild.cs");
+            Assert.That(profiles, Does.Contain("PlayerSettings.WebGL.template = \"PROJECT:Yandex\";"));
+#else
             Assert.That(settings, Does.Contain("webGLTemplate: PROJECT:Yandex"));
+#endif
         }
 
         [TestCase(IconPath, 512, 512)]

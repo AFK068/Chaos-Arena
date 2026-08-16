@@ -56,7 +56,7 @@ public sealed class MobileControlsController : MonoBehaviour
 
     private void Start()
     {
-        YandexPlatformService.TouchDeviceReady += OnTouchDeviceReady;
+        GamePlatform.TouchDeviceReady += OnTouchDeviceReady;
     }
 
     private void OnTouchDeviceReady(bool isTouchDevice)
@@ -100,7 +100,7 @@ public sealed class MobileControlsController : MonoBehaviour
 
     private void OnDestroy()
     {
-        YandexPlatformService.TouchDeviceReady -= OnTouchDeviceReady;
+        GamePlatform.TouchDeviceReady -= OnTouchDeviceReady;
         if (_pauseMenu != null)
             _pauseMenu.OverlayVisibilityChanged -= OnPauseOverlayVisibilityChanged;
         if (LocalizationService.Instance != null)

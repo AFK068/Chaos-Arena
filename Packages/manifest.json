@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "com.playgama.bridge": "https://github.com/playgama/bridge-unity.git#v2.0.0",
     "com.unity.2d.animation": "13.0.2",
     "com.unity.2d.aseprite": "3.0.1",
     "com.unity.2d.psdimporter": "12.0.1",

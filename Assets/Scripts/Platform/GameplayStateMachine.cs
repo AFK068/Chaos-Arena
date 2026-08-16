@@ -14,10 +14,11 @@ namespace ChaosArena.Platform
         public bool WantsGameplay { get; private set; }
         public bool IsLocalPauseOpen { get; private set; }
         public bool IsPlatformPaused { get; private set; }
+        public bool IsAdPaused { get; private set; }
 
-        public bool ShouldRunGameplay => WantsGameplay && !IsLocalPauseOpen && !IsPlatformPaused;
-        public bool ShouldPauseAudio => IsLocalPauseOpen || IsPlatformPaused;
-        public bool ShouldPauseSimulation => IsLocalPauseOpen || IsPlatformPaused;
+        public bool ShouldRunGameplay => WantsGameplay && !IsLocalPauseOpen && !IsPlatformPaused && !IsAdPaused;
+        public bool ShouldPauseAudio => IsLocalPauseOpen || IsPlatformPaused || IsAdPaused;
+        public bool ShouldPauseSimulation => IsLocalPauseOpen || IsPlatformPaused || IsAdPaused;
 
         public event Action<bool>? GameplayStateChanged;
 
@@ -42,6 +43,12 @@ namespace ChaosArena.Platform
         public void SetPlatformPause(bool paused)
         {
             IsPlatformPaused = paused;
+            ReconcileGameplay();
+        }
+
+        public void SetAdPause(bool paused)
+        {
+            IsAdPaused = paused;
             ReconcileGameplay();
         }
 

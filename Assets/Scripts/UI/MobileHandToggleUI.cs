@@ -17,7 +17,7 @@ public sealed class MobileHandToggleUI : MonoBehaviour
     {
         if (LocalizationService.Instance != null)
             LocalizationService.Instance.LanguageChanged += OnLanguageChanged;
-        YandexPlatformService.TouchDeviceReady += OnTouchDeviceReady;
+        GamePlatform.TouchDeviceReady += OnTouchDeviceReady;
 
         if (gameObject.activeSelf)
             RefreshLabel();
@@ -25,7 +25,7 @@ public sealed class MobileHandToggleUI : MonoBehaviour
 
     private void OnDisable()
     {
-        YandexPlatformService.TouchDeviceReady -= OnTouchDeviceReady;
+        GamePlatform.TouchDeviceReady -= OnTouchDeviceReady;
         if (LocalizationService.Instance != null)
             LocalizationService.Instance.LanguageChanged -= OnLanguageChanged;
     }
