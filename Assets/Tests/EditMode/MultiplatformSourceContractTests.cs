@@ -59,6 +59,35 @@ namespace ChaosArena.Platform.Tests
         }
 
         [Test]
+        public void DecompressionFallbackIsEnabledOnlyForPlaygama()
+        {
+            var source = File.ReadAllText(Path.Combine(
+                ProjectRoot,
+                "Assets/Editor/Multiplatform/ChaosMultiplatformBuild.cs"));
+
+            StringAssert.Contains("ConfigureCommonReleaseSettings(profile);", source);
+            StringAssert.Contains(
+                "string.Equals(profile, \"playgama\", StringComparison.Ordinal)",
+                source);
+            StringAssert.DoesNotContain("PlayerSettings.WebGL.decompressionFallback = true;", source);
+        }
+
+        [Test]
+        public void GameMonetizeUsesSharedSystemLanguagePolicy()
+        {
+            var source = File.ReadAllText(Path.Combine(
+                ProjectRoot,
+                "Assets/GameMonetizeV5/Demo Scene/Script/GameMonetizePlatformService.cs"));
+
+            StringAssert.Contains(
+                "LocalizationLanguagePolicy.FromSystemLanguage(Application.systemLanguage)",
+                source);
+            StringAssert.DoesNotContain(
+                "CompleteInitialization(LocalizationLanguagePolicy.English)",
+                source);
+        }
+
+        [Test]
         public void NeutralTemplateIsResponsiveAndUsedByNonPortalProfiles()
         {
             var template = File.ReadAllText(Path.Combine(

@@ -38,6 +38,21 @@ namespace ChaosArena.Platform.Tests
                 Is.EqualTo(LocalizationLanguagePolicy.English));
         }
 
+        [TestCase(SystemLanguage.Russian, "ru")]
+        [TestCase(SystemLanguage.Belarusian, "ru")]
+        [TestCase(SystemLanguage.Ukrainian, "ru")]
+        [TestCase(SystemLanguage.Turkish, "tr")]
+        [TestCase(SystemLanguage.English, "en")]
+        [TestCase(SystemLanguage.French, "en")]
+        public void SystemLanguageUsesSupportedLocalesOrEnglishFallback(
+            SystemLanguage systemLanguage,
+            string expectedLanguage)
+        {
+            Assert.That(
+                LocalizationLanguagePolicy.FromSystemLanguage(systemLanguage),
+                Is.EqualTo(expectedLanguage));
+        }
+
         [Test]
         public void ManualLanguageWinsUntilResetToAuto()
         {

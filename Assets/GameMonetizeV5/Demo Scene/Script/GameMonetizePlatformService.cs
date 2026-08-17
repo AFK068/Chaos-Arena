@@ -40,7 +40,7 @@ namespace ChaosArena.PlatformAdapters
             if (string.IsNullOrEmpty(gameId))
             {
                 Debug.LogWarning("GameMonetize profile is LOCAL_UNCONFIGURED_NOT_UPLOADABLE; SDK traffic is disabled.");
-                CompleteInitialization(LocalizationLanguagePolicy.English);
+                CompleteInitialization(ResolveStartupLanguage());
                 return;
             }
 
@@ -53,8 +53,11 @@ namespace ChaosArena.PlatformAdapters
             _configured = true;
             sdkObject.SetActive(true);
             DontDestroyOnLoad(sdkObject);
-            CompleteInitialization(LocalizationLanguagePolicy.English);
+            CompleteInitialization(ResolveStartupLanguage());
         }
+
+        private static string ResolveStartupLanguage() =>
+            LocalizationLanguagePolicy.FromSystemLanguage(Application.systemLanguage);
 
         protected override bool CanRequestInterstitial(PlatformAdBreak adBreak) =>
             _configured && adBreak == PlatformAdBreak.RunEnd;

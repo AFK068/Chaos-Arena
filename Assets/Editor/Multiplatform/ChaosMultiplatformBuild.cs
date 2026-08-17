@@ -204,16 +204,17 @@ public static class ChaosMultiplatformBuild
         PlayerSettings.SetScriptingDefineSymbols(
             NamedBuildTarget.WebGL,
             string.Join(";", defines.OrderBy(value => value, StringComparer.Ordinal)));
-        ConfigureCommonReleaseSettings();
+        ConfigureCommonReleaseSettings(profile);
         ConfigureCrazyResources(profile == "crazygames");
         AssetDatabase.SaveAssets();
         Debug.Log($"Configured Chaos Arena profile: {profile}");
     }
 
-    private static void ConfigureCommonReleaseSettings()
+    private static void ConfigureCommonReleaseSettings(string profile)
     {
         PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Brotli;
-        PlayerSettings.WebGL.decompressionFallback = false;
+        PlayerSettings.WebGL.decompressionFallback =
+            string.Equals(profile, "playgama", StringComparison.Ordinal);
         PlayerSettings.WebGL.dataCaching = true;
         PlayerSettings.WebGL.debugSymbolMode = WebGLDebugSymbolMode.Off;
         PlayerSettings.WebGL.exceptionSupport = WebGLExceptionSupport.ExplicitlyThrownExceptionsOnly;
