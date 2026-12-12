@@ -7,7 +7,6 @@ using TMPro;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
-using UnityEngine.TestTools;
 using UnityEngine.SceneManagement;
 
 public sealed class PressStart2PFontTests
@@ -98,25 +97,10 @@ public sealed class PressStart2PFontTests
         var generate = generatorType.GetMethod("Generate");
         Assert.That(generate, Is.Not.Null);
 
-        // The optional third-party MCP package can emit an unrelated asynchronous
-        // authorization error while Unity imports/saves assets.  It is not a
-        // generator result, so do not let that external connection state mask the
-        // two deterministic assertions below.
-        var previousIgnoreFailingMessages = LogAssert.ignoreFailingMessages;
-        LogAssert.ignoreFailingMessages = true;
-        (string MaterialGuid, long MaterialId, string AtlasGuid, long AtlasId) afterFirstRun;
-        (string MaterialGuid, long MaterialId, string AtlasGuid, long AtlasId) afterSecondRun;
-        try
-        {
-            generate.Invoke(null, null);
-            afterFirstRun = GetCanonicalSubassetIds();
-            generate.Invoke(null, null);
-            afterSecondRun = GetCanonicalSubassetIds();
-        }
-        finally
-        {
-            LogAssert.ignoreFailingMessages = previousIgnoreFailingMessages;
-        }
+        generate.Invoke(null, null);
+        var afterFirstRun = GetCanonicalSubassetIds();
+        generate.Invoke(null, null);
+        var afterSecondRun = GetCanonicalSubassetIds();
 
         Assert.That(afterFirstRun, Is.EqualTo(before));
         Assert.That(afterSecondRun, Is.EqualTo(before));

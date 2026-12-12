@@ -6,13 +6,6 @@ public enum DebuffType
     Burn = 3,
 }
 
-public enum ProjectileKind
-{
-    Basic = 0,
-    Poison = 1,
-}
-
-
 public readonly struct HitData
 {
     public int Damage { get; }

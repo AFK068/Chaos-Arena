@@ -13,7 +13,6 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float dashDuration = 0.15f;
     [SerializeField] private float dashCooldown = 3f;
     [SerializeField] private int dashCharges = 1;
-    [SerializeField] private int maxDashCharges = 3;
     [SerializeField] private TrailRenderer trail;
 
     private Rigidbody2D _rb;
@@ -32,8 +31,6 @@ public class PlayerMovement : MonoBehaviour
     private float _recoveryTimer;
 
     public bool IsDashing => _isDashing;
-    public int MaxCharges => dashCharges;
-    public int AbsoluteMaxCharges => maxDashCharges;
     public float[] ChargesCooldownNormalized => _chargesCooldown;
 
     private void Awake()
@@ -96,18 +93,6 @@ public class PlayerMovement : MonoBehaviour
     }
 
     public void ModifyMoveSpeed(float multiplier) => moveSpeed *= multiplier;
-
-    public void AddDashCharge()
-    {
-        if (dashCharges >= maxDashCharges) return;
-        dashCharges++;
-        _currentCharges++;
-        var newCooldowns = new float[dashCharges];
-        for (int i = 0; i < _chargesCooldown.Length; i++)
-            newCooldowns[i] = _chargesCooldown[i];
-        newCooldowns[dashCharges - 1] = 1f;
-        _chargesCooldown = newCooldowns;
-    }
 
     private void Update()
     {

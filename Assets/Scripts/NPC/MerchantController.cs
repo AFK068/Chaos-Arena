@@ -21,9 +21,6 @@ public class MerchantController : MonoBehaviour
         }
     }
 
-    [Header("Prices")]
-    [SerializeField] private int additionalItemPrice = 4;
-
     [Header("Shop")]
     [SerializeField] private GameObject coinPrefab;
     [SerializeField] private int coinsPerPurchase = 5;

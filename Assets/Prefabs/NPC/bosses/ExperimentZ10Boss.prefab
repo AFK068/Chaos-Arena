@@ -383,7 +383,6 @@ MonoBehaviour:
   moveSpeed: 4
   meleeRange: 2
   meleeSpeed: 6.3
-  followStopDistance: 0.3
   spriteLooksRightAtPositiveScaleX: 1
   dashSpeed: 16
   dashDuration: 0.8

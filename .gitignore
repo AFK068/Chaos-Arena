@@ -10,6 +10,8 @@
 /[Bb]uilds/
 /[Ll]ogs/
 /[Uu]ser[Ss]ettings/
+/Assets/_Recovery/
+/Assets/_Recovery.meta
 *.log
 
 # By default unity supports Blender asset imports, *.blend1 blender files do not need to be commited to version control.
@@ -34,6 +36,8 @@
 # Visual Studio cache directory
 .vscode/
 *.code-workspace
+.codex/
+.claude/
 
 # Rider cache directory
 .idea/
@@ -47,6 +51,7 @@ ExportedObj/
 *.csproj
 *.unityproj
 *.sln
+*.slnx
 *.suo
 *.tmp
 *.user
@@ -101,10 +106,6 @@ InitTestScene*.unity*
 
 # Auto-generated scenes by play mode tests
 /[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
-
-
-# ==== Claude Code local context ==== #
-Assets/Scripts/.claude/
 
 # ==== MacOS ==== #
 

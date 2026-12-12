@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 using Pathfinding;
 
-public class ExperimentZ10Boss : MonoBehaviour, IDamageable
+public class ExperimentZ10Boss : MonoBehaviour
 {
     [Header("Sprites")]
     [SerializeField] private SpriteRenderer spriteRenderer;
@@ -19,7 +19,6 @@ public class ExperimentZ10Boss : MonoBehaviour, IDamageable
     [SerializeField] private float moveSpeed = 3f;
     [SerializeField] private float meleeRange = 3f;
     [SerializeField] private float meleeSpeed = 6f;
-    [SerializeField] private float followStopDistance = 0.3f;
     [SerializeField] private bool spriteLooksRightAtPositiveScaleX = true;
 
     [Header("Dash Attack")]
@@ -94,7 +93,6 @@ public class ExperimentZ10Boss : MonoBehaviour, IDamageable
     {
         _player = GameObject.FindGameObjectWithTag("Player")?.transform;
         _playerCollider = _player != null ? _player.GetComponent<Collider2D>() : null;
-        Debug.Log($"[ExpZ10] Start — player={_player != null}, rb={_rb != null}, aiPath={_aiPath != null}");
 
         if (_aiPath != null)
         {
@@ -121,11 +119,6 @@ public class ExperimentZ10Boss : MonoBehaviour, IDamageable
         }
     }
 
-    public void ApplyHit(HitData hitData)
-    {
-        if (_dead) return;
-    }
-
     public bool TryPlayDeathAnimation()
     {
         if (_dead) return false;
@@ -139,7 +132,6 @@ public class ExperimentZ10Boss : MonoBehaviour, IDamageable
     private IEnumerator MainRoutine()
     {
         float dashTimer = 0f;
-        int _tick = 0;
 
         while (true)
         {
@@ -148,10 +140,6 @@ public class ExperimentZ10Boss : MonoBehaviour, IDamageable
 
             float dist = GetCombatDistanceToPlayer();
             dashTimer -= Time.deltaTime;
-
-            _tick++;
-            if (_tick % 60 == 0)
-                Debug.Log($"[ExpZ10] tick — pos={transform.position} playerPos={_player.position} dist={dist:F1} canMove={_aiPath?.canMove} dest={_aiPath?.destination}");
 
             // Attack1 — после старта всегда доигрывается до конца
             if (_attack1Locked)

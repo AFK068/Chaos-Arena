@@ -171,7 +171,7 @@ public sealed class FirstRoomTutorial : MonoBehaviour
         text.enableAutoSizing = true;
         text.fontSizeMin = FirstRoomTutorialLayout.FontSizeMin;
         text.fontSizeMax = FirstRoomTutorialLayout.FontSizeMax;
-        text.enableWordWrapping = false;
+        text.textWrappingMode = TextWrappingModes.NoWrap;
         text.overflowMode = TextOverflowModes.Ellipsis;
         text.color = color;
         text.raycastTarget = false;

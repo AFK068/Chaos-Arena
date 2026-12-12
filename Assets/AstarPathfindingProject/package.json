@@ -29,13 +29,6 @@
     "publishConfig": {
         "registry": "https://arongranberg.com/packages_forward/"
     },
-    "samples": [
-        {
-            "description": "Additional examples",
-            "displayName": "Example scenes",
-            "path": "ExampleScenes~"
-        }
-    ],
     "unity": "2019.3",
     "unityRelease": "0f3",
     "version": "4.2.17"

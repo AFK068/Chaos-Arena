@@ -1,12 +1,8 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using Pathfinding;
-#if UNITY_EDITOR
-using UnityEditor;
-#endif
 
-public class HulkZBoss : MonoBehaviour, IDamageable
+public class HulkZBoss : MonoBehaviour
 {
     [Header("Sprites")]
     [SerializeField] private Sprite[] idleFrames;
@@ -90,8 +86,6 @@ public class HulkZBoss : MonoBehaviour, IDamageable
     private void Start()
     {
         _player = GameObject.FindGameObjectWithTag("Player")?.transform;
-        Debug.Log($"[HulkZ] Start — player={_player != null}, sr={_sr != null}, rb={_rb != null}, aiPath={_aiPath != null}");
-        Debug.Log($"[HulkZ] Frames — idle={idleFrames?.Length}, walk={walkFrames?.Length}, attack={attackFrames?.Length}, death={deathFrames?.Length}");
         if (_aiPath != null)
         {
             _aiPath.enabled = true;
@@ -104,7 +98,6 @@ public class HulkZBoss : MonoBehaviour, IDamageable
         _mainRoutine = StartCoroutine(WanderRoutine());
     }
 
-    private int _debugFrameLog;
     private void Update()
     {
         if (_currentFrames == null || _currentFrames.Length == 0 || _currentFps <= 0f) return;
@@ -114,15 +107,7 @@ public class HulkZBoss : MonoBehaviour, IDamageable
             _frameTimer -= 1f / _currentFps;
             _frameIndex = (_frameIndex + 1) % _currentFrames.Length;
             if (_sr != null) _sr.sprite = _currentFrames[_frameIndex];
-            _debugFrameLog++;
-            if (_debugFrameLog % 10 == 0)
-                Debug.Log($"[HulkZ] Frame tick — sr_go={_sr?.gameObject?.name} sprite={_sr?.sprite?.name} idx={_frameIndex}/{_currentFrames.Length}");
         }
-    }
-
-    public void ApplyHit(HitData hitData)
-    {
-        if (_dead) return;
     }
 
     public bool TryPlayDeathAnimation()
@@ -178,7 +163,6 @@ public class HulkZBoss : MonoBehaviour, IDamageable
     private IEnumerator ChargeRoutine()
     {
         // разгон — стоп, анимация атаки
-        Debug.Log("[HulkZ] ChargeRoutine START — windup");
         SetFrames(HasFrames(attackFrames) ? attackFrames : idleFrames);
         StopVelocity();
 
@@ -190,24 +174,19 @@ public class HulkZBoss : MonoBehaviour, IDamageable
         yield return new WaitForSeconds(chargeWindupDuration);
 
         // выключаем A* только на время заряда и задаём velocity каждый фрейм
-        Debug.Log($"[HulkZ] ChargeRoutine — charging dir={chargeDir}");
         if (_aiPath != null) _aiPath.canMove = false;
 
         var chargeStart = transform.position;
         float elapsed = 0f;
-        int loopCount = 0;
         while (elapsed < chargeDuration)
         {
             float dist = Vector2.Distance(transform.position, chargeStart);
-            if (dist >= chargeMaxDistance) { Debug.Log($"[HulkZ] Charge stopped by distance {dist:F2}"); break; }
+            if (dist >= chargeMaxDistance) break;
             if (_rb != null) _rb.linearVelocity = chargeDir * chargeSpeed;
             elapsed += Time.fixedDeltaTime;
-            loopCount++;
-            if (loopCount % 30 == 0) Debug.Log($"[HulkZ] Charge loop — elapsed={elapsed:F2} pos={transform.position}");
             yield return new WaitForFixedUpdate();
         }
 
-        Debug.Log("[HulkZ] ChargeRoutine END — back to wander");
         if (_rb != null) _rb.linearVelocity = Vector2.zero;
         if (_aiPath != null) _aiPath.canMove = true;
 
