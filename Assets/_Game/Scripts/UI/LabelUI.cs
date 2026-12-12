@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using TMPro;
 using ChaosArena.Shared;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class LabelUI : MonoBehaviour
 {
@@ -12,7 +11,6 @@ public class LabelUI : MonoBehaviour
     private TextMeshProUGUI _text;
     private CanvasGroup _canvasGroup;
     private Transform _followTarget;
-    private Transform _currentSource;
     private ProximityLabel _currentLabel;
     private Vector3 _worldOffset;
     private Coroutine _fadeCoroutine;
@@ -32,14 +30,7 @@ public class LabelUI : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
-        _canvas = gameObject.AddComponent<Canvas>();
-        _canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        _canvas.sortingOrder = 100;
-        var scaler = gameObject.AddComponent<CanvasScaler>();
-        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scaler.referenceResolution = new Vector2(1920f, 1080f);
-        scaler.matchWidthOrHeight = 0.5f;
-
+        _canvas = MessageOverlay.CreateCanvas(gameObject, 100);
         var container = new GameObject("Label");
         container.transform.SetParent(transform, false);
         _labelRect = container.AddComponent<RectTransform>();
@@ -49,31 +40,9 @@ public class LabelUI : MonoBehaviour
         // exceeds this deliberately bounded tooltip area.
         _labelRect.sizeDelta = new Vector2(760f, 560f);
 
-        _canvasGroup = container.AddComponent<CanvasGroup>();
-        _canvasGroup.alpha = 0f;
-        _canvasGroup.blocksRaycasts = false;
-
-        var textGo = new GameObject("Text");
-        textGo.transform.SetParent(container.transform, false);
-        var textRect = textGo.AddComponent<RectTransform>();
-        textRect.anchorMin = Vector2.zero;
-        textRect.anchorMax = Vector2.one;
-        textRect.offsetMin = Vector2.zero;
-        textRect.offsetMax = Vector2.zero;
-
-        _text = textGo.AddComponent<TextMeshProUGUI>();
-        _text.fontSize = 24f;
-        _text.enableAutoSizing = true;
-        _text.fontSizeMin = 18f;
-        _text.fontSizeMax = 24f;
-        _text.alignment = TextAlignmentOptions.Center;
-        _text.color = new Color(0.96f, 0.88f, 0.70f, 1f);
-        _text.textWrappingMode = TextWrappingModes.Normal;
+        _text = MessageOverlay.CreateText(container, 24f, out _canvasGroup);
         _text.overflowMode = TextOverflowModes.Ellipsis;
         _text.margin = new Vector4(24f, 0f, 24f, 0f);
-
-        var font = Resources.Load<TMP_FontAsset>("Fonts & Materials/Press Start 2P Font");
-        if (font != null) _text.font = font;
 
         if (LocalizationService.Instance != null)
             LocalizationService.Instance.LanguageChanged += OnLanguageChanged;
@@ -91,7 +60,8 @@ public class LabelUI : MonoBehaviour
 
     private void Update()
     {
-        if (_followTarget != null && _player != null)
+        if (_followTarget == null) return;
+        if (_player != null)
         {
             var dir = (_player.position - _followTarget.position).normalized;
             _targetRotation = dir.x * 6f;
@@ -129,7 +99,7 @@ public class LabelUI : MonoBehaviour
 
     public void Unregister(ProximityLabel label)
     {
-        _stack.Remove(label);
+        if (!_stack.Remove(label)) return;
         if (_stack.Count > 0)
             ShowTop();
         else
@@ -139,7 +109,6 @@ public class LabelUI : MonoBehaviour
     private void ShowTop()
     {
         var top = _stack[_stack.Count - 1];
-        _currentSource = top.transform;
         _currentLabel = top;
         _followTarget = top.transform;
         _worldOffset = top.Offset;
@@ -150,31 +119,6 @@ public class LabelUI : MonoBehaviour
 
     private void HideAll()
     {
-        _currentSource = null;
-        _currentLabel = null;
-        _followTarget = null;
-        _player = null;
-        _targetRotation = 0f;
-        if (_fadeCoroutine != null) StopCoroutine(_fadeCoroutine);
-        _fadeCoroutine = StartCoroutine(Fade(0f));
-    }
-
-    public void Show(Transform target, Vector3 offset, string label, Transform player)
-    {
-        _currentSource = target;
-        _currentLabel = null;
-        _followTarget = target;
-        _worldOffset = offset;
-        _text.text = label;
-        _player = player;
-        if (_fadeCoroutine != null) StopCoroutine(_fadeCoroutine);
-        _fadeCoroutine = StartCoroutine(Fade(1f));
-    }
-
-    public void Hide(Transform source)
-    {
-        if (_currentSource != source) return;
-        _currentSource = null;
         _currentLabel = null;
         _followTarget = null;
         _player = null;

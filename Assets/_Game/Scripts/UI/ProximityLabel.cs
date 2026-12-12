@@ -36,6 +36,11 @@ public class ProximityLabel : MonoBehaviour
         LabelUI.Instance.Register(this, other.transform);
     }
 
+    private void OnDisable()
+    {
+        if (LabelUI.Instance != null) LabelUI.Instance.Unregister(this);
+    }
+
     private void OnTriggerExit2D(Collider2D other)
     {
         if (!other.TryGetComponent<PlayerWallet>(out _)) return;
