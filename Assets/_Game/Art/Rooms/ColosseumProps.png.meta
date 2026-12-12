@@ -1,0 +1,823 @@
+fileFormatVersion: 2
+guid: 8e4b9f95a10c94986a37791e0283449e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6905906518157495376
+    second: ColosseumProps_0
+  - first:
+      213: -1436960618532345675
+    second: ColosseumProps_1
+  - first:
+      213: 1023046839118793910
+    second: ColosseumProps_2
+  - first:
+      213: 1705200523622445166
+    second: ColosseumProps_3
+  - first:
+      213: 5089141481711169592
+    second: ColosseumProps_4
+  - first:
+      213: 7210805529730950820
+    second: ColosseumProps_5
+  - first:
+      213: -1759426356376040654
+    second: ColosseumProps_6
+  - first:
+      213: -4342866673237709563
+    second: ColosseumProps_7
+  - first:
+      213: 3403255331994625913
+    second: ColosseumProps_8
+  - first:
+      213: 7011883565822562098
+    second: ColosseumProps_9
+  - first:
+      213: 2238586382078387135
+    second: ColosseumProps_10
+  - first:
+      213: 6349494272162630031
+    second: ColosseumProps_11
+  - first:
+      213: 4423267497162713781
+    second: ColosseumProps_12
+  - first:
+      213: -3454260097095470762
+    second: ColosseumProps_13
+  - first:
+      213: -4142226062837243990
+    second: ColosseumProps_14
+  - first:
+      213: -8224031421232506476
+    second: ColosseumProps_15
+  - first:
+      213: -7329316526517692009
+    second: ColosseumProps_16
+  - first:
+      213: 6223145117033983835
+    second: ColosseumProps_17
+  - first:
+      213: -8918048092002971416
+    second: ColosseumProps_18
+  - first:
+      213: -8157743996842751184
+    second: ColosseumProps_19
+  - first:
+      213: 1648249760155451984
+    second: ColosseumProps_20
+  - first:
+      213: 472288865626742686
+    second: ColosseumProps_21
+  - first:
+      213: 3684145018964544043
+    second: ColosseumProps_22
+  - first:
+      213: -6210065357352962077
+    second: ColosseumProps_23
+  - first:
+      213: 4140370904490919164
+    second: ColosseumProps_24
+  - first:
+      213: -2391584167823828167
+    second: ColosseumProps_25
+  - first:
+      213: 5734778953049341547
+    second: ColosseumProps_26
+  - first:
+      213: 3805453165783551357
+    second: ColosseumProps_27
+  - first:
+      213: -6707737256883202521
+    second: ColosseumProps_28
+  - first:
+      213: 5317536562323368955
+    second: ColosseumProps_29
+  - first:
+      213: -6581929681534337962
+    second: ColosseumProps_30
+  - first:
+      213: 4967861013746826489
+    second: ColosseumProps_31
+  - first:
+      213: -4304151707230884554
+    second: ColosseumProps_32
+  - first:
+      213: -356827884570756553
+    second: ColosseumProps_33
+  - first:
+      213: 5545226600152819234
+    second: ColosseumProps_34
+  - first:
+      213: -2577833204582981587
+    second: ColosseumProps_35
+  - first:
+      213: -4294529086454938112
+    second: ColosseumProps_36
+  - first:
+      213: 4826494032264425582
+    second: ColosseumProps_37
+  - first:
+      213: -7114113695395118630
+    second: ColosseumProps_38
+  - first:
+      213: -8628310726015279035
+    second: ColosseumProps_39
+  - first:
+      213: -8923688956135753165
+    second: ColosseumProps_40
+  - first:
+      213: -3304448841988307203
+    second: ColosseumProps_41
+  - first:
+      213: -6520498664835491681
+    second: ColosseumProps_42
+  - first:
+      213: -1731779431740249053
+    second: ColosseumProps_43
+  - first:
+      213: 5415701564428613038
+    second: ColosseumProps_44
+  - first:
+      213: 8403146451733636927
+    second: ColosseumProps_45
+  - first:
+      213: 2996594315123489604
+    second: ColosseumProps_46
+  - first:
+      213: -8480578698766876792
+    second: ColosseumProps_47
+  - first:
+      213: 6021613204649028252
+    second: ColosseumProps_48
+  - first:
+      213: 4991159503901823077
+    second: ColosseumProps_49
+  - first:
+      213: 8412809767151087677
+    second: ColosseumProps_50
+  - first:
+      213: -452910860205142884
+    second: ColosseumProps_51
+  - first:
+      213: 7739801660802504229
+    second: ColosseumProps_52
+  - first:
+      213: 3598164135277600533
+    second: ColosseumProps_53
+  - first:
+      213: -6732782149562033949
+    second: ColosseumProps_54
+  - first:
+      213: 120388430783522475
+    second: ColosseumProps_55
+  - first:
+      213: -3849732930437702260
+    second: ColosseumProps_56
+  - first:
+      213: -8301561831035886739
+    second: ColosseumProps_57
+  - first:
+      213: 7115378183740829516
+    second: ColosseumProps_58
+  - first:
+      213: -464007450798931033
+    second: ColosseumProps_59
+  - first:
+      213: -1579847968638237576
+    second: ColosseumProps_60
+  - first:
+      213: -8054867693598847301
+    second: ColosseumProps_61
+  - first:
+      213: -254308615757295308
+    second: ColosseumProps_62
+  - first:
+      213: 797842765613453350
+    second: ColosseumProps_63
+  - first:
+      213: 350649097691888836
+    second: ColosseumProps_64
+  - first:
+      213: -994723110482112865
+    second: ColosseumProps_65
+  - first:
+      213: 443613021651012974
+    second: ColosseumProps_66
+  - first:
+      213: 2694693109836977131
+    second: ColosseumProps_67
+  - first:
+      213: 6414029236499160977
+    second: ColosseumProps_68
+  - first:
+      213: -545398438895006947
+    second: ColosseumProps_69
+  - first:
+      213: -7574300190259670645
+    second: ColosseumProps_70
+  - first:
+      213: -2334469501220774727
+    second: ColosseumProps_71
+  - first:
+      213: -703781861976563826
+    second: ColosseumProps_72
+  - first:
+      213: 8769887622822519647
+    second: ColosseumProps_73
+  - first:
+      213: 5245552728368848227
+    second: ColosseumProps_74
+  - first:
+      213: 1962779105515863067
+    second: ColosseumProps_75
+  - first:
+      213: -1053570973447404667
+    second: ColosseumProps_76
+  - first:
+      213: 8577316026290894063
+    second: ColosseumProps_77
+  - first:
+      213: 1832065442300627576
+    second: ColosseumProps_78
+  - first:
+      213: -9161705286314823922
+    second: ColosseumProps_79
+  - first:
+      213: -6638825323799185881
+    second: ColosseumProps_80
+  - first:
+      213: 1528398848279150704
+    second: ColosseumProps_81
+  - first:
+      213: 2751455677259737664
+    second: ColosseumProps_82
+  - first:
+      213: -8195076401580102096
+    second: ColosseumProps_83
+  - first:
+      213: -6208312840378578660
+    second: ColosseumProps_84
+  - first:
+      213: -4337918756059788691
+    second: ColosseumProps_85
+  - first:
+      213: 7052921176498470358
+    second: ColosseumProps_86
+  - first:
+      213: 5059689890339373480
+    second: ColosseumProps_87
+  - first:
+      213: -8482068789832838630
+    second: ColosseumProps_88
+  - first:
+      213: -1226529900991976139
+    second: ColosseumProps_89
+  - first:
+      213: -5933631144583038494
+    second: ColosseumProps_90
+  - first:
+      213: 8921594101255263855
+    second: ColosseumProps_91
+  - first:
+      213: 5825057880202883189
+    second: ColosseumProps_92
+  - first:
+      213: -1430238236968539258
+    second: ColosseumProps_93
+  - first:
+      213: 8464920326675690879
+    second: ColosseumProps_94
+  - first:
+      213: 3692444605417690623
+    second: ColosseumProps_95
+  - first:
+      213: -331520739655899804
+    second: ColosseumProps_96
+  - first:
+      213: -3982696988268712344
+    second: ColosseumProps_97
+  - first:
+      213: -1005590615749223630
+    second: ColosseumProps_98
+  - first:
+      213: -5159220303185972282
+    second: ColosseumProps_99
+  - first:
+      213: -2333407723770632087
+    second: ColosseumProps_100
+  - first:
+      213: 2017189964040278204
+    second: ColosseumProps_101
+  - first:
+      213: 8379692514849949032
+    second: ColosseumProps_102
+  - first:
+      213: 5971952729800944634
+    second: ColosseumProps_103
+  - first:
+      213: -5283086190755807332
+    second: ColosseumProps_104
+  - first:
+      213: 5212749360999352469
+    second: ColosseumProps_105
+  - first:
+      213: 7172236340287258053
+    second: ColosseumProps_106
+  - first:
+      213: -8034557031324993432
+    second: ColosseumProps_107
+  - first:
+      213: -2150906301852567322
+    second: ColosseumProps_108
+  - first:
+      213: 7436449324039168273
+    second: ColosseumProps_109
+  - first:
+      213: 4678572662463940755
+    second: ColosseumProps_110
+  - first:
+      213: -6306340021520266927
+    second: ColosseumProps_111
+  - first:
+      213: 897143136730480863
+    second: ColosseumProps_112
+  - first:
+      213: -5649189418150867780
+    second: ColosseumProps_113
+  - first:
+      213: 2510066247790835868
+    second: ColosseumProps_114
+  - first:
+      213: -5952740665867748858
+    second: ColosseumProps_115
+  - first:
+      213: 6366517040191547080
+    second: ColosseumProps_116
+  - first:
+      213: 6617822997548247026
+    second: ColosseumProps_117
+  - first:
+      213: 8035091069500528868
+    second: ColosseumProps_118
+  - first:
+      213: -5709101672739159997
+    second: ColosseumProps_119
+  - first:
+      213: 9040778395869682617
+    second: ColosseumProps_120
+  - first:
+      213: 1120989196251324980
+    second: ColosseumProps_121
+  - first:
+      213: -1735797417789732596
+    second: ColosseumProps_122
+  - first:
+      213: -6072656621000094828
+    second: ColosseumProps_123
+  - first:
+      213: -3965175056329654281
+    second: ColosseumProps_124
+  - first:
+      213: -1611889167143385620
+    second: ColosseumProps_125
+  - first:
+      213: -7272868477040413637
+    second: ColosseumProps_126
+  - first:
+      213: 2253556178257203886
+    second: ColosseumProps_127
+  - first:
+      213: -1485064224713677818
+    second: ColosseumProps_128
+  - first:
+      213: -1062486894426585057
+    second: ColosseumProps_129
+  - first:
+      213: 1833099322339594370
+    second: ColosseumProps_130
+  - first:
+      213: 5711947460706552250
+    second: ColosseumProps_131
+  - first:
+      213: 6652966073453177479
+    second: ColosseumProps_132
+  - first:
+      213: 6628350736362993233
+    second: ColosseumProps_133
+  - first:
+      213: -6495838583642561358
+    second: ColosseumProps_134
+  - first:
+      213: -9134078293870265072
+    second: ColosseumProps_135
+  - first:
+      213: 903266637843931564
+    second: ColosseumProps_136
+  - first:
+      213: -5170817756085991379
+    second: ColosseumProps_137
+  - first:
+      213: 8199606983038219559
+    second: ColosseumProps_138
+  - first:
+      213: -7350278444499668817
+    second: ColosseumProps_139
+  - first:
+      213: 8883819838861259997
+    second: ColosseumProps_140
+  - first:
+      213: 2642090159779068370
+    second: ColosseumProps_141
+  - first:
+      213: 1528682122499211262
+    second: ColosseumProps_142
+  - first:
+      213: -2134596642071921218
+    second: ColosseumProps_143
+  - first:
+      213: -4342215249926898861
+    second: ColosseumProps_144
+  - first:
+      213: 3209532291996404624
+    second: ColosseumProps_145
+  - first:
+      213: 5687690001750384362
+    second: ColosseumProps_146
+  - first:
+      213: -7922341019948960929
+    second: ColosseumProps_147
+  - first:
+      213: 2535677823834402226
+    second: ColosseumProps_148
+  - first:
+      213: 2727193378786391623
+    second: ColosseumProps_149
+  - first:
+      213: 1324898895241881940
+    second: ColosseumProps_150
+  - first:
+      213: 2573267012809639277
+    second: ColosseumProps_151
+  - first:
+      213: -4748359631100139265
+    second: ColosseumProps_152
+  - first:
+      213: 5240140536224746818
+    second: ColosseumProps_153
+  - first:
+      213: -2390894414211888043
+    second: ColosseumProps_154
+  - first:
+      213: 6908876142841111315
+    second: ColosseumProps_155
+  - first:
+      213: -6796988109067838052
+    second: ColosseumProps_156
+  - first:
+      213: -665235568559640259
+    second: ColosseumProps_157
+  - first:
+      213: -1406295012961208006
+    second: ColosseumProps_158
+  - first:
+      213: 8459160135989182199
+    second: ColosseumProps_159
+  - first:
+      213: -2533734796089637564
+    second: ColosseumProps_160
+  - first:
+      213: -3337465034041096923
+    second: ColosseumProps_161
+  - first:
+      213: 7661083193126105357
+    second: ColosseumProps_162
+  - first:
+      213: 5718282169450063428
+    second: ColosseumProps_163
+  - first:
+      213: -8287754391492010904
+    second: ColosseumProps_164
+  - first:
+      213: -5234421578206622200
+    second: ColosseumProps_165
+  - first:
+      213: 8803307136112316703
+    second: ColosseumProps_166
+  - first:
+      213: -7748275822627004355
+    second: ColosseumProps_167
+  - first:
+      213: 8545797013921702177
+    second: ColosseumProps_168
+  - first:
+      213: -3651551821799913476
+    second: ColosseumProps_169
+  - first:
+      213: -8656127807011204673
+    second: ColosseumProps_170
+  - first:
+      213: -6127998698941366743
+    second: ColosseumProps_171
+  - first:
+      213: -3546005834821078177
+    second: ColosseumProps_172
+  - first:
+      213: 7359117276193417963
+    second: ColosseumProps_173
+  - first:
+      213: -7225790327376057348
+    second: ColosseumProps_174
+  - first:
+      213: 3190269914591783772
+    second: ColosseumProps_175
+  - first:
+      213: -2292790793245327097
+    second: ColosseumProps_176
+  - first:
+      213: 2587504934331146273
+    second: ColosseumProps_177
+  - first:
+      213: -3095256442765258456
+    second: ColosseumProps_178
+  - first:
+      213: 2379768982448996876
+    second: ColosseumProps_179
+  - first:
+      213: -4487767161203914474
+    second: ColosseumProps_180
+  - first:
+      213: 8292538760888498810
+    second: ColosseumProps_181
+  - first:
+      213: 1724245629798275035
+    second: ColosseumProps_182
+  - first:
+      213: -6571145771838635016
+    second: ColosseumProps_183
+  - first:
+      213: 5058426779119519164
+    second: ColosseumProps_184
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 0
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Skull
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 602
+        width: 496
+        height: 306
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -248, y: -153}
+        - {x: -248, y: 153}
+        - {x: 248, y: 153}
+        - {x: 248, y: -153}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f582eb031971b46579ca9564f10c97ac
+      internalID: -267400330
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Brazier
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 55
+        width: 380
+        height: 352
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -190, y: -176}
+        - {x: -190, y: 176}
+        - {x: 190, y: 176}
+        - {x: 190, y: -176}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e01fc624d8bce46698f21e2e7d873b2f
+      internalID: -1700480855
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlameA
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 90
+        width: 354
+        height: 356
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -177, y: -178}
+        - {x: -177, y: 178}
+        - {x: 177, y: 178}
+        - {x: 177, y: -178}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36ef393778ff442c28296817266732d4
+      internalID: 1296745976
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlameB
+      rect:
+        serializedVersion: 2
+        x: 1103
+        y: 90
+        width: 354
+        height: 356
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -177, y: -178}
+        - {x: -177, y: 178}
+        - {x: 177, y: 178}
+        - {x: 177, y: -178}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf9a35a12dec44dcbbe0ff252c2d294d
+      internalID: 1714080091
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ember
+      rect:
+        serializedVersion: 2
+        x: 741
+        y: 122
+        width: 41
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -20, y: 5}
+        - {x: -20, y: 8}
+        - {x: 17, y: 8}
+        - {x: 17, y: 6}
+        - {x: 20, y: 6}
+        - {x: 20, y: -2}
+        - {x: 17, y: -2}
+        - {x: 17, y: -5}
+        - {x: 13, y: -5}
+        - {x: 13, y: -7}
+        - {x: 6, y: -7}
+        - {x: 6, y: -8}
+        - {x: -6, y: -8}
+        - {x: -6, y: -6}
+        - {x: -12, y: -6}
+        - {x: -12, y: -3}
+        - {x: -16, y: -3}
+        - {x: -16, y: 1}
+        - {x: -18, y: 1}
+        - {x: -18, y: 5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fee4480a73c04cd0992944c316a1bb8
+      internalID: -796469235
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 00f8f8d1621fa4667a466ccff3582132
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Brazier: -1700480855
+      Ember: -796469235
+      FlameA: 1296745976
+      FlameB: 1714080091
+      Skull: -267400330
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

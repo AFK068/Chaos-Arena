@@ -1,0 +1,366 @@
+fileFormatVersion: 2
+guid: 6caec25de5c9b4916bb8b84829989465
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3395768773840239312
+    second: ColosseumGates_0
+  - first:
+      213: -7400549852478521940
+    second: ColosseumGates_1
+  - first:
+      213: 4931280093482804957
+    second: ColosseumGates_2
+  - first:
+      213: 393226446334767849
+    second: ColosseumGates_3
+  - first:
+      213: 6978410904274451154
+    second: ColosseumGates_4
+  - first:
+      213: 3605481172092303884
+    second: ColosseumGates_5
+  - first:
+      213: -5024691782660986550
+    second: ColosseumGates_6
+  - first:
+      213: -8513920010415135789
+    second: ColosseumGates_7
+  - first:
+      213: -595989473149177176
+    second: ColosseumGates_8
+  - first:
+      213: 4697945330025007881
+    second: ColosseumGates_9
+  - first:
+      213: -6989713795250146435
+    second: ColosseumGates_10
+  - first:
+      213: -4043832793549325169
+    second: ColosseumGates_11
+  - first:
+      213: 3434338533229271257
+    second: ColosseumGates_12
+  - first:
+      213: 3510935079814571059
+    second: ColosseumGates_13
+  - first:
+      213: -4327564959596764638
+    second: ColosseumGates_14
+  - first:
+      213: -1421129451133111564
+    second: ColosseumGates_15
+  - first:
+      213: 5250729005971010254
+    second: ColosseumGates_16
+  - first:
+      213: 3485058551759055590
+    second: ColosseumGates_17
+  - first:
+      213: -7531046487482002661
+    second: ColosseumGates_18
+  - first:
+      213: -1548939715561917507
+    second: ColosseumGates_19
+  - first:
+      213: 9212162990725052321
+    second: ColosseumGates_20
+  - first:
+      213: 1052342104585000719
+    second: ColosseumGates_21
+  - first:
+      213: 9165420472852370633
+    second: ColosseumGates_22
+  - first:
+      213: 6855513466595783632
+    second: ColosseumGates_23
+  - first:
+      213: 7710725609759492818
+    second: ColosseumGates_24
+  - first:
+      213: -8853672704549182057
+    second: ColosseumGates_25
+  - first:
+      213: -4761807170516544452
+    second: ColosseumGates_26
+  - first:
+      213: 6229853040752229179
+    second: ColosseumGates_27
+  - first:
+      213: 8948180902392718578
+    second: ColosseumGates_28
+  - first:
+      213: -484347214491550643
+    second: ColosseumGates_29
+  - first:
+      213: 2896678878516639459
+    second: ColosseumGates_30
+  - first:
+      213: -6875655028191335681
+    second: ColosseumGates_31
+  - first:
+      213: 3606612442171097751
+    second: ColosseumGates_32
+  - first:
+      213: -5910314943932798174
+    second: ColosseumGates_33
+  - first:
+      213: -7976513024438863361
+    second: ColosseumGates_34
+  - first:
+      213: 8692748974156263037
+    second: ColosseumGates_35
+  - first:
+      213: 5594072598049542744
+    second: ColosseumGates_36
+  - first:
+      213: 5937358173865550754
+    second: ColosseumGates_37
+  - first:
+      213: 3149967645781080809
+    second: ColosseumGates_38
+  - first:
+      213: -5742131719690113972
+    second: ColosseumGates_39
+  - first:
+      213: -7282724501238046823
+    second: ColosseumGates_40
+  - first:
+      213: 3815431164131064996
+    second: ColosseumGates_41
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 0
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Arch
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 728
+        width: 510
+        height: 362
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -255, y: -181}
+        - {x: -255, y: 181}
+        - {x: 255, y: 181}
+        - {x: 255, y: -181}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a31231ecba7c4d7a81a25d25203fb57
+      internalID: -1569511547
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Grate
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 189
+        width: 455
+        height: 265
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -227.5, y: -132.5}
+        - {x: -227.5, y: 132.5}
+        - {x: 227.5, y: 132.5}
+        - {x: 227.5, y: -132.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d67dd48c065b14bd1b0e460da8f9a63f
+      internalID: 1175544222
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArchOpening
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 757
+        width: 298
+        height: 239
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -149, y: -119.5}
+        - {x: -149, y: 2.5}
+        - {x: -143, y: 29.5}
+        - {x: -130, y: 57.5}
+        - {x: -106, y: 80.5}
+        - {x: -76, y: 99.5}
+        - {x: -44, y: 113.5}
+        - {x: -24, y: 118.5}
+        - {x: 24, y: 118.5}
+        - {x: 49, y: 112.5}
+        - {x: 78, y: 100.5}
+        - {x: 109, y: 80.5}
+        - {x: 133, y: 54.5}
+        - {x: 145, y: 30.5}
+        - {x: 149, y: 2.5}
+        - {x: 149, y: -119.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0ce94b77efe9496c9fa78ce16fbf36d
+      internalID: 1096961784
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 728
+        width: 97
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -46.5, y: 33}
+        - {x: -46.5, y: 70}
+        - {x: -38.5, y: 82}
+        - {x: 44.5, y: 82}
+        - {x: 47.5, y: -76}
+        - {x: -38.5, y: -76}
+        - {x: -38.5, y: 26}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 959ff46c154fa48cfa2637f420656cbe
+      internalID: -2022668947
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: ad529148bbead4210a4312027f3cb593
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Arch: -1569511547
+      ArchOpening: 1096961784
+      Grate: 1175544222
+      Pier: -2022668947
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

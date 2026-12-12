@@ -1,0 +1,340 @@
+fileFormatVersion: 2
+guid: a2b29d0b3e1434a8bba49fa7a27f4b77
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4284380458630141905
+    second: ColosseumDoors_0
+  - first:
+      213: 5904818703862245511
+    second: ColosseumDoors_1
+  - first:
+      213: 9141557678239495108
+    second: ColosseumDoors_2
+  - first:
+      213: -4175428371107371840
+    second: ColosseumDoors_3
+  - first:
+      213: 1479754247228240793
+    second: ColosseumDoors_4
+  - first:
+      213: -8756530069861473738
+    second: ColosseumDoors_5
+  - first:
+      213: 4030426629008873136
+    second: ColosseumDoors_6
+  - first:
+      213: -3261746688980050062
+    second: ColosseumDoors_7
+  - first:
+      213: -7539362589763311869
+    second: ColosseumDoors_8
+  - first:
+      213: 1298032871471051665
+    second: ColosseumDoors_9
+  - first:
+      213: -6484870789667687581
+    second: ColosseumDoors_10
+  - first:
+      213: 423790476906778243
+    second: ColosseumDoors_11
+  - first:
+      213: -849018202681566224
+    second: ColosseumDoors_12
+  - first:
+      213: -5923195042047686714
+    second: ColosseumDoors_13
+  - first:
+      213: 1783562446283316785
+    second: ColosseumDoors_14
+  - first:
+      213: -6419001414124770722
+    second: ColosseumDoors_15
+  - first:
+      213: 1007029419146844679
+    second: ColosseumDoors_16
+  - first:
+      213: 8933845497894854274
+    second: ColosseumDoors_17
+  - first:
+      213: -4653080464006239312
+    second: ColosseumDoors_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 0
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SideFrame
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 80
+        width: 338
+        height: 1074
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -169, y: -537}
+        - {x: -169, y: 537}
+        - {x: 169, y: 537}
+        - {x: 169, y: -537}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32dd6ab836f2745f9a0f2653464b2f0c
+      internalID: 1583818941
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SideOpening
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 216
+        width: 164
+        height: 716
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -82, y: -325}
+        - {x: -82, y: 358}
+        - {x: -13, y: 358}
+        - {x: 63, y: 307}
+        - {x: 82, y: 304}
+        - {x: 82, y: -358}
+        - {x: 51, y: -358}
+        - {x: 51, y: -325}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 830f426bfe72a46378b8cc9745ca640a
+      internalID: 2005605640
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SideGrate
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 110
+        width: 226
+        height: 554
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -113, y: -277}
+        - {x: -113, y: 277}
+        - {x: 113, y: 277}
+        - {x: 113, y: -277}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2d246087e84645a7b827d5c90e34f94
+      internalID: 1429769188
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SouthFrame
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 744
+        width: 682
+        height: 366
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -341, y: -183}
+        - {x: -341, y: 183}
+        - {x: 341, y: 183}
+        - {x: 341, y: -183}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1fee5a253906f4771b92ae28fd5f05aa
+      internalID: 1255214308
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SouthOpening
+      rect:
+        serializedVersion: 2
+        x: 628
+        y: 779
+        width: 401
+        height: 203
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -200.5, y: -101.5}
+        - {x: -200.5, y: 101.5}
+        - {x: 200.5, y: 101.5}
+        - {x: 200.5, y: -101.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84087bcf75a8e4787b5aa0c301be572b
+      internalID: 1054953444
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SouthGrate
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 261
+        width: 387
+        height: 248
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -193.5, y: -124}
+        - {x: -193.5, y: 124}
+        - {x: 193.5, y: 124}
+        - {x: 193.5, y: -124}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f8462d59d72343b492dd87410edb7d9
+      internalID: 467841158
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 403b261efd87340929835f28eaca25ea
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SideFrame: 1583818941
+      SideGrate: 1429769188
+      SideOpening: 2005605640
+      SouthFrame: 1255214308
+      SouthGrate: 467841158
+      SouthOpening: 1054953444
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:
