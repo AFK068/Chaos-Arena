@@ -725,7 +725,7 @@ Camera:
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
-  m_BackGroundColor: {r: 0.0627451, g: 0.019607844, b: 0.08235294, a: 0}
+  m_BackGroundColor: {r: 0.086, g: 0.051, b: 0.106, a: 1}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -750,7 +750,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 6
+  orthographic size: 7.3
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -794,6 +794,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::CameraFollow
   panSpeed: 6
+  verticalOffset: 0.65
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0

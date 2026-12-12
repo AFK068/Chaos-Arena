@@ -133,5 +133,5 @@ public class FloorManager : MonoBehaviour
     }
 
     private static Vector3 GridToWorld(Vector2Int gridPos) =>
-        new Vector3(gridPos.x * 21f, gridPos.y * 15f, 0f);
+        new Vector3(gridPos.x * 25f, gridPos.y * 16f, 0f);
 }
