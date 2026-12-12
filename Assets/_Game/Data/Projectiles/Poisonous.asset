@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92172fe3e6264632adac249146d5a2b9, type: 3}
+  m_Name: Poisonous
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileDefinition
+  contentKey: content.projectile.poisonous
+  labelText: Widow's Extract\n\nIt does not kill quickly.\nThat is the point.\n\nProjectiles
+    poison enemies / damage over time
+  frames:
+  - {fileID: -5329909992571959283, guid: 0b5f80e29b1cc44e7b8c16c6e81c2a95, type: 3}
+  - {fileID: -7187120411687704332, guid: 0b5f80e29b1cc44e7b8c16c6e81c2a95, type: 3}
+  - {fileID: 3488211188105751517, guid: 0b5f80e29b1cc44e7b8c16c6e81c2a95, type: 3}
+  - {fileID: 6802499586151826502, guid: 0b5f80e29b1cc44e7b8c16c6e81c2a95, type: 3}
+  - {fileID: 4446817511856803870, guid: 0b5f80e29b1cc44e7b8c16c6e81c2a95, type: 3}
+  - {fileID: -6706457484176577619, guid: 0b5f80e29b1cc44e7b8c16c6e81c2a95, type: 3}
+  - {fileID: 187798619856085326, guid: 0b5f80e29b1cc44e7b8c16c6e81c2a95, type: 3}
+  framesPerSecond: 10.2439
+  speed: 10
+  lifeTime: 2
+  damage: 1
+  debuffType: 1
+  debuffDuration: 1
+  debuffPower: 0.5
+  debuffTickInterval: 0.5
+  debuffEffectPrefab: {fileID: 2827190419046451042, guid: 4ed942b8e53a1441eb6b8a2bffc93ac1, type: 3}
+  piercing: 0

@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92172fe3e6264632adac249146d5a2b9, type: 3}
+  m_Name: Frozen
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileDefinition
+  contentKey: content.projectile.frozen
+  labelText: Shard of Stillness\n\nTime does not freeze.\nOnly the things caught
+    inside it do.\n\nProjectiles chill enemies / slow movement over time
+  frames:
+  - {fileID: -7191590243321321034, guid: 9b73b33d6508047f0a393537a1b51726, type: 3}
+  - {fileID: -3463065975594492902, guid: 9b73b33d6508047f0a393537a1b51726, type: 3}
+  - {fileID: -1138103493246115229, guid: 9b73b33d6508047f0a393537a1b51726, type: 3}
+  - {fileID: -173398645421005097, guid: 9b73b33d6508047f0a393537a1b51726, type: 3}
+  framesPerSecond: 7.5
+  speed: 10
+  lifeTime: 2
+  damage: 1
+  debuffType: 2
+  debuffDuration: 1
+  debuffPower: 0.5
+  debuffTickInterval: 0.5
+  debuffEffectPrefab: {fileID: 1872048985652413270, guid: 791551de5d77f4ee897c9f2cea9a3076, type: 3}
+  piercing: 0

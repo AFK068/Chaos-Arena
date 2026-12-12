@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92172fe3e6264632adac249146d5a2b9, type: 3}
+  m_Name: Fire
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileDefinition
+  contentKey: content.projectile.fire
+  labelText: Ember Flask\n\nThe fire does not ask permission.\nIt simply continues.\n\nProjectiles
+    ignite enemies / burn damage over time
+  frames:
+  - {fileID: -379173605147410182, guid: f4af289b7e5d64929ad9b9549dd03968, type: 3}
+  - {fileID: 3614700865912870583, guid: f4af289b7e5d64929ad9b9549dd03968, type: 3}
+  - {fileID: 824298128003600572, guid: f4af289b7e5d64929ad9b9549dd03968, type: 3}
+  - {fileID: -6316607983031596736, guid: f4af289b7e5d64929ad9b9549dd03968, type: 3}
+  framesPerSecond: 5.5814
+  speed: 10
+  lifeTime: 2
+  damage: 1
+  debuffType: 3
+  debuffDuration: 1
+  debuffPower: 0.5
+  debuffTickInterval: 0.5
+  debuffEffectPrefab: {fileID: 1022105811692557038, guid: f0fef14951f0a4b18881469215d007d6, type: 3}
+  piercing: 0

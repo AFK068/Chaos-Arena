@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92172fe3e6264632adac249146d5a2b9, type: 3}
+  m_Name: Default
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileDefinition
+  contentKey: content.projectile.default
+  labelText: Iron Will\n\nNo element. No trick.\nJust the shot, and whoever is in
+    the way.\n\nStandard projectiles
+  frames:
+  - {fileID: 6563462113998173189, guid: cda8d8c729ec243d1b985a5078df61c2, type: 3}
+  - {fileID: 3392996417037475809, guid: cda8d8c729ec243d1b985a5078df61c2, type: 3}
+  - {fileID: -3431736827571770720, guid: cda8d8c729ec243d1b985a5078df61c2, type: 3}
+  - {fileID: 7965074239773309475, guid: cda8d8c729ec243d1b985a5078df61c2, type: 3}
+  - {fileID: -48965986471796813, guid: cda8d8c729ec243d1b985a5078df61c2, type: 3}
+  - {fileID: -8361016930976950039, guid: cda8d8c729ec243d1b985a5078df61c2, type: 3}
+  framesPerSecond: 7.5
+  speed: 10
+  lifeTime: 2
+  damage: 1
+  debuffType: 0
+  debuffDuration: 0
+  debuffPower: 0
+  debuffTickInterval: 0.25
+  debuffEffectPrefab: {fileID: 0}
+  piercing: 0

@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92172fe3e6264632adac249146d5a2b9, type: 3}
+  m_Name: Piercing
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileDefinition
+  contentKey: content.projectile.piercing
+  labelText: Phase Round\n\nThe wall did not stop it.\nNeither did the man behind
+    it.\n\nProjectiles pass through enemies
+  frames:
+  - {fileID: -855298285791758126, guid: 721a9a9e1cd004f31a268f9e0f0af184, type: 3}
+  - {fileID: 6937817954938267909, guid: 9035d9b931f0c448a82a76cdfe798a6a, type: 3}
+  - {fileID: -6470460504253458178, guid: daf9bbd94b79343c78865936a86b0688, type: 3}
+  - {fileID: -4178046375966092550, guid: f6f0cc0fd0db14bf3868a9d5878ea100, type: 3}
+  - {fileID: 4130640169021434097, guid: 42c371e327bc14607906be55ba77819d, type: 3}
+  - {fileID: 3465286685962602723, guid: ffc1471ecea7f48758a659a90f139fcb, type: 3}
+  - {fileID: 7028616704906629411, guid: 4ebd848eb90354157921eceffa75b0e5, type: 3}
+  - {fileID: 8288426215254106694, guid: c0cace5597cf24a009b9ce9e05758f52, type: 3}
+  - {fileID: 4113829005332862926, guid: 8972a46f128f34b9f8b3fa5bfbb34bf3, type: 3}
+  - {fileID: -5099292496197868168, guid: 7ee6a8f663bb84dba90d7f2cbeb6c7b8, type: 3}
+  - {fileID: -2966200626249415253, guid: b566b41b217244bdba12e457dbb49ed5, type: 3}
+  - {fileID: -1540426309290004842, guid: c7b17c7f514bb4c8c9308232981bceec, type: 3}
+  - {fileID: 8389134475083476877, guid: 636b07aaa535a4b5c913efa68b981e1a, type: 3}
+  - {fileID: -6270953770400647376, guid: 4ab307297f4704a88924899af3c890ef, type: 3}
+  - {fileID: 4349915267927364619, guid: b1cbbb6c9b9624fc3983275a40f22111, type: 3}
+  - {fileID: 7680820834086852892, guid: ceb978e69ed4b4ac095bede19e0f9a54, type: 3}
+  - {fileID: 6660783624410144326, guid: 85b8331b289604c1391a9e6310e5ac79, type: 3}
+  - {fileID: 2960402581040015946, guid: a425f3a4c10b24d5ab3b8a0ad3311150, type: 3}
+  - {fileID: 7157561037332017152, guid: 5dc2b96afa52c4718a157cb785ce2ed3, type: 3}
+  - {fileID: 4164744761163438241, guid: c5764371d99aa420d8970c1e79f06061, type: 3}
+  - {fileID: -5750353039905602045, guid: 4feafcb4157344e309a28e3078da6bfa, type: 3}
+  - {fileID: -7371509505491802261, guid: 540cd238c227143baae22500e09303ce, type: 3}
+  - {fileID: 2720535173406242035, guid: 7ee63b6cf12dd4203b44de437433d8ea, type: 3}
+  - {fileID: 8102358098348255977, guid: c4a8c7ce131704e4494e999c85a25f89, type: 3}
+  - {fileID: 6894999169920593895, guid: 8e3f48e1674ac435c8764500ff3777cc, type: 3}
+  - {fileID: -1045133410153605164, guid: c70ec00919ec7489e8fcfe390b03cd7a, type: 3}
+  - {fileID: -5622901713081898559, guid: 28c133b68c70045ac96d51d2085b2e5b, type: 3}
+  - {fileID: -796155573255488767, guid: 4f0a95c298ec94d9aa521a92032ec2e4, type: 3}
+  - {fileID: 5181654206020448988, guid: 054869e31ab464b3aad6f34d5224b30e, type: 3}
+  - {fileID: -8038976213705442086, guid: 109bc8afc468243a49c65fb553962d8a, type: 3}
+  framesPerSecond: 24
+  speed: 10
+  lifeTime: 2
+  damage: 1
+  debuffType: 1
+  debuffDuration: 1
+  debuffPower: 0.5
+  debuffTickInterval: 0.5
+  debuffEffectPrefab: {fileID: 0}
+  piercing: 1
