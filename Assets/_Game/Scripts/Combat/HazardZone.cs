@@ -10,83 +10,40 @@ public class HazardZone : MonoBehaviour
     [SerializeField] private float fallbackLifetime = 2f;
     [SerializeField] private float postArmLifetime = 0.5f;
 
-    private Coroutine _lifetimeCoroutine;
-    private float _armedAtTime;
     private float _nextDamageTime;
+    private Coroutine _lifetime;
 
-    private void Awake()
-    {
-        _armedAtTime = Time.time + Mathf.Max(armDelay, 0f);
-        _nextDamageTime = _armedAtTime;
-    }
-
-    private void OnEnable()
-    {
-        RestartLifetimeTimer();
-    }
+    private void OnEnable() => ArmAfterDelay(armDelay);
 
     public void ArmAfterDelay(float delay)
     {
-        _armedAtTime = Time.time + Mathf.Max(delay, 0f);
-        _nextDamageTime = Mathf.Max(_nextDamageTime, _armedAtTime);
-        RestartLifetimeTimer();
-    }
+        delay = Mathf.Max(0f, delay);
+        _nextDamageTime = Time.time + delay;
+        if (!autoDestroyAfterAnimation) return;
 
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        if (!other.TryGetComponent<PlayerHealth>(out var playerHealth))
-            return;
-
-        TryDealDamageNow(playerHealth);
-    }
-
-    private void OnTriggerStay2D(Collider2D other)
-    {
-        if (!other.TryGetComponent<PlayerHealth>(out var playerHealth))
-            return;
-
-        TryDealDamageNow(playerHealth);
-    }
-
-    private void TryDealDamageNow(PlayerHealth playerHealth)
-    {
-        if (playerHealth == null)
-            return;
-
-        if (Time.time < _armedAtTime || Time.time < _nextDamageTime)
-            return;
-
-        playerHealth.TakeDamage(damage);
-        _nextDamageTime = Time.time + Mathf.Max(0.01f, damageCooldown);
-    }
-
-    private void RestartLifetimeTimer()
-    {
-        if (!autoDestroyAfterAnimation)
-            return;
-
-        if (_lifetimeCoroutine != null)
-        {
-            StopCoroutine(_lifetimeCoroutine);
-            _lifetimeCoroutine = null;
-        }
-
-        _lifetimeCoroutine = StartCoroutine(DestroyAfterLifetimeRoutine());
-    }
-
-    private IEnumerator DestroyAfterLifetimeRoutine()
-    {
-        float animationLifetime = fallbackLifetime;
+        float lifetime = fallbackLifetime;
         if (TryGetComponent<SpriteSheetAnimator>(out var animator) && animator.AnimationDuration > 0f)
-            animationLifetime = animator.AnimationDuration;
+            lifetime = animator.AnimationDuration;
 
-        float minLifetimeAfterArm = Mathf.Max(postArmLifetime, damageCooldown + 0.05f);
-        float minLifetimeFromArm = (_armedAtTime - Time.time) + minLifetimeAfterArm;
-        float lifetime = Mathf.Max(animationLifetime, minLifetimeFromArm);
+        float activeTime = Mathf.Max(postArmLifetime, damageCooldown + 0.05f);
+        if (_lifetime != null) StopCoroutine(_lifetime);
+        _lifetime = StartCoroutine(Expire(Mathf.Max(lifetime, delay + activeTime)));
+    }
 
-        if (lifetime > 0f)
-            yield return new WaitForSeconds(lifetime);
+    private void OnTriggerEnter2D(Collider2D other) => TryDamage(other);
+    private void OnTriggerStay2D(Collider2D other) => TryDamage(other);
 
+    private void TryDamage(Collider2D other)
+    {
+        if (!isActiveAndEnabled || Time.time < _nextDamageTime) return;
+        if (!other.TryGetComponent<PlayerHealth>(out var player)) return;
+        _nextDamageTime = Time.time + Mathf.Max(0.01f, damageCooldown);
+        player.TakeDamage(damage);
+    }
+
+    private IEnumerator Expire(float lifetime)
+    {
+        yield return new WaitForSeconds(lifetime);
         Destroy(gameObject);
     }
 }

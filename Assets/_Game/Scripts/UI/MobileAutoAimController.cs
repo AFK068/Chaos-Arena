@@ -40,63 +40,38 @@ public sealed class MobileAutoAimController : MonoBehaviour
         if (!_gameplayActive)
             return;
 
-        if (!IsEligible(_target))
+        var camera = GetCamera();
+        if (camera == null)
+        {
             Clear();
-
-        if (Time.unscaledTime < _nextScanTime)
             return;
+        }
+
+        if (!TryGetDistance(_target, camera, out float distance)) Clear();
+        if (Time.unscaledTime < _nextScanTime) return;
 
         _nextScanTime = Time.unscaledTime + scanInterval;
-        _target = FindBestTarget();
+        foreach (var candidate in EnemyHealth.ActiveEnemies)
+        {
+            if (candidate == _target || !TryGetDistance(candidate, camera, out float next)) continue;
+            if (_target != null && !MobileControlMath.ShouldSwitchAutoAimTarget(distance, next, switchDistanceRatio))
+                continue;
+
+            _target = candidate;
+            distance = next;
+        }
         ApplyTargetDirection();
     }
 
-    private EnemyHealth FindBestTarget()
+    private bool TryGetDistance(EnemyHealth enemy, Camera camera, out float distanceSquared)
     {
-        var camera = GetCamera();
-        if (camera == null)
-            return null;
+        distanceSquared = 0f;
+        if (enemy == null || !enemy.isActiveAndEnabled || !enemy.IsAlive) return false;
 
-        var playerPosition = transform.position;
-        var rangeSquared = targetRange * targetRange;
-        var currentDistanceSquared = IsEligible(_target)
-            ? ((Vector2)(_target.transform.position - playerPosition)).sqrMagnitude
-            : -1f;
-        EnemyHealth best = _target;
-        var bestDistanceSquared = currentDistanceSquared;
-
-        foreach (var candidate in EnemyHealth.ActiveEnemies)
-        {
-            if (!IsEligible(candidate) || !IsInViewport(candidate.transform.position, camera))
-                continue;
-
-            var offset = (Vector2)(candidate.transform.position - playerPosition);
-            var candidateDistanceSquared = offset.sqrMagnitude;
-            if (candidateDistanceSquared > rangeSquared || IsWallBlocking(playerPosition, candidate.transform.position))
-                continue;
-
-            if (best == null || MobileControlMath.ShouldSwitchAutoAimTarget(bestDistanceSquared, candidateDistanceSquared,
-                    switchDistanceRatio))
-            {
-                best = candidate;
-                bestDistanceSquared = candidateDistanceSquared;
-            }
-        }
-
-        return best;
-    }
-
-    private bool IsEligible(EnemyHealth candidate)
-    {
-        if (candidate == null || !candidate.isActiveAndEnabled || !candidate.IsAlive)
-            return false;
-
-        var camera = GetCamera();
-        if (camera == null || !IsInViewport(candidate.transform.position, camera))
-            return false;
-
-        var fromPlayer = (Vector2)(candidate.transform.position - transform.position);
-        return fromPlayer.sqrMagnitude <= targetRange * targetRange && !IsWallBlocking(transform.position, candidate.transform.position);
+        Vector3 position = enemy.transform.position;
+        distanceSquared = ((Vector2)(position - transform.position)).sqrMagnitude;
+        return distanceSquared <= targetRange * targetRange && IsInViewport(position, camera) &&
+               !IsWallBlocking(transform.position, position);
     }
 
     private Camera GetCamera()

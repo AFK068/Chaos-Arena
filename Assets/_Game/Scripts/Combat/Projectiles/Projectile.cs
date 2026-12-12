@@ -11,7 +11,7 @@ public sealed class Projectile : MonoBehaviour
     private ProjectileDefinition _definition;
     private HitData _hit;
     private float _expiresAt;
-    private HashSet<Collider2D> _hitColliders;
+    private HashSet<IDamageable> _hitTargets;
     private Homing _homing;
     private EnemyHealth _target;
     private float _nextScan;
@@ -29,7 +29,7 @@ public sealed class Projectile : MonoBehaviour
         _definition = definition;
         _hit = definition.CreateHit(damageMultiplier);
         _expiresAt = Time.time + definition.LifeTime;
-        _hitColliders?.Clear();
+        _hitTargets?.Clear();
         _homing = homing;
         _target = null;
         _nextScan = 0f;
@@ -77,8 +77,8 @@ public sealed class Projectile : MonoBehaviour
         {
             if (_definition.Piercing)
             {
-                _hitColliders ??= new HashSet<Collider2D>();
-                if (!_hitColliders.Add(other)) return;
+                _hitTargets ??= new HashSet<IDamageable>();
+                if (!_hitTargets.Add(target)) return;
             }
 
             target.ApplyHit(_hit);
