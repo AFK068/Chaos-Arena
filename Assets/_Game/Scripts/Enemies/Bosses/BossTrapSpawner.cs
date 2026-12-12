@@ -2,85 +2,54 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class BossTrapSpawner : MonoBehaviour
+public sealed class BossTrapSpawner : MonoBehaviour
 {
     [SerializeField] private GameObject[] trapPrefabs;
-    [SerializeField] private float spawnInterval = 2f;
+    [SerializeField, Min(0.1f)] private float spawnInterval = 2f;
     [SerializeField] private float spawnRadius = 0.8f;
     [SerializeField] private float armDelay = 0.3f;
     [SerializeField] private float warnDelay = 0.8f;
+    [SerializeField] private Vector2 warningOffset;
 
-    private static GameObject _spawnEffect;
-    private static bool _effectLoaded;
+    private readonly List<GameObject> _traps = new();
+    private float _nextSpawn;
 
-    private static GameObject SpawnEffect
+    private void OnEnable() => _nextSpawn = Time.time + spawnInterval;
+
+    private void Update()
     {
-        get
-        {
-            if (!_effectLoaded)
-            {
-                _spawnEffect = Resources.Load<GameObject>("Effects/SpawnEffect");
-                _effectLoaded = true;
-            }
-            return _spawnEffect;
-        }
-    }
+        if (Time.time < _nextSpawn) return;
+        _nextSpawn = Time.time + spawnInterval;
 
-    private Transform _player;
-    private readonly List<GameObject> _activeTraps = new();
-
-    private void Start()
-    {
-        _player = GameObject.FindGameObjectWithTag("Player")?.transform;
-        StartCoroutine(SpawnRoutine());
-    }
-
-    private IEnumerator SpawnRoutine()
-    {
-        while (true)
-        {
-            yield return new WaitForSeconds(Mathf.Max(0.1f, spawnInterval));
-            StartCoroutine(SpawnTrapWithWarn());
-        }
-    }
-
-    private IEnumerator SpawnTrapWithWarn()
-    {
-        if (_player == null || trapPrefabs == null || trapPrefabs.Length == 0) yield break;
-
-        var offset = Random.insideUnitCircle * spawnRadius;
-        var pos = _player.position + new Vector3(offset.x, offset.y, 0f);
-
-        if (SpawnEffect != null)
-        {
-            var effect = Instantiate(SpawnEffect, pos, Quaternion.identity);
-            if (!effect.TryGetComponent<DestroyAfterSpriteSheetAnimation>(out _))
-                effect.AddComponent<DestroyAfterSpriteSheetAnimation>();
-        }
-
-        yield return new WaitForSeconds(warnDelay);
+        var player = FloorManager.Player;
+        if (player == null || trapPrefabs == null || trapPrefabs.Length == 0) return;
 
         var prefab = trapPrefabs[Random.Range(0, trapPrefabs.Length)];
-        if (prefab == null) yield break;
-
-        CleanupDestroyedTraps();
-        var trap = Instantiate(prefab, pos, prefab.transform.rotation);
-
-        if (trap.TryGetComponent<HazardZone>(out var hz))
-            hz.ArmAfterDelay(armDelay);
-
-        _activeTraps.Add(trap);
+        Vector3 position = player.position + (Vector3)(Random.insideUnitCircle * spawnRadius);
+        if (prefab != null) StartCoroutine(Spawn(prefab, position));
     }
 
-    private void CleanupDestroyedTraps()
+    private IEnumerator Spawn(GameObject prefab, Vector3 position)
     {
-        for (int i = _activeTraps.Count - 1; i >= 0; i--)
-            if (_activeTraps[i] == null) _activeTraps.RemoveAt(i);
+        if (warnDelay > 0f)
+        {
+            SpawnEffect.Play(position + (Vector3)warningOffset);
+            yield return new WaitForSeconds(warnDelay);
+        }
+
+        _traps.RemoveAll(trap => trap == null);
+        var trap = Instantiate(prefab, position, prefab.transform.rotation, FloorManager.RuntimeRoot);
+        if (trap.TryGetComponent<HazardZone>(out var hazard)) hazard.ArmAfterDelay(armDelay);
+        _traps.Add(trap);
     }
 
-    private void OnDestroy()
+    public void Clear()
     {
-        foreach (var trap in _activeTraps)
+        StopAllCoroutines();
+        foreach (var trap in _traps)
             if (trap != null) Destroy(trap);
+        _traps.Clear();
     }
+
+    private void OnDestroy() => Clear();
 }

@@ -1,19 +1,16 @@
 using System.Collections;
 using UnityEngine;
-using Pathfinding;
 
-public class HulkZBoss : MonoBehaviour
+[RequireComponent(typeof(BossMotor), typeof(ContactDamage), typeof(BossTrapSpawner))]
+public sealed class HulkZBoss : MonoBehaviour
 {
     [Header("Sprites")]
     [SerializeField] private Sprite[] idleFrames;
     [SerializeField] private Sprite[] walkFrames;
     [SerializeField] private Sprite[] attackFrames;
-    [SerializeField] private Sprite[] deathFrames;
-    [SerializeField] private float fps = 8f;
     [SerializeField] private float idleFps = 8f;
     [SerializeField] private float walkFps = 8f;
     [SerializeField] private float attackFps = 10f;
-    [SerializeField] private float deathFps = 8f;
 
     [Header("Movement")]
     [SerializeField] private float wanderSpeed = 2f;
@@ -23,310 +20,61 @@ public class HulkZBoss : MonoBehaviour
     [SerializeField] private float chargeMaxDistance = 8f;
     [SerializeField] private float chargeInterval = 5f;
     [SerializeField] private float followStopDistance = 0.3f;
-    [SerializeField] private bool spriteLooksRightAtPositiveScaleX = true;
 
-    [Header("Traps")]
-    [SerializeField] private GameObject[] trapPrefabs;
-    [SerializeField] private GameObject trapWarnEffectPrefab;
-    [SerializeField] private float trapSpawnInterval = 3.5f;
-    [SerializeField] private float trapSpawnRadius = 1.5f;
-    [SerializeField] private float trapWarnDelay = 1f;
-
-    [Header("Contact Damage")]
-    [SerializeField] private int contactDamage = 1;
-    [SerializeField] private float contactDamageCooldown = 0.8f;
-
-    [Header("Death")]
-    [SerializeField] private float deathLingerDuration = 3f;
-
-    [SerializeField] private SpriteRenderer spriteRenderer;
-    private SpriteRenderer _sr;
-    private Rigidbody2D _rb;
-    private AIPath _aiPath;
-    private EnemyAI _enemyAI;
-    private AIAnimationController _aiAnimationController;
-
-    private Sprite[] _currentFrames;
-    private int _frameIndex;
-    private float _frameTimer;
-    private float _currentFps;
-    private float _baseScaleXAbs;
-    private bool _isPositiveScaleX;
-
-    private Transform _player;
-    private bool _dead;
-    private float _nextContactDamageTime;
-
-    private Coroutine _mainRoutine;
+    private ContactDamage _contact;
+    private BossMotor _motor;
+    private BossTrapSpawner _traps;
+    private float _attackUntil;
 
     private void Awake()
     {
-        _sr = spriteRenderer != null ? spriteRenderer : GetComponent<SpriteRenderer>();
-        _rb = GetComponent<Rigidbody2D>();
-        _aiPath = GetComponent<AIPath>();
-        _enemyAI = GetComponent<EnemyAI>();
-        _aiAnimationController = GetComponent<AIAnimationController>();
-
-        if (_enemyAI != null) _enemyAI.enabled = false;
-        if (_aiAnimationController != null) _aiAnimationController.enabled = false;
-        var animator = GetComponentInChildren<Animator>();
-        if (animator != null) animator.enabled = false;
-        if (_rb != null)
-        {
-            _rb.bodyType = RigidbodyType2D.Dynamic;
-            _rb.mass = Mathf.Max(_rb.mass, 1000f);
-            _rb.linearDamping = Mathf.Max(_rb.linearDamping, 5f);
-        }
-
-        _baseScaleXAbs = Mathf.Abs(transform.localScale.x);
-        if (_baseScaleXAbs < 0.0001f) _baseScaleXAbs = 1f;
-        _isPositiveScaleX = transform.localScale.x >= 0f;
+        _motor = GetComponent<BossMotor>();
+        _contact = GetComponent<ContactDamage>();
+        _traps = GetComponent<BossTrapSpawner>();
     }
 
-    private void Start()
+    private void OnEnable() => _contact.HitPlayer += PlayAttack;
+    private void OnDisable() => _contact.HitPlayer -= PlayAttack;
+
+    private void PlayAttack()
     {
-        _player = GameObject.FindGameObjectWithTag("Player")?.transform;
-        if (_aiPath != null)
-        {
-            _aiPath.enabled = true;
-            _aiPath.canMove = false;
-            _aiPath.constrainInsideGraph = true;
-            _aiPath.maxSpeed = wanderSpeed;
-            _aiPath.destination = transform.position;
-        }
-        SetFrames(walkFrames);
-        _mainRoutine = StartCoroutine(WanderRoutine());
+        _motor.Animation.PlayLoop(attackFrames, attackFps);
+        _attackUntil = Time.time + _motor.Animation.AnimationDuration;
     }
 
-    private void Update()
+    private IEnumerator Start()
     {
-        if (_currentFrames == null || _currentFrames.Length == 0 || _currentFps <= 0f) return;
-        _frameTimer += Time.deltaTime;
-        if (_frameTimer >= 1f / _currentFps)
-        {
-            _frameTimer -= 1f / _currentFps;
-            _frameIndex = (_frameIndex + 1) % _currentFrames.Length;
-            if (_sr != null) _sr.sprite = _currentFrames[_frameIndex];
-        }
-    }
-
-    public bool TryPlayDeathAnimation()
-    {
-        if (_dead) return false;
-        StartCoroutine(DieRoutine());
-        return true;
-    }
-
-    private void OnCollisionStay2D(Collision2D collision) => TryDealContactDamage(collision.collider);
-    private void OnTriggerStay2D(Collider2D other) => TryDealContactDamage(other);
-
-    private IEnumerator WanderRoutine()
-    {
-        float chargeTimer = chargeInterval;
-        float trapTimer = 0f;
-
         while (true)
         {
-            if (_player == null) { yield return null; continue; }
-
-            float dist = Vector2.Distance(transform.position, _player.position);
-
-            if (dist > followStopDistance)
+            _traps.enabled = true;
+            float chargeAt = Time.time + chargeInterval;
+            while (Time.time < chargeAt || FloorManager.Player == null)
             {
-                if (_contactAnimRoutine == null) SetFrames(walkFrames);
-                MoveTowardsTarget(_player.position, wanderSpeed);
-            }
-            else
-            {
-                StopVelocity();
+                if (FloorManager.Player != null) Follow(FloorManager.Player.position);
+                yield return null;
             }
 
-            trapTimer += Time.deltaTime;
-            if (trapTimer >= trapSpawnInterval)
-            {
-                trapTimer = 0f;
-                SpawnTrap();
-            }
-
-            chargeTimer -= Time.deltaTime;
-            if (chargeTimer <= 0f)
-            {
-                StopVelocity();
-                _mainRoutine = StartCoroutine(ChargeRoutine());
-                yield break;
-            }
-
-            yield return null;
+            // Направление фиксируется до замаха, чтобы игрок успел увернуться.
+            _traps.enabled = false;
+            _motor.Stop();
+            Vector2 direction = FloorManager.Player.position - transform.position;
+            _motor.Face(direction.x);
+            PlayAttack();
+            yield return new WaitForSeconds(chargeWindupDuration);
+            yield return _motor.Dash(direction, chargeSpeed, chargeDuration, chargeMaxDistance);
         }
     }
 
-    private IEnumerator ChargeRoutine()
+    private void Follow(Vector3 target)
     {
-        // разгон — стоп, анимация атаки
-        SetFrames(HasFrames(attackFrames) ? attackFrames : idleFrames);
-        StopVelocity();
-
-        var chargeDir = _player != null
-            ? ((Vector2)_player.position - (Vector2)transform.position).normalized
-            : (_isPositiveScaleX ? Vector2.right : Vector2.left);
-
-        Flip(chargeDir.x);
-        yield return new WaitForSeconds(chargeWindupDuration);
-
-        // выключаем A* только на время заряда и задаём velocity каждый фрейм
-        if (_aiPath != null) _aiPath.canMove = false;
-
-        var chargeStart = transform.position;
-        float elapsed = 0f;
-        while (elapsed < chargeDuration)
+        bool walking = Vector2.Distance(transform.position, target) > followStopDistance;
+        if (Time.time >= _attackUntil)
         {
-            float dist = Vector2.Distance(transform.position, chargeStart);
-            if (dist >= chargeMaxDistance) break;
-            if (_rb != null) _rb.linearVelocity = chargeDir * chargeSpeed;
-            elapsed += Time.fixedDeltaTime;
-            yield return new WaitForFixedUpdate();
+            if (walking) _motor.Animation.PlayLoop(walkFrames, walkFps);
+            else _motor.Animation.PlayLoop(idleFrames, idleFps);
         }
 
-        if (_rb != null) _rb.linearVelocity = Vector2.zero;
-        if (_aiPath != null) _aiPath.canMove = true;
-
-        _mainRoutine = StartCoroutine(WanderRoutine());
+        if (walking) _motor.MoveTo(target, wanderSpeed);
+        else _motor.Stop();
     }
-
-    private IEnumerator DieRoutine()
-    {
-        _dead = true;
-        if (_mainRoutine != null) StopCoroutine(_mainRoutine);
-        StopVelocity();
-
-        var shadow = transform.Find("Shadow");
-        if (shadow != null) shadow.gameObject.SetActive(false);
-        if (_aiPath != null) _aiPath.enabled = false;
-        if (_rb != null) _rb.simulated = false;
-        foreach (var col in GetComponents<Collider2D>()) col.enabled = false;
-
-        SetFrames(deathFrames);
-        float duration = HasFrames(deathFrames) ? deathFrames.Length / deathFps : 1f;
-        yield return new WaitForSeconds(duration);
-
-        if (HasFrames(deathFrames) && _sr != null)
-            _sr.sprite = deathFrames[deathFrames.Length - 1];
-        _currentFrames = null;
-        _currentFps = 0f;
-
-        yield return new WaitForSeconds(deathLingerDuration);
-        Destroy(gameObject);
-    }
-
-    private void SpawnTrap()
-    {
-        if (trapPrefabs == null || trapPrefabs.Length == 0 || _player == null) return;
-        var prefab = trapPrefabs[Random.Range(0, trapPrefabs.Length)];
-        if (prefab == null) return;
-        var offset = Random.insideUnitCircle * trapSpawnRadius;
-        var pos = _player.position + new Vector3(offset.x, offset.y);
-        StartCoroutine(SpawnTrapWithWarn(prefab, pos));
-    }
-
-    private IEnumerator SpawnTrapWithWarn(GameObject prefab, Vector3 pos)
-    {
-        if (trapWarnEffectPrefab != null)
-        {
-            var effect = Instantiate(trapWarnEffectPrefab, pos + Vector3.down, Quaternion.identity);
-            if (effect != null && !effect.TryGetComponent<DestroyAfterSpriteSheetAnimation>(out _))
-                effect.AddComponent<DestroyAfterSpriteSheetAnimation>();
-        }
-        yield return new WaitForSeconds(trapWarnDelay);
-        if (!_dead)
-            Instantiate(prefab, pos, Quaternion.identity);
-    }
-
-    private void MoveTowardsTarget(Vector3 target, float speed)
-    {
-        var toTarget = (Vector2)target - (Vector2)transform.position;
-        Flip(toTarget.x);
-
-        if (_aiPath != null && _aiPath.enabled)
-        {
-            _aiPath.canMove = true;
-            _aiPath.maxSpeed = Mathf.Max(0f, speed);
-            _aiPath.destination = target;
-            return;
-        }
-
-        if (toTarget.sqrMagnitude <= 0.0001f) { StopVelocity(); return; }
-        if (_rb != null) _rb.linearVelocity = toTarget.normalized * speed;
-    }
-
-    private void StopVelocity()
-    {
-        if (_aiPath != null && _aiPath.enabled)
-        {
-            _aiPath.destination = transform.position;
-            _aiPath.canMove = false;
-        }
-        if (_rb != null) _rb.linearVelocity = Vector2.zero;
-    }
-
-    private void SetFrames(Sprite[] frames)
-    {
-        _currentFps = ResolveFps(frames);
-        if (_currentFrames == frames) return;
-        _currentFrames = frames;
-        _frameIndex = 0;
-        _frameTimer = 0f;
-        if (_sr != null && frames != null && frames.Length > 0)
-            _sr.sprite = frames[0];
-    }
-
-    private float ResolveFps(Sprite[] frames)
-    {
-        if (ReferenceEquals(frames, idleFrames)) return idleFps > 0 ? idleFps : fps;
-        if (ReferenceEquals(frames, walkFrames)) return walkFps > 0 ? walkFps : fps;
-        if (ReferenceEquals(frames, attackFrames)) return attackFps > 0 ? attackFps : fps;
-        if (ReferenceEquals(frames, deathFrames)) return deathFps > 0 ? deathFps : fps;
-        return fps;
-    }
-
-    private void Flip(float dirX)
-    {
-        if (Mathf.Abs(dirX) < 0.01f) return;
-        bool movingRight = dirX > 0f;
-        bool targetPositive = movingRight == spriteLooksRightAtPositiveScaleX;
-        if (_isPositiveScaleX == targetPositive) return;
-        _isPositiveScaleX = targetPositive;
-        var s = transform.localScale;
-        s.x = targetPositive ? _baseScaleXAbs : -_baseScaleXAbs;
-        transform.localScale = s;
-    }
-
-    private void TryDealContactDamage(Collider2D other)
-    {
-        if (_dead || other == null || Time.time < _nextContactDamageTime) return;
-        if (!other.TryGetComponent<PlayerHealth>(out var ph)) return;
-        ph.TakeDamage(contactDamage);
-        _nextContactDamageTime = Time.time + Mathf.Max(0.01f, contactDamageCooldown);
-        if (_contactAnimRoutine != null) StopCoroutine(_contactAnimRoutine);
-        _contactAnimRoutine = StartCoroutine(ContactAttackAnim());
-    }
-
-    private Coroutine _contactAnimRoutine;
-
-    private IEnumerator ContactAttackAnim()
-    {
-        if (!HasFrames(attackFrames)) yield break;
-
-        var prev = _currentFrames;
-        var prevFps = _currentFps;
-        SetFrames(attackFrames);
-
-        float duration = attackFrames.Length / (attackFps > 0 ? attackFps : fps);
-        yield return new WaitForSeconds(duration);
-
-        if (!_dead) SetFrames(prev == null || prev.Length == 0 ? idleFrames : prev);
-        _currentFps = prevFps;
-        _contactAnimRoutine = null;
-    }
-
-    private static bool HasFrames(Sprite[] arr) => arr != null && arr.Length > 0;
 }

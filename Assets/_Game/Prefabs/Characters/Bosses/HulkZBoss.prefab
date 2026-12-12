@@ -17,6 +17,11 @@ GameObject:
   - component: {fileID: 5541119619911048724}
   - component: {fileID: 7670139799409616396}
   - component: {fileID: -4743213209774300229}
+  - component: {fileID: 174472381021048410}
+  - component: {fileID: 165208787484685717}
+  - component: {fileID: 59145944526029705}
+  - component: {fileID: 718636596740444672}
+  - component: {fileID: 17757805772034551}
   m_Layer: 0
   m_Name: HulkZBoss
   m_TagString: Untagged
@@ -111,8 +116,8 @@ Rigidbody2D:
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDamping: 0
+  m_Mass: 1000
+  m_LinearDamping: 5
   m_AngularDamping: 0.05
   m_GravityScale: 0
   m_Material: {fileID: 0}
@@ -231,7 +236,7 @@ MonoBehaviour:
   alwaysDrawGizmos: 0
   slowWhenNotFacingTarget: 1
   whenCloseToDestination: 0
-  constrainInsideGraph: 0
+  constrainInsideGraph: 1
 --- !u!114 &5541119619911048724
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -245,15 +250,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   maxHealth: 35
-  spriteRenderer: {fileID: 0}
-  hitFlashDuration: 0.08
-  defaultHitColor: {r: 1, g: 0.45, b: 0.45, a: 1}
-  poisonHitColor: {r: 0.45, g: 1, b: 0.45, a: 1}
-  frozenHitColor: {r: 0.45, g: 0.75, b: 1, a: 1}
-  burnHitColor: {r: 1, g: 0.4, b: 0, a: 1}
-  freezeSlowMultiplier: 0.3
-  poisonSlowMultiplier: 0.7
-  debuffTintStrength: 0.35
+  isBoss: 1
 --- !u!114 &7670139799409616396
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -264,13 +261,21 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 515fc2c292ff1475bb8b604b6a8ef52a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DebuffVisualHandler
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyStatusEffects
   effects:
   - type: 3
     prefab: {fileID: 1022105811692557038, guid: f0fef14951f0a4b18881469215d007d6, type: 3}
     offset: {x: 0, y: -0.8}
     scale: {x: 6, y: 5}
+  hitFlashDuration: 0.08
+  defaultHitColor: {r: 1, g: 0.45, b: 0.45, a: 1}
+  poisonHitColor: {r: 0.45, g: 1, b: 0.45, a: 1}
+  frozenHitColor: {r: 0.45, g: 0.75, b: 1, a: 1}
+  burnHitColor: {r: 1, g: 0.4, b: 0, a: 1}
+  debuffTintStrength: 0.35
+  freezeSlowMultiplier: 0.3
+  poisonSlowMultiplier: 0.7
 --- !u!114 &-4743213209774300229
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -336,34 +341,9 @@ MonoBehaviour:
   - {fileID: 4874547320261154453, guid: 0221c936b72a64a69813258ff3aa8ad2, type: 3}
   - {fileID: -2135509771054715489, guid: 0221c936b72a64a69813258ff3aa8ad2, type: 3}
   - {fileID: 5289050447128901616, guid: 0221c936b72a64a69813258ff3aa8ad2, type: 3}
-  deathFrames:
-  - {fileID: 3968659893341466949, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
-  - {fileID: 6495761399759928590, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
-  - {fileID: 4800267807231483719, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
-  - {fileID: 6991849013916550155, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
-  - {fileID: -276728812324164698, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
-  - {fileID: 3156895337291164288, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
-  - {fileID: 2990493390978864817, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
-  - {fileID: -2786331238167018718, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
-  - {fileID: -4444752178724111745, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
-  - {fileID: 1782900873588056695, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
-  - {fileID: -7152224470875533404, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
-  - {fileID: 7483363142473959995, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
-  - {fileID: 2223956272848545170, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
-  - {fileID: -5412344436964035232, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
-  - {fileID: 8119540360339246775, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
-  - {fileID: -9220036589329865605, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
-  - {fileID: 1806221752, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
-  - {fileID: 4888307295420968313, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
-  - {fileID: 8255461209361531321, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
-  - {fileID: 8942902939620416142, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
-  - {fileID: 3213321072100643605, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
-  - {fileID: -2010679181545164273, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
-  fps: 8
   idleFps: 8
   walkFps: 8
   attackFps: 10
-  deathFps: 8
   wanderSpeed: 4
   chargeSpeed: 25
   chargeWindupDuration: 0.25
@@ -371,18 +351,6 @@ MonoBehaviour:
   chargeMaxDistance: 8
   chargeInterval: 5
   followStopDistance: 0.3
-  spriteLooksRightAtPositiveScaleX: 1
-  trapPrefabs:
-  - {fileID: 5417917933624796715, guid: b64610bd0aaf7436f94264b6f30a4e13, type: 3}
-  - {fileID: 8893668651636557865, guid: bdba1fa4343f9427a9095fa5764f444b, type: 3}
-  trapWarnEffectPrefab: {fileID: 3855583641247587232, guid: 4e3f628ea04874794a433eb78f175d09, type: 3}
-  trapSpawnInterval: 1
-  trapSpawnRadius: 1.5
-  trapWarnDelay: 0.3
-  contactDamage: 1
-  contactDamageCooldown: 0.8
-  deathLingerDuration: 3
-  spriteRenderer: {fileID: 0}
 --- !u!1 &5623620902608163870
 GameObject:
   m_ObjectHideFlags: 0
@@ -474,3 +442,103 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &174472381021048410
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1974368767864162441}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 242c1a3a0a754df5ad56911b23d06888, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ContactDamage
+  damage: 1
+  cooldown: 0.8
+--- !u!114 &165208787484685717
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1974368767864162441}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17b834666cb84e7baa0248c25b4159aa, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::BossMotor
+  spriteLooksRightAtPositiveScaleX: 1
+--- !u!114 &59145944526029705
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1974368767864162441}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56673f2ca443b4ff48f8a0a1bb046b6a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SpriteSheetAnimator
+  frames: []
+  fps: 8
+  autoResizeCollider: 0
+  destroyAfterPlay: 0
+--- !u!114 &718636596740444672
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1974368767864162441}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9fb13497cb7e54b0687a509945564c45, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyDeathEffect
+  deathFrames:
+  - {fileID: 3968659893341466949, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
+  - {fileID: 6495761399759928590, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
+  - {fileID: 4800267807231483719, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
+  - {fileID: 6991849013916550155, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
+  - {fileID: -276728812324164698, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
+  - {fileID: 3156895337291164288, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
+  - {fileID: 2990493390978864817, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
+  - {fileID: -2786331238167018718, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
+  - {fileID: -4444752178724111745, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
+  - {fileID: 1782900873588056695, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
+  - {fileID: -7152224470875533404, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
+  - {fileID: 7483363142473959995, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
+  - {fileID: 2223956272848545170, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
+  - {fileID: -5412344436964035232, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
+  - {fileID: 8119540360339246775, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
+  - {fileID: -9220036589329865605, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
+  - {fileID: 1806221752, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
+  - {fileID: 4888307295420968313, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
+  - {fileID: 8255461209361531321, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
+  - {fileID: 8942902939620416142, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
+  - {fileID: 3213321072100643605, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
+  - {fileID: -2010679181545164273, guid: db90e316ac5d64d218875f76f7221caf, type: 3}
+  fps: 8
+  lingerDuration: 3
+--- !u!114 &17757805772034551
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1974368767864162441}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1014c89d1e1a4d3a840153027e953d0, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::BossTrapSpawner
+  trapPrefabs:
+  - {fileID: 5417917933624796715, guid: b64610bd0aaf7436f94264b6f30a4e13, type: 3}
+  - {fileID: 8893668651636557865, guid: bdba1fa4343f9427a9095fa5764f444b, type: 3}
+  spawnInterval: 1
+  spawnRadius: 1.5
+  armDelay: 0
+  warnDelay: 0.3
+  warningOffset: {x: 0, y: -1}

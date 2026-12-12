@@ -97,45 +97,12 @@ public class Room : MonoBehaviour
         StartCoroutine(SpawnWithEffect(FloorManager.Instance.PortalPrefab, portalPos));
     }
 
-    private static GameObject _spawnEffectCached;
-    private static bool _spawnEffectLoaded;
-
-    private static GameObject SpawnEffectPrefab
-    {
-        get
-        {
-            if (!_spawnEffectLoaded)
-            {
-                _spawnEffectCached = Resources.Load<GameObject>("Effects/SpawnEffect");
-                _spawnEffectLoaded = true;
-            }
-            return _spawnEffectCached;
-        }
-    }
-
     private IEnumerator SpawnWithEffect(GameObject prefab, Vector3 pos)
     {
         if (prefab == null) yield break;
-
-        var parent = FloorManager.RuntimeRoot;
-
-        float delay = 0f;
-        var effectPrefab = SpawnEffectPrefab;
-        if (effectPrefab != null)
-        {
-            var effect = Instantiate(effectPrefab, pos, Quaternion.identity, parent);
-            effect.transform.localScale = Vector3.one * 2f;
-
-            var anim = effect.GetComponent<SpriteSheetAnimator>();
-            delay = anim != null ? anim.AnimationDuration : 0.5f;
-
-            if (!effect.TryGetComponent<DestroyAfterSpriteSheetAnimation>(out _))
-                effect.AddComponent<DestroyAfterSpriteSheetAnimation>();
-        }
-
-        yield return new WaitForSeconds(delay);
-
-        Instantiate(prefab, pos, Quaternion.identity, parent);
+        float delay = SpawnEffect.Play(pos, 2f);
+        if (delay > 0f) yield return new WaitForSeconds(delay);
+        Instantiate(prefab, pos, Quaternion.identity, FloorManager.RuntimeRoot);
     }
 
     private void SetDoorsLocked(bool locked)

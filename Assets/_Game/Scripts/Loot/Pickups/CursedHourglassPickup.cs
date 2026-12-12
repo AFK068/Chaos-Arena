@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class CursedHourglassPickup : MonoBehaviour, IPickupEffect
@@ -30,28 +28,13 @@ public class CursedHourglassBuff : MonoBehaviour
         if (_health != null) _health.OnDamageTaken -= OnDamage;
     }
 
-    private void OnDamage() => StartCoroutine(SlowField());
-
-    private IEnumerator SlowField()
+    private void OnDamage()
     {
-        var cols = Physics2D.OverlapCircleAll(transform.position, SlowRadius);
-        var enemies = new List<EnemyAI>();
-        foreach (var col in cols)
+        float rangeSquared = SlowRadius * SlowRadius;
+        foreach (var enemy in EnemyHealth.ActiveEnemies)
         {
-            if (col == null) continue;
-            var ai = col.GetComponent<EnemyAI>();
-            if (ai != null && !enemies.Contains(ai))
-            {
-                enemies.Add(ai);
-                ai.SetSpeedMultiplier(SlowMultiplier);
-            }
-        }
-
-        yield return new WaitForSeconds(SlowDuration);
-
-        foreach (var ai in enemies)
-        {
-            if (ai != null) ai.SetSpeedMultiplier(1f);
+            if ((enemy.transform.position - transform.position).sqrMagnitude > rangeSquared) continue;
+            enemy.GetComponent<EnemyStatusEffects>().Slow(SlowMultiplier, SlowDuration);
         }
     }
 }

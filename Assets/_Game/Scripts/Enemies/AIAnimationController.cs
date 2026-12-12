@@ -1,29 +1,25 @@
-using UnityEngine;
 using Pathfinding;
+using UnityEngine;
 
-public class AIAnimationController : MonoBehaviour
+[RequireComponent(typeof(AIPath), typeof(SpriteRenderer))]
+public sealed class AIAnimationController : MonoBehaviour
 {
-    private Animator animator;
-    private AIPath aiPath;
-    private SpriteRenderer spriteRenderer;
-    
-    void Start()
+    private static readonly int Speed = Animator.StringToHash("Speed");
+    private Animator _animator;
+    private AIPath _path;
+    private SpriteRenderer _sprite;
+
+    private void Awake()
     {
-        animator = GetComponent<Animator>();
-        aiPath = GetComponent<AIPath>();
-        spriteRenderer = GetComponent<SpriteRenderer>();
+        _animator = GetComponent<Animator>();
+        _path = GetComponent<AIPath>();
+        _sprite = GetComponent<SpriteRenderer>();
     }
 
-    void Update()
+    private void Update()
     {
-        float currentSpeed = aiPath.velocity.magnitude;
-
-        if (animator != null)
-            animator.SetFloat("Speed", currentSpeed);
-
-        if (aiPath.velocity.x != 0)
-        {
-            spriteRenderer.flipX = aiPath.velocity.x < 0;
-        }
+        var velocity = _path.velocity;
+        if (_animator != null) _animator.SetFloat(Speed, velocity.magnitude);
+        if (Mathf.Abs(velocity.x) > 0.001f) _sprite.flipX = velocity.x < 0f;
     }
 }

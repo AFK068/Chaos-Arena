@@ -20,6 +20,8 @@ GameObject:
   - component: {fileID: 2793976909973129519}
   - component: {fileID: -7875625784787148858}
   - component: {fileID: 3520211967353215770}
+  - component: {fileID: 911358815295790416}
+  - component: {fileID: 856190524995546907}
   m_Layer: 0
   m_Name: AntleredRascal
   m_TagString: Untagged
@@ -249,13 +251,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
   aggroRange: 10
   alwaysChase: 0
-  player: {fileID: 0}
   patrolSpeed: 2
   chaseSpeed: 3
   canLeavePatrolArea: 0
   patrolRadius: 5
-  contactDamage: 1
-  contactDamageCooldown: 0.8
 --- !u!114 &1765825104603286593
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -269,15 +268,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   maxHealth: 5
-  spriteRenderer: {fileID: 0}
-  hitFlashDuration: 0.08
-  defaultHitColor: {r: 1, g: 0.45, b: 0.45, a: 1}
-  poisonHitColor: {r: 0.45, g: 1, b: 0.45, a: 1}
-  frozenHitColor: {r: 0.45, g: 0.75, b: 1, a: 1}
-  burnHitColor: {r: 1, g: 0.4, b: 0, a: 1}
-  freezeSlowMultiplier: 0.3
-  poisonSlowMultiplier: 0.7
-  debuffTintStrength: 0.35
+  isBoss: 0
 --- !u!114 &7089366748747567347
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -426,3 +417,38 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &911358815295790416
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2554987348267877565}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 515fc2c292ff1475bb8b604b6a8ef52a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyStatusEffects
+  effects: []
+  hitFlashDuration: 0.08
+  defaultHitColor: {r: 1, g: 0.45, b: 0.45, a: 1}
+  poisonHitColor: {r: 0.45, g: 1, b: 0.45, a: 1}
+  frozenHitColor: {r: 0.45, g: 0.75, b: 1, a: 1}
+  burnHitColor: {r: 1, g: 0.4, b: 0, a: 1}
+  debuffTintStrength: 0.35
+  freezeSlowMultiplier: 0.3
+  poisonSlowMultiplier: 0.7
+--- !u!114 &856190524995546907
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2554987348267877565}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 242c1a3a0a754df5ad56911b23d06888, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ContactDamage
+  damage: 1
+  cooldown: 0.8

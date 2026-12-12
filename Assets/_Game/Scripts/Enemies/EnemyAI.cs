@@ -1,160 +1,61 @@
-using UnityEngine;
 using Pathfinding;
+using UnityEngine;
 
-public class EnemyAI : MonoBehaviour
+[RequireComponent(typeof(AIPath), typeof(ContactDamage))]
+public sealed class EnemyAI : MonoBehaviour
 {
-    [Header("Detection")]
-    public float aggroRange = 10f;
-    public bool alwaysChase = false;
-    public Transform player;
+    [SerializeField] private float aggroRange = 10f;
+    [SerializeField] private bool alwaysChase;
+    [SerializeField] private float patrolSpeed = 2f;
+    [SerializeField] private float chaseSpeed = 5f;
+    [SerializeField] private bool canLeavePatrolArea;
+    [SerializeField] private float patrolRadius = 5f;
 
-    [Header("Speed")]
-    public float patrolSpeed = 2f;
-    public float chaseSpeed = 5f;
+    private AIPath _path;
+    private EnemyStatusEffects _effects;
+    private Transform _player;
+    private Vector3 _origin;
+    private Vector3 _patrolPoint;
+    private bool _chasing;
 
-    [Header("Patrol")]
-    public bool canLeavePatrolArea = false;
-    public float patrolRadius = 5f;
-
-    [Header("Contact Damage")]
-    [SerializeField] private int contactDamage = 1;
-    [SerializeField] private float contactDamageCooldown = 0.8f;
-
-    private AIPath aiPath;
-    private Vector3 patrolCenter;
-    private Vector3 spawnPoint;
-    private Vector3 currentPatrolPoint;
-    private bool isChasing = false;
-    private float _nextDamageTime;
-    private float _speedMultiplier = 1f;
+    private void Start()
+    {
+        _path = GetComponent<AIPath>();
+        _effects = GetComponent<EnemyStatusEffects>();
+        _player = FloorManager.Player;
+        _origin = _patrolPoint = transform.position;
+    }
 
     public void ChasePlayer() => alwaysChase = true;
 
-    void Start()
+    private void Update()
     {
-        aiPath = GetComponent<AIPath>();
-        spawnPoint = transform.position;
-        aiPath.maxSpeed = patrolSpeed;
+        if (_player == null) return;
 
-        int floor = FloorManager.Instance != null ? FloorManager.Instance.CurrentFloor : 1;
-        bool isBoss = DifficultyScaler.IsBoss(gameObject);
-        contactDamage = DifficultyScaler.ScaleDamage(contactDamage, floor, isBoss);
-
-        if (player == null)
+        bool chase = alwaysChase || (_player.position - transform.position).sqrMagnitude <= aggroRange * aggroRange;
+        if (!chase && (_chasing || (transform.position - _patrolPoint).sqrMagnitude < 0.25f))
         {
-            player = GameObject.FindGameObjectWithTag("Player").transform;
+            Vector3 center = canLeavePatrolArea ? transform.position : _origin;
+            TryPatrolPoint(center, patrolRadius, out _patrolPoint);
         }
 
-        UpdatePatrolCenter();
-        SetNewPatrolPoint();
+        _chasing = chase;
+        _path.maxSpeed = (chase ? chaseSpeed : patrolSpeed) * _effects.SpeedMultiplier;
+        _path.destination = chase ? _player.position : _patrolPoint;
     }
 
-    void Update()
+    public static bool TryPatrolPoint(Vector3 center, float radius, out Vector3 point)
     {
-        if (player == null) return;
-
-        float distanceToPlayer = Vector3.Distance(transform.position, player.position);
-
-        if (alwaysChase || distanceToPlayer <= aggroRange)
+        point = center;
+        if (AstarPath.active == null) return false;
+        for (int attempt = 0; attempt < 10; attempt++)
         {
-            if (!isChasing)
-            {
-                isChasing = true;
-                aiPath.maxSpeed = chaseSpeed * _speedMultiplier;
-            }
-            aiPath.destination = player.position;
+            Vector3 offset = (Vector3)Random.insideUnitCircle * radius;
+            var node = AstarPath.active.GetNearest(center + offset).node;
+            if (node == null || !node.Walkable) continue;
+            point = (Vector3)node.position;
+            return true;
         }
-        else
-        {
-            if (isChasing)
-            {
-                isChasing = false;
-                aiPath.maxSpeed = patrolSpeed * _speedMultiplier;
-                UpdatePatrolCenter();
-                SetNewPatrolPoint();
-            }
-
-            if (Vector3.Distance(transform.position, currentPatrolPoint) < 0.5f)
-            {
-                UpdatePatrolCenter();
-                SetNewPatrolPoint();
-            }
-
-            aiPath.destination = currentPatrolPoint;
-        }
+        return false;
     }
-
-    void UpdatePatrolCenter()
-    {
-        if (canLeavePatrolArea)
-        {
-            // Патруль от текущей позиции (может уходить дальше)
-            patrolCenter = transform.position;
-        }
-        else
-        {
-            // Патруль от точки спавна (ходит вокруг одного места)
-            patrolCenter = spawnPoint;
-        }
-    }
-
-    void SetNewPatrolPoint()
-    {
-        int attempts = 0;
-        bool foundValidPoint = false;
-
-        while (!foundValidPoint && attempts < 10)
-        {
-            Vector2 randomDirection = Random.insideUnitCircle * patrolRadius;
-            Vector3 targetPoint = patrolCenter + new Vector3(randomDirection.x, randomDirection.y, 0);
-
-            GraphNode node = AstarPath.active.GetNearest(targetPoint).node;
-
-            if (node != null && node.Walkable)
-            {
-                currentPatrolPoint = (Vector3)node.position;
-                foundValidPoint = true;
-            }
-
-            attempts++;
-        }
-
-        if (!foundValidPoint)
-        {
-            currentPatrolPoint = patrolCenter;
-        }
-    }
-
-    private void OnCollisionStay2D(Collision2D collision)
-    {
-        TryDealContactDamage(collision.collider);
-    }
-
-    private void OnTriggerStay2D(Collider2D other)
-    {
-        TryDealContactDamage(other);
-    }
-
-    public void SetSpeedMultiplier(float multiplier)
-    {
-        _speedMultiplier = Mathf.Max(multiplier, 0f);
-        aiPath.maxSpeed = (isChasing ? chaseSpeed : patrolSpeed) * _speedMultiplier;
-    }
-
-    private void TryDealContactDamage(Collider2D other)
-    {
-        if (other == null || Time.time < _nextDamageTime)
-        {
-            return;
-        }
-
-        if (!other.TryGetComponent<PlayerHealth>(out var playerHealth))
-        {
-            return;
-        }
-
-        playerHealth.TakeDamage(contactDamage);
-        _nextDamageTime = Time.time + contactDamageCooldown;
-    }
-
 }
