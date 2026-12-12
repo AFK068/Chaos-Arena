@@ -1,31 +1,57 @@
 using UnityEngine;
 
-public class RageEffect : MonoBehaviour
+[System.Serializable]
+public class RageSettings
 {
-    [SerializeField] private int sortingOrder = 5;
-    [SerializeField] private string sortingLayer = "Default";
-    [SerializeField] private Vector3 offset = new Vector3(0f, 0.8f, 0f);
-    [SerializeField] private float scale = 1.7f;
+    [Min(0f)] public float duration = 8f;
+    [Min(0f)] public float speedMultiplier = 1.5f;
+    [Min(0f)] public float fireRateMultiplier = 2f;
+    [Min(0f)] public float dashCooldownMultiplier = 2f;
+    public GameObject effectPrefab;
 
-    public static void Spawn(GameObject prefab, Transform player, float duration)
+    public void Apply(GameObject player)
     {
-        if (prefab == null) return;
-        var go = Instantiate(prefab, player);
-        var effect = go.GetComponent<RageEffect>();
-        if (effect != null)
-        {
-            go.transform.localPosition = effect.offset;
-            go.transform.localScale = Vector3.one * effect.scale;
-            foreach (var sr in go.GetComponentsInChildren<SpriteRenderer>())
-            {
-                sr.sortingLayerName = effect.sortingLayer;
-                sr.sortingOrder = effect.sortingOrder;
-            }
-        }
-        else
-        {
-            go.transform.localPosition = new Vector3(0f, 0.8f, 0f);
-        }
-        Destroy(go, duration);
+        if (!player.TryGetComponent<RageEffect>(out var rage))
+            rage = player.AddComponent<RageEffect>();
+        rage.Activate(this);
+    }
+}
+
+public sealed class RageEffect : MonoBehaviour
+{
+    private PlayerMovement _movement;
+    private PlayerShoot _shoot;
+    private GameObject _visual;
+    private float _endsAt;
+
+    private void Awake()
+    {
+        _movement = GetComponent<PlayerMovement>();
+        _shoot = GetComponent<PlayerShoot>();
+    }
+
+    public void Activate(RageSettings settings)
+    {
+        enabled = true;
+        _endsAt = Time.time + settings.duration;
+        _movement.SetRageMultipliers(settings.speedMultiplier, settings.dashCooldownMultiplier);
+        _shoot.SetRageFireRate(settings.fireRateMultiplier);
+
+        if (_visual != null) Destroy(_visual);
+        if (settings.effectPrefab == null) return;
+        _visual = Instantiate(settings.effectPrefab, transform);
+        _visual.transform.localPosition = new Vector3(0f, 0.8f);
+    }
+
+    private void Update()
+    {
+        if (Time.time >= _endsAt) enabled = false;
+    }
+
+    private void OnDisable()
+    {
+        if (_movement != null) _movement.SetRageMultipliers(1f, 1f);
+        if (_shoot != null) _shoot.SetRageFireRate(1f);
+        if (_visual != null) Destroy(_visual);
     }
 }

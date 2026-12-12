@@ -18,8 +18,6 @@ public class ArmorAmuletPickup : MonoBehaviour, IPickupEffect
 public class ArmorAmuletBuff : MonoBehaviour
 {
     private float _duration;
-    private float _auraYOffset;
-    private GameObject _auraPrefab;
 
     private PlayerHealth _health;
     private GameObject _auraInstance;
@@ -28,25 +26,13 @@ public class ArmorAmuletBuff : MonoBehaviour
     public void Init(float duration, float auraYOffset, GameObject auraPrefab)
     {
         _duration = duration;
-        _auraYOffset = auraYOffset;
-        _auraPrefab = auraPrefab;
-    }
-
-    private void Awake()
-    {
         _health = GetComponent<PlayerHealth>();
         _health.OnDamageTaken += OnDamageTaken;
         _health.OnShieldBroken += DeactivateShield;
-    }
-
-    private void Start()
-    {
-        if (_auraPrefab != null)
-        {
-            _auraInstance = Instantiate(_auraPrefab, transform);
-            _auraInstance.transform.localPosition = new Vector3(0f, _auraYOffset, 0f);
-            _auraInstance.SetActive(false);
-        }
+        if (auraPrefab == null) return;
+        _auraInstance = Instantiate(auraPrefab, transform);
+        _auraInstance.transform.localPosition = Vector3.up * auraYOffset;
+        _auraInstance.SetActive(false);
     }
 
     private void OnDestroy()

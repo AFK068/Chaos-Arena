@@ -1,4 +1,3 @@
-using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Pool;
@@ -19,7 +18,6 @@ public sealed class PlayerShoot : MonoBehaviour
     private float _fireTimer;
     private float _damageMultiplier = 1f;
     private float _rateBuff = 1f;
-    private Coroutine _rateRoutine;
     private float? _spreadAngle;
     private Homing _homing;
 
@@ -61,19 +59,7 @@ public sealed class PlayerShoot : MonoBehaviour
         ModifyFireRate(2f);
     }
 
-    public void ApplyFireRateBuff(float multiplier, float duration)
-    {
-        if (_rateRoutine != null) StopCoroutine(_rateRoutine);
-        _rateRoutine = StartCoroutine(FireRateRoutine(multiplier, duration));
-    }
-
-    private IEnumerator FireRateRoutine(float multiplier, float duration)
-    {
-        _rateBuff = multiplier;
-        yield return new WaitForSeconds(duration);
-        _rateBuff = 1f;
-        _rateRoutine = null;
-    }
+    public void SetRageFireRate(float multiplier) => _rateBuff = multiplier;
 
     private void Update()
     {

@@ -12,46 +12,25 @@ public class DashUI : MonoBehaviour
 
     private void Start()
     {
-        _playerMovement = FindFirstObjectByType<PlayerMovement>();
-        _chargeImages = new Image[0];
+        _playerMovement = FloorManager.Player.GetComponent<PlayerMovement>();
+        BuildImages(_playerMovement.DashCharges);
     }
 
     private void Update()
     {
-        var cooldowns = _playerMovement.ChargesCooldownNormalized;
-
-        if (cooldowns.Length != _chargeImages.Length)
-            RebuildImages(cooldowns.Length);
-
-        // Левый пустой = активно восстанавливается = мерцает
-        int blinkIndex = -1;
-        for (int i = 0; i < cooldowns.Length; i++)
+        int ready = _playerMovement.AvailableCharges;
+        for (int i = 0; i < _chargeImages.Length; i++)
         {
-            if (cooldowns[i] < 1f) { blinkIndex = i; break; }
-        }
-
-        int count = Mathf.Min(_chargeImages.Length, cooldowns.Length);
-        for (int i = 0; i < count; i++)
-        {
-            bool ready = cooldowns[i] >= 1f;
-            _chargeImages[i].sprite = ready ? fullChargeSprite : emptyChargeSprite;
-
-            float alpha;
-            if (ready) alpha = 1f;
-            else if (i == blinkIndex) alpha = 0.4f + 0.6f * Mathf.Abs(Mathf.Sin(Time.time * 3f));
-            else alpha = 1f;
-
-            var c = _chargeImages[i].color;
-            c.a = alpha;
-            _chargeImages[i].color = c;
+            var image = _chargeImages[i];
+            image.sprite = i < ready ? fullChargeSprite : emptyChargeSprite;
+            var color = image.color;
+            color.a = i == ready ? 0.4f + 0.6f * Mathf.Abs(Mathf.Sin(Time.time * 3f)) : 1f;
+            image.color = color;
         }
     }
 
-    private void RebuildImages(int count)
+    private void BuildImages(int count)
     {
-        foreach (var img in _chargeImages)
-            Destroy(img.gameObject);
-
         _chargeImages = new Image[count];
         for (int i = 0; i < count; i++)
         {

@@ -270,12 +270,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9fc06cca80734991a877de26d20717f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeathMaskPickup
-  rageDuration: 3
-  speedMultiplier: 1.5
-  fireRateMultiplier: 2
-  dashCooldownMultiplier: 2
   triggerChance: 0.2
-  effectPrefab: {fileID: 5940023038421270648, guid: 7efd0ba5875c44f99a2c43ecf00ae852, type: 3}
+  rage:
+    duration: 3
+    speedMultiplier: 1.5
+    fireRateMultiplier: 2
+    dashCooldownMultiplier: 2
+    effectPrefab: {fileID: 5940023038421270648, guid: 7efd0ba5875c44f99a2c43ecf00ae852, type: 3}
 --- !u!114 &1981772791804612857
 MonoBehaviour:
   m_ObjectHideFlags: 0

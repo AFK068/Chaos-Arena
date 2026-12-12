@@ -271,11 +271,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c64482a821ee447c97c0095b242d99d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RagePickup
-  duration: 8
-  speedMultiplier: 1.5
-  fireRateMultiplier: 2
-  dashCooldownMultiplier: 2
-  effectPrefab: {fileID: 5940023038421270648, guid: 7efd0ba5875c44f99a2c43ecf00ae852, type: 3}
-  effectOffset: {x: 0, y: 0.6, z: 1}
-  effectSortingOrder: 5
-  effectSortingLayer: Default
+  rage:
+    duration: 8
+    speedMultiplier: 1.5
+    fireRateMultiplier: 2
+    dashCooldownMultiplier: 2
+    effectPrefab: {fileID: 5940023038421270648, guid: 7efd0ba5875c44f99a2c43ecf00ae852, type: 3}
