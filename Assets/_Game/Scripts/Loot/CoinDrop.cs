@@ -11,36 +11,19 @@ public class CoinDrop : MonoBehaviour
 {
     [SerializeField] private float spawnRadius = 0.3f;
 
-    public float SpawnRadius => spawnRadius;
+    private static CoinDropConfig _config;
 
     public void DropImmediate(Vector3 position)
     {
-        float chance = Config != null ? Config.dropChance : 0.45f;
-        if (Random.value <= chance)
-            SpawnCoin(position, spawnRadius);
-    }
+        if (_config == null) _config = Resources.Load<CoinDropConfig>("CoinDropConfig");
+        if (_config == null || _config.coinPool == null || _config.coinPool.Length == 0) return;
+        if (Random.value > _config.dropChance) return;
 
-    private static CoinDropConfig _config;
-
-    public static CoinDropConfig Config
-    {
-        get
-        {
-            if (_config == null)
-                _config = Resources.Load<CoinDropConfig>("CoinDropConfig");
-            return _config;
-        }
-    }
-
-    public static void SpawnCoin(Vector3 position, float spawnRadius = 0.3f)
-    {
-        if (Config == null || Config.coinPool == null || Config.coinPool.Length == 0) return;
-        var prefab = PickWeighted(Config.coinPool);
+        var prefab = PickWeighted(_config.coinPool);
         if (prefab == null) return;
-        var instance = Object.Instantiate(prefab, position, Quaternion.identity, FloorManager.RuntimeRoot);
+        var instance = Instantiate(prefab, position, Quaternion.identity, FloorManager.RuntimeRoot);
         var target = position + (Vector3)(Random.insideUnitCircle.normalized * spawnRadius);
-        var drop = instance.GetComponent<ItemDrop>() ?? instance.AddComponent<ItemDrop>();
-        drop.Throw(target, 0.4f);
+        ItemDrop.Throw(instance, target);
     }
 
     private static GameObject PickWeighted(CoinDropEntry[] pool)

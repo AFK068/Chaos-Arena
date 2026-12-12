@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -77,6 +78,29 @@ public class PlayerInteractor : MonoBehaviour
             }
         }
         return best;
+    }
+
+    public void PlayPickupFeedback(float duration, float magnitude)
+    {
+        if (duration > 0f && magnitude > 0f) StartCoroutine(Shake(duration, magnitude));
+    }
+
+    private IEnumerator Shake(float duration, float magnitude)
+    {
+        var sprite = GetComponentInChildren<SpriteRenderer>();
+        if (sprite == null) yield break;
+        var body = sprite.GetComponent<Rigidbody2D>();
+        var start = sprite.transform.localPosition;
+        var endOfFrame = new WaitForEndOfFrame();
+        for (float time = 0f; time < duration; time += Time.deltaTime)
+        {
+            yield return endOfFrame;
+            Vector3 offset = Random.insideUnitCircle * magnitude;
+            if (body != null) sprite.transform.position = (Vector3)body.position + offset;
+            else sprite.transform.localPosition = start + offset;
+        }
+        if (body != null) sprite.transform.position = body.position;
+        else sprite.transform.localPosition = start;
     }
 
     private void OnDrawGizmosSelected()

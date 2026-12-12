@@ -14,6 +14,11 @@ public class PickupFloat : MonoBehaviour
     [SerializeField] private float pulseAmount = 0.06f;
     [SerializeField] private float pulseSpeed = 3f;
 
+    [Header("Rare items")]
+    [SerializeField] private bool rare;
+    [SerializeField] private float shakeIntensity = 0.05f;
+    [SerializeField] private float shakeSpeed = 20f;
+
     [Header("Shadow")]
     [SerializeField] private SpriteRenderer shadow;
 
@@ -36,30 +41,29 @@ public class PickupFloat : MonoBehaviour
 
     private void Update()
     {
-        float t = Time.time * floatSpeed + _timeOffset;
-
-        // Плавный подъём-опускание
-        float yOffset = Mathf.Sin(t) * floatHeight;
-        transform.position = _startPos + new Vector3(0f, yOffset, 0f);
-
-        // Покачивание
-        float sway = Mathf.Sin(Time.time * swaySpeed + _timeOffset) * swayAngle;
-        transform.rotation = Quaternion.Euler(0f, 0f, sway);
-
-        // Пульсация масштаба - чуть больше вверху, меньше внизу
-        float pulse = 1f + Mathf.Sin(t * pulseSpeed * 0.5f) * pulseAmount;
-        transform.localScale = _baseScale * pulse;
-
-        // Тень
-        if (shadow != null)
+        float t = Time.time + _timeOffset;
+        float phase = rare ? t * floatSpeed : Time.time * floatSpeed + _timeOffset;
+        float wave = Mathf.Sin(phase);
+        var offset = new Vector3(0f, wave * floatHeight, 0f);
+        if (rare)
         {
-            float normalized = (yOffset + floatHeight) / (floatHeight * 2f);
-            float shadowScale = Mathf.Lerp(0.55f, 1f, 1f - normalized);
-            shadow.transform.localScale = _shadowBaseScale * shadowScale;
-
-            var c = shadow.color;
-            c.a = Mathf.Lerp(0.15f, 0.45f, 1f - normalized);
-            shadow.color = c;
+            float noise = t * shakeSpeed;
+            offset.x = (Mathf.PerlinNoise(noise, 0f) - 0.5f) * 2f * shakeIntensity;
+            offset.y += (Mathf.PerlinNoise(0f, noise) - 0.5f) * 2f * shakeIntensity;
         }
+
+        transform.position = _startPos + offset;
+        float sway = Mathf.Sin(rare ? t * swaySpeed : Time.time * swaySpeed + _timeOffset);
+        transform.rotation = Quaternion.Euler(0f, 0f, sway * swayAngle);
+        float pulse = rare ? Mathf.Abs(Mathf.Sin(t * pulseSpeed)) : Mathf.Sin(phase * pulseSpeed * 0.5f);
+        transform.localScale = _baseScale * (1f + pulse * pulseAmount);
+
+        if (shadow == null) return;
+        float proximity = (1f - wave) * 0.5f;
+        shadow.transform.localScale = _shadowBaseScale * Mathf.Lerp(rare ? 0.7f : 0.55f, 1f, proximity);
+        if (rare) shadow.transform.rotation = Quaternion.identity;
+        var color = shadow.color;
+        color.a = rare ? Mathf.Lerp(0.3f, 0.55f, proximity) : Mathf.Lerp(0.15f, 0.45f, proximity);
+        shadow.color = color;
     }
 }

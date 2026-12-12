@@ -2,13 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-[System.Serializable]
-public struct CoinDenomination
-{
-    public GameObject prefab;
-    public int value;
-}
-
 public class Chest : MonoBehaviour, IInteractable
 {
     [SerializeField] private Sprite[] openFrames;
@@ -79,7 +72,12 @@ public class Chest : MonoBehaviour, IInteractable
             }
         }
 
-        drops.AddRange(GenerateCoins());
+        if (coinPrefab != null)
+        {
+            int count = Random.Range(minCoins, maxCoins + 1);
+            for (int i = 0; i < count; i++)
+                drops.Add(Instantiate(coinPrefab, transform.position, Quaternion.identity, parent));
+        }
 
         if (drops.Count == 0) return;
 
@@ -92,27 +90,15 @@ public class Chest : MonoBehaviour, IInteractable
                 Mathf.Cos(rad) * dropRadius,
                 Mathf.Sin(rad) * dropRadius, 0f);
 
-            var drop = drops[i].GetComponent<ItemDrop>() ?? drops[i].AddComponent<ItemDrop>();
-            drop.Throw(target, dropDuration);
+            ItemDrop.Throw(drops[i], target, dropDuration);
         }
-    }
-
-    private List<GameObject> GenerateCoins()
-    {
-        var result = new List<GameObject>();
-        if (coinPrefab == null) return result;
-        var parent = FloorManager.RuntimeRoot;
-        int count = Random.Range(minCoins, maxCoins + 1);
-        for (int i = 0; i < count; i++)
-            result.Add(Instantiate(coinPrefab, transform.position, Quaternion.identity, parent));
-        return result;
     }
 
     private IEnumerator OpenRoutine()
     {
         if (openFrames != null && openFrames.Length > 0 && _renderer != null)
         {
-            var interval = 1f / Mathf.Max(openFps, 1f);
+            var interval = new WaitForSeconds(1f / Mathf.Max(openFps, 1f));
             for (var i = 0; i < openFrames.Length; i++)
             {
                 var frame = openFrames[i];
@@ -121,7 +107,7 @@ public class Chest : MonoBehaviour, IInteractable
                 var pos = _renderer.transform.position;
                 pos.y = _baseBottomY - frame.bounds.min.y * scale;
                 _renderer.transform.position = pos;
-                yield return new WaitForSeconds(interval);
+                yield return interval;
             }
         }
 
@@ -139,12 +125,7 @@ public class Chest : MonoBehaviour, IInteractable
         if (disappearFrames != null && disappearFrames.Length > 0 && _renderer != null)
         {
             _renderer.color = disappearColor;
-            var interval = 1f / Mathf.Max(openFps, 1f);
-            foreach (var frame in disappearFrames)
-            {
-                _renderer.sprite = frame;
-                yield return new WaitForSeconds(interval);
-            }
+            yield return SpriteSheetAnimator.PlayOnce(_renderer, disappearFrames, Mathf.Max(openFps, 1f));
         }
 
         Destroy(gameObject);

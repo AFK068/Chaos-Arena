@@ -3,9 +3,11 @@ using UnityEngine;
 
 public class ItemDrop : MonoBehaviour
 {
-    public void Throw(Vector3 targetPosition, float duration = 0.4f)
+    public static void Throw(GameObject item, Vector3 target, float duration = 0.4f)
     {
-        StartCoroutine(ThrowRoutine(targetPosition, duration));
+        if (!item.TryGetComponent<ItemDrop>(out var drop)) drop = item.AddComponent<ItemDrop>();
+        if (item.TryGetComponent<PickupFloat>(out var floating)) floating.enabled = false;
+        drop.StartCoroutine(drop.ThrowRoutine(target, duration));
     }
 
     private IEnumerator ThrowRoutine(Vector3 target, float duration)
@@ -32,6 +34,10 @@ public class ItemDrop : MonoBehaviour
 
         transform.position = target;
         transform.rotation = Quaternion.identity;
-        if (TryGetComponent<PickupFloat>(out var floating)) floating.SetOrigin(target);
+        if (TryGetComponent<PickupFloat>(out var floating))
+        {
+            floating.SetOrigin(target);
+            floating.enabled = true;
+        }
     }
 }

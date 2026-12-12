@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 3984947948842938810}
   - component: {fileID: -3361634782278352317}
   - component: {fileID: -6471184805034521572}
+  - component: {fileID: 514994608734243674}
   m_Layer: 0
   m_Name: Merchant
   m_TagString: Untagged
@@ -359,3 +360,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &514994608734243674
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3057998493072879363}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56673f2ca443b4ff48f8a0a1bb046b6a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SpriteSheetAnimator
+  frames: []
+  fps: 8
+  autoResizeCollider: 0
+  destroyAfterPlay: 0

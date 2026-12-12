@@ -2,7 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class MerchantController : MonoBehaviour
+[RequireComponent(typeof(SpriteSheetAnimator))]
+public sealed class MerchantController : MonoBehaviour
 {
     [Header("Main Item Pool (overrides config)")]
     [SerializeField] private List<GameObject> mainItemPool = new();
@@ -35,11 +36,8 @@ public class MerchantController : MonoBehaviour
 
     private Vector3 _origin;
     private Transform _player;
-    private SpriteRenderer _sr;
+    private SpriteSheetAnimator _animation;
     private Rigidbody2D _rb;
-    private Sprite[] _currentFrames;
-    private int _frameIndex;
-    private float _frameTimer;
     private bool _facingRight = true;
     private bool _isDead;
     private readonly List<GameObject> _spawnedItems = new();
@@ -48,8 +46,8 @@ public class MerchantController : MonoBehaviour
     private void Start()
     {
         _origin = transform.position;
-        _player = GameObject.FindGameObjectWithTag("Player")?.transform;
-        _sr = GetComponent<SpriteRenderer>();
+        _player = FloorManager.Player;
+        _animation = GetComponent<SpriteSheetAnimator>();
         _rb = GetComponent<Rigidbody2D>();
         SpawnItems();
         StartCoroutine(WanderRoutine());
@@ -66,12 +64,9 @@ public class MerchantController : MonoBehaviour
     private void HandleRoomLeft()
     {
         if (_isDead) return;
-        Die();
-    }
-
-    private void Die()
-    {
         _isDead = true;
+        StopAllCoroutines();
+        StopMoving();
 
         foreach (var item in _spawnedItems)
             if (item != null) Destroy(item);
@@ -88,18 +83,6 @@ public class MerchantController : MonoBehaviour
             Instantiate(skeletonPrefab, transform.position, Quaternion.identity, FloorManager.RuntimeRoot);
 
         Destroy(gameObject);
-    }
-
-    private void Update()
-    {
-        if (_currentFrames == null || _currentFrames.Length == 0) return;
-        _frameTimer += Time.deltaTime;
-        if (_frameTimer >= 1f / fps)
-        {
-            _frameTimer = 0f;
-            _frameIndex = (_frameIndex + 1) % _currentFrames.Length;
-            if (_sr != null) _sr.sprite = _currentFrames[_frameIndex];
-        }
     }
 
     private void SpawnItems()
@@ -152,25 +135,37 @@ public class MerchantController : MonoBehaviour
     {
         if (go.TryGetComponent<PickupAttract>(out var attract)) Destroy(attract);
 
-        System.Action purchased = () => GameManager.Instance?.PlayerInventory.Add(item);
-        if (price > 0 && coinPrefab != null)
+        void Purchased()
         {
-            var effect = go.AddComponent<CoinPayEffect>();
-            effect.Init(transform, coinPrefab, coinsPerPurchase);
-            purchased += effect.Play;
+            GameManager.Instance?.PlayerInventory.Add(item);
+            _spawnedItems.Remove(go);
+            if (price > 0 && coinPrefab != null)
+                StartCoroutine(ShowPayment(go.transform.position));
         }
 
         if (go.TryGetComponent<ProjectilePickup>(out var projectile))
         {
             projectile.SetPrice(price);
-            projectile.OnPurchased += purchased;
+            projectile.OnPurchased += Purchased;
             return;
         }
 
         if (!go.TryGetComponent<InteractablePickup>(out var pickup))
             pickup = go.AddComponent<InteractablePickup>();
         pickup.SetPrice(price);
-        pickup.OnPurchased += purchased;
+        pickup.OnPurchased += Purchased;
+    }
+
+    private IEnumerator ShowPayment(Vector3 position)
+    {
+        var delay = new WaitForSeconds(0.05f);
+        for (int i = 0; i < coinsPerPurchase; i++)
+        {
+            var offset = (Vector3)Random.insideUnitCircle * 0.4f;
+            var coin = Instantiate(coinPrefab, position + offset, Quaternion.identity, FloorManager.RuntimeRoot);
+            coin.GetComponent<Coin>().AnimatePayment(transform);
+            yield return delay;
+        }
     }
 
     private static void Shuffle<T>(List<T> list)
@@ -189,14 +184,14 @@ public class MerchantController : MonoBehaviour
             if (PlayerNearby())
             {
                 StopMoving();
-                SetFrames(showFrames);
+                _animation.PlayLoop(showFrames, fps);
                 yield return null;
                 continue;
             }
 
             var target = _origin + (Vector3)(Random.insideUnitCircle * wanderRadius);
 
-            SetFrames(walkFrames);
+            _animation.PlayLoop(walkFrames, fps);
             float elapsed = 0f;
             while (!PlayerNearby() && Vector2.Distance(transform.position, target) > 0.1f)
             {
@@ -213,7 +208,7 @@ public class MerchantController : MonoBehaviour
             }
 
             StopMoving();
-            SetFrames(idleFrames);
+            _animation.PlayLoop(idleFrames, fps);
             yield return new WaitForSeconds(Random.Range(waitMinTime, waitMaxTime));
         }
     }
@@ -232,14 +227,6 @@ public class MerchantController : MonoBehaviour
             s.x *= -1;
             transform.localScale = s;
         }
-    }
-
-    private void SetFrames(Sprite[] frames)
-    {
-        if (_currentFrames == frames) return;
-        _currentFrames = frames;
-        _frameIndex = 0;
-        _frameTimer = 0f;
     }
 
     private bool PlayerNearby() =>

@@ -106,6 +106,7 @@ GameObject:
   - component: {fileID: 991722814837295065}
   - component: {fileID: 5410182429949859585}
   - component: {fileID: 2383899300104193074}
+  - component: {fileID: 518732334543623492}
   m_Layer: 0
   m_Name: Chef
   m_TagString: Untagged
@@ -361,3 +362,19 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.12
+--- !u!114 &518732334543623492
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7798888224764906839}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56673f2ca443b4ff48f8a0a1bb046b6a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SpriteSheetAnimator
+  frames: []
+  fps: 8
+  autoResizeCollider: 0
+  destroyAfterPlay: 0

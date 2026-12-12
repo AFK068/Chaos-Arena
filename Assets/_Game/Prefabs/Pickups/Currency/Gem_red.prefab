@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8117482698122391014}
   - component: {fileID: 8839444623649906475}
   - component: {fileID: 914392598602172052}
+  - component: {fileID: 505471542763216147}
   m_Layer: 0
   m_Name: Gem_red
   m_TagString: Untagged
@@ -165,9 +166,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Coin
   value: 5
-  attractSpeed: 5
-  fadeStartDistance: 0.8
-  destroyDistance: 0.2
 --- !u!1 &8232067776825295925
 GameObject:
   m_ObjectHideFlags: 0
@@ -259,3 +257,18 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &505471542763216147
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4158167429440937308}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f3229e7a02064982aba71917b869949, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PickupAttract
+  attractSpeed: 5
+  fadeStartDistance: 0.8
+  destroyDistance: 0.2
