@@ -11,6 +11,15 @@ public class FloorNode
     public int?[] neighbors = new int?[4]; // индекс по Direction
     public RoomData data;
 
+    public static Direction Opposite(Direction direction) => direction switch
+    {
+        Direction.North => Direction.South,
+        Direction.South => Direction.North,
+        Direction.East => Direction.West,
+        Direction.West => Direction.East,
+        _ => throw new System.ArgumentOutOfRangeException(nameof(direction))
+    };
+
     public int NeighborCount()
     {
         int count = 0;

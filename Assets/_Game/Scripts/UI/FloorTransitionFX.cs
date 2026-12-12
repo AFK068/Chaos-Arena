@@ -24,11 +24,11 @@ public class FloorTransitionFX : MonoBehaviour
     [SerializeField, Min(0f)] private float labelHoldDuration = FloorTransitionTiming.DefaultLabelHoldDuration;
     // Keep legacy scenes readable without treating their old pixels-per-second value as seconds.
     [FormerlySerializedAs("moveSpeed")]
-    [SerializeField, HideInInspector] private float legacyMoveSpeed = 600f;
+    [SerializeField, HideInInspector] private float legacyMoveSpeed;
     [SerializeField] private float spacing = 334f;
 
     [Header("Text")]
-    [SerializeField] private TMPro.TMP_FontAsset font;
+    [SerializeField] private TMP_FontAsset font;
     [SerializeField] private Color textColor = Color.white;
     [SerializeField] private float fontSize = 52f;
 
@@ -66,7 +66,7 @@ public class FloorTransitionFX : MonoBehaviour
         var bg = new GameObject("BG").AddComponent<Image>();
         bg.transform.SetParent(transform, false);
         bg.color = Color.black;
-        var bgRect = bg.GetComponent<RectTransform>();
+        var bgRect = bg.rectTransform;
         bgRect.anchorMin = Vector2.zero;
         bgRect.anchorMax = Vector2.one;
         bgRect.offsetMin = bgRect.offsetMax = Vector2.zero;
@@ -86,7 +86,7 @@ public class FloorTransitionFX : MonoBehaviour
             _label.font = font;
         else
             Debug.LogError("Press Start 2P Font is missing from Resources.", this);
-        var labelRect = _label.GetComponent<RectTransform>();
+        var labelRect = _label.rectTransform;
         labelRect.sizeDelta = new Vector2(520f, 96f);
         labelRect.anchoredPosition = new Vector2(-9999f, 0f);
     }
@@ -97,7 +97,7 @@ public class FloorTransitionFX : MonoBehaviour
         img.transform.SetParent(transform, false);
         img.preserveAspect = true;
         img.color = Color.clear;
-        img.GetComponent<RectTransform>().sizeDelta = size;
+        img.rectTransform.sizeDelta = size;
         return img;
     }
 
@@ -115,9 +115,9 @@ public class FloorTransitionFX : MonoBehaviour
 
     private IEnumerator Routine(int floor, System.Action onMidpoint, bool fadeIn = true)
     {
-        _monster.GetComponent<RectTransform>().anchoredPosition = new Vector2(-9999f, 0f);
-        _player.GetComponent<RectTransform>().anchoredPosition = new Vector2(-9999f, 0f);
-        _label.GetComponent<RectTransform>().anchoredPosition = new Vector2(-9999f, 0f);
+        _monster.rectTransform.anchoredPosition = new Vector2(-9999f, 0f);
+        _player.rectTransform.anchoredPosition = new Vector2(-9999f, 0f);
+        _label.rectTransform.anchoredPosition = new Vector2(-9999f, 0f);
         _label.text = LocalizationService.FormatText(LocalizationCatalog.FloorFormat, floor);
         _label.color = textColor;
         _canvasGroup.blocksRaycasts = true;
@@ -149,9 +149,9 @@ public class FloorTransitionFX : MonoBehaviour
                 labelHoldDuration);
 
             // [monster] [-spacing] [label] [+spacing] [player]
-            _monster.GetComponent<RectTransform>().anchoredPosition = new Vector2(x - spacing, 0f);
-            _label.GetComponent<RectTransform>().anchoredPosition = new Vector2(x, 0f);
-            _player.GetComponent<RectTransform>().anchoredPosition = new Vector2(x + spacing, 0f);
+            _monster.rectTransform.anchoredPosition = new Vector2(x - spacing, 0f);
+            _label.rectTransform.anchoredPosition = new Vector2(x, 0f);
+            _player.rectTransform.anchoredPosition = new Vector2(x + spacing, 0f);
 
             frameTimer += Time.deltaTime;
             if (frameTimer >= 1f / Mathf.Max(fps, 0.01f))

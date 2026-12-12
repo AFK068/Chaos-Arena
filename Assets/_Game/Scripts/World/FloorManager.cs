@@ -21,6 +21,8 @@ public class FloorManager : MonoBehaviour
 
     public int CurrentFloor { get; private set; } = 1;
 
+    public static int FloorNumber => Instance != null ? Instance.CurrentFloor : 1;
+    public static Transform Player => Instance != null ? Instance.player : GameObject.FindWithTag("Player")?.transform;
     public static Transform RuntimeRoot => Instance != null ? Instance._runtimeRoot : null;
 
     private List<FloorNode> _nodes;
@@ -105,7 +107,7 @@ public class FloorManager : MonoBehaviour
 
         _currentRoom?.NotifyLeft();
 
-        Direction entryDir = Opposite(fromDirection);
+        Direction entryDir = FloorNode.Opposite(fromDirection);
         player.position = targetRoom.GetEntryPosition(entryDir);
         cameraFollow.PanToRoom(targetRoom.Center);
         EnterRoom(targetRoom);
@@ -132,13 +134,4 @@ public class FloorManager : MonoBehaviour
 
     private static Vector3 GridToWorld(Vector2Int gridPos) =>
         new Vector3(gridPos.x * 21f, gridPos.y * 15f, 0f);
-
-    private static Direction Opposite(Direction dir) => dir switch
-    {
-        Direction.North => Direction.South,
-        Direction.South => Direction.North,
-        Direction.East  => Direction.West,
-        Direction.West  => Direction.East,
-        _               => Direction.North
-    };
 }

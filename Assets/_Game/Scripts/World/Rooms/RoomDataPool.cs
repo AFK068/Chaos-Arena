@@ -15,47 +15,24 @@ public class RoomDataPool : ScriptableObject
 
     public RoomData GetRandom(RoomType type)
     {
-        return type switch
-        {
-            RoomType.Start     => startRoom,
-            RoomType.Normal    => PickRandom(normalRooms),
-            RoomType.Challenge => PickRandom(challengeRooms),
-            RoomType.Gauntlet  => PickRandom(gauntletRooms),
-            RoomType.Chest     => PickRandom(chestRooms),
-            RoomType.Shop      => PickRandom(shopRooms),
-            RoomType.Secret    => PickRandom(secretRooms),
-            RoomType.Boss      => PickRandom(bossRooms),
-            RoomType.Empty     => PickRandom(emptyRooms),
-            _                  => null
-        };
+        if (type == RoomType.Start) return startRoom;
+        var rooms = RoomsFor(type);
+        return rooms is { Length: > 0 } ? rooms[Random.Range(0, rooms.Length)] : null;
     }
 
-    public bool HasContent(RoomType type)
+    public bool HasContent(RoomType type) =>
+        type == RoomType.Start ? startRoom != null : RoomsFor(type) is { Length: > 0 };
+
+    private RoomData[] RoomsFor(RoomType type) => type switch
     {
-        return type switch
-        {
-            RoomType.Start     => startRoom != null,
-            RoomType.Normal    => HasAny(normalRooms),
-            RoomType.Challenge => HasAny(challengeRooms),
-            RoomType.Gauntlet  => HasAny(gauntletRooms),
-            RoomType.Chest     => HasAny(chestRooms),
-            RoomType.Shop      => HasAny(shopRooms),
-            RoomType.Secret    => HasAny(secretRooms),
-            RoomType.Boss      => HasAny(bossRooms),
-            RoomType.Empty     => HasAny(emptyRooms),
-            _                  => false
-        };
-    }
-
-    private static bool HasAny(RoomData[] pool) => pool != null && pool.Length > 0;
-
-    private static RoomData PickRandom(RoomData[] pool)
-    {
-        if (pool == null || pool.Length == 0)
-        {
-            Debug.LogWarning($"RoomDataPool: пул пустой!");
-            return null;
-        }
-        return pool[Random.Range(0, pool.Length)];
-    }
+        RoomType.Normal => normalRooms,
+        RoomType.Challenge => challengeRooms,
+        RoomType.Gauntlet => gauntletRooms,
+        RoomType.Chest => chestRooms,
+        RoomType.Shop => shopRooms,
+        RoomType.Secret => secretRooms,
+        RoomType.Boss => bossRooms,
+        RoomType.Empty => emptyRooms,
+        _ => null
+    };
 }

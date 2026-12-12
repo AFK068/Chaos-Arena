@@ -4,8 +4,8 @@ using UnityEngine;
 [System.Serializable]
 public class FloorGenerator
 {
-    [SerializeField] private int targetRoomCount = 10;
-    [SerializeField] private int maxGridRadius = 4;
+    [SerializeField, Min(2)] private int targetRoomCount = 10;
+    [SerializeField, Min(1)] private int maxGridRadius = 4;
     [SerializeField] [Range(0f, 1f)] private float branchChance = 0.1f;
     [SerializeField] [Range(0f, 1f)] private float chestRoomChance = 0.99f;
     [SerializeField] private int minDeadEnds = 2;
@@ -67,7 +67,10 @@ public class FloorGenerator
 
         var current = Vector2Int.zero;
 
-        while (nodes.Count < targetRoomCount)
+        int radius = Mathf.Max(1, maxGridRadius);
+        int width = 2 * radius + 1;
+        int target = Mathf.Clamp(targetRoomCount, 2, width * width);
+        while (nodes.Count < target)
         {
             // Иногда прыгаем в случайную существующую комнату — это создаёт разветвления
             // вместо длинных змееобразных проходов
@@ -77,7 +80,7 @@ public class FloorGenerator
             var dir = (Direction)Random.Range(0, 4);
             var next = current + GetOffset(dir);
 
-            if (Mathf.Abs(next.x) > maxGridRadius || Mathf.Abs(next.y) > maxGridRadius)
+            if (Mathf.Abs(next.x) > radius || Mathf.Abs(next.y) > radius)
             {
                 current = nodes[Random.Range(0, nodes.Count)].gridPos;
                 continue;
@@ -92,7 +95,7 @@ public class FloorGenerator
 
                 int currentId = grid[current];
                 nodes[currentId].neighbors[(int)dir] = id;
-                node.neighbors[(int)Opposite(dir)] = currentId;
+                node.neighbors[(int)FloorNode.Opposite(dir)] = currentId;
             }
 
             current = next;
@@ -157,13 +160,13 @@ public class FloorGenerator
 
     private static RoomType SelectWeighted(RoomTypeWeight[] weights, RoomDataPool pool, HashSet<RoomType> exclude)
     {
+        bool Available(RoomTypeWeight entry) =>
+            entry.weight > 0f && (pool == null || pool.HasContent(entry.type)) &&
+            (exclude == null || !exclude.Contains(entry.type));
+
         float total = 0f;
         foreach (var w in weights)
-        {
-            if (pool != null && !pool.HasContent(w.type)) continue;
-            if (exclude != null && exclude.Contains(w.type)) continue;
-            total += w.weight;
-        }
+            if (Available(w)) total += w.weight;
 
         if (total <= 0f) return RoomType.Normal;
 
@@ -171,8 +174,7 @@ public class FloorGenerator
         float cumulative = 0f;
         foreach (var w in weights)
         {
-            if (pool != null && !pool.HasContent(w.type)) continue;
-            if (exclude != null && exclude.Contains(w.type)) continue;
+            if (!Available(w)) continue;
             cumulative += w.weight;
             if (roll <= cumulative) return w.type;
         }
@@ -208,15 +210,6 @@ public class FloorGenerator
         Direction.East  => Vector2Int.right,
         Direction.West  => Vector2Int.left,
         _               => Vector2Int.zero
-    };
-
-    private static Direction Opposite(Direction dir) => dir switch
-    {
-        Direction.North => Direction.South,
-        Direction.South => Direction.North,
-        Direction.East  => Direction.West,
-        Direction.West  => Direction.East,
-        _               => Direction.North
     };
 }
 

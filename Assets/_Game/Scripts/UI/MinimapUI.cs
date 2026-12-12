@@ -19,7 +19,7 @@ public class MinimapUI : MonoBehaviour
 
     private void Awake()
     {
-        _playerMarker = CreateImage("PlayerMarker", iconSize, iconSize).GetComponent<Image>();
+        _playerMarker = CreateImage("PlayerMarker", iconSize, iconSize);
         _playerMarker.sprite = playerIcon;
         _playerMarker.color = Color.white;
         _playerMarker.gameObject.SetActive(false);
@@ -54,7 +54,7 @@ public class MinimapUI : MonoBehaviour
                 float w = horizontal ? spacing - iconSize : iconSize * 0.5f;
                 float h = horizontal ? iconSize * 0.5f : spacing - iconSize;
 
-                var conn = CreateImage("Connector", w, h).GetComponent<Image>();
+                var conn = CreateImage("Connector", w, h);
                 conn.color = Color.clear;
                 var mid = (GridToMinimap(node.gridPos) + GridToMinimap(_nodes[neighborId].gridPos)) / 2f;
                 conn.rectTransform.anchoredPosition = mid;
@@ -65,7 +65,7 @@ public class MinimapUI : MonoBehaviour
         // Иконки комнат — поверх коннекторов
         foreach (var node in nodes)
         {
-            var icon = CreateImage($"Room_{node.id}", iconSize, iconSize).GetComponent<Image>();
+            var icon = CreateImage($"Room_{node.id}", iconSize, iconSize);
             icon.color = Color.clear;
             icon.rectTransform.anchoredPosition = GridToMinimap(node.gridPos);
             _roomIcons[node.id] = icon;
@@ -135,13 +135,14 @@ public class MinimapUI : MonoBehaviour
         _playerMarker.transform.SetAsLastSibling();
     }
 
-    private GameObject CreateImage(string objName, float w, float h)
+    private Image CreateImage(string objName, float w, float h)
     {
         var go = new GameObject(objName);
         go.transform.SetParent(container, false);
         var img = go.AddComponent<Image>();
         img.rectTransform.sizeDelta = new Vector2(w, h);
-        return go;
+        img.raycastTarget = false;
+        return img;
     }
 
     private Vector2 GridToMinimap(Vector2Int gridPos) =>
