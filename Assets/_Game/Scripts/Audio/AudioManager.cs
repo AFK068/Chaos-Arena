@@ -146,12 +146,8 @@ public class AudioManager : MonoBehaviour
 
     private AudioClip PickRandomClip(AudioClip[] playlist)
     {
-        if (playlist.Length == 0) return null;
-        if (playlist.Length == 1) { _lastClipIndex = 0; return playlist[0]; }
-        int idx;
-        do { idx = Random.Range(0, playlist.Length); } while (idx == _lastClipIndex);
-        _lastClipIndex = idx;
-        return playlist[idx];
+        _lastClipIndex = SfxPlaybackRules.PickVariantIndex(playlist.Length, _lastClipIndex, Random.value);
+        return _lastClipIndex < 0 ? null : playlist[_lastClipIndex];
     }
 
     private IEnumerator CrossfadeTo(AudioClip newClip, bool loop)
@@ -214,8 +210,8 @@ public class AudioManager : MonoBehaviour
         if (slot?.clips == null || slot.clips.Length == 0) return;
 
         var now = Time.unscaledTime;
-        _lastSfxPlayTimes.TryGetValue(cue, out var lastPlayTime);
-        if (_lastSfxPlayTimes.ContainsKey(cue) && !SfxPlaybackRules.CanPlay(now, lastPlayTime, slot.minInterval)) return;
+        if (_lastSfxPlayTimes.TryGetValue(cue, out var lastPlayTime) &&
+            !SfxPlaybackRules.CanPlay(now, lastPlayTime, slot.minInterval)) return;
 
         var previousIndex = _lastSfxClipIndices.TryGetValue(cue, out var lastIndex) ? lastIndex : -1;
         var clipIndex = SfxPlaybackRules.PickVariantIndex(slot.clips.Length, previousIndex, Random.value);
@@ -232,19 +228,6 @@ public class AudioManager : MonoBehaviour
 
         _lastSfxClipIndices[cue] = clipIndex;
         _lastSfxPlayTimes[cue] = now;
-    }
-
-    // Kept for direct, one-off callers. Gameplay should use the named SfxCue slots above.
-    public void PlaySfx(AudioClip clip, float volume = 1f)
-    {
-        if (clip == null) return;
-        var source = TakeSfxSource();
-        if (source == null) return;
-        source.Stop();
-        source.clip = clip;
-        source.volume = Mathf.Clamp01(volume);
-        source.pitch = 1f;
-        source.Play();
     }
 
     private AudioSource TakeSfxSource()
