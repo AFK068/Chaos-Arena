@@ -22,13 +22,13 @@ public class ShardOfRageBuff : MonoBehaviour
     {
         _shoot = GetComponent<PlayerShoot>();
         _health = GetComponent<PlayerHealth>();
-        EnemyDeathNotifier.OnAnyEnemyKilled += OnKill;
+        Room.EnemyKilled += OnKill;
         _health.OnDamageTaken += OnDamage;
     }
 
     private void OnDestroy()
     {
-        EnemyDeathNotifier.OnAnyEnemyKilled -= OnKill;
+        Room.EnemyKilled -= OnKill;
         if (_health != null) _health.OnDamageTaken -= OnDamage;
     }
 

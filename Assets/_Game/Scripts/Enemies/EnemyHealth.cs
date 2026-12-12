@@ -32,6 +32,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable
 
     /// <summary>Read-only active-enemy source for systems such as mobile auto aim.</summary>
     public static IReadOnlyCollection<EnemyHealth> ActiveEnemies => ActiveEnemyRegistry;
+    public event System.Action Died;
     public bool IsAlive => !_isDead && _currentHealth > 0;
 
     private void OnEnable() => ActiveEnemyRegistry.Add(this);
@@ -115,7 +116,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable
 
     private void Die()
     {
-        GetComponent<EnemyDeathNotifier>()?.Notify();
+        Died?.Invoke();
 
         if (_poisonCoroutine != null) { StopCoroutine(_poisonCoroutine); _poisonCoroutine = null; }
         if (_freezeCoroutine != null) { StopCoroutine(_freezeCoroutine); _freezeCoroutine = null; }

@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public enum RoomState { Unvisited, Active, Cleared }
@@ -15,6 +14,7 @@ public class Room : MonoBehaviour
     public FloorNode Node { get; private set; }
     public Vector3 Center => transform.position;
 
+    public static event System.Action EnemyKilled;
     public event System.Action OnLeft;
 
     public void NotifyLeft() => OnLeft?.Invoke();
@@ -25,7 +25,7 @@ public class Room : MonoBehaviour
             : Center;
 
     private RoomSpawner _spawner;
-    private readonly List<EnemyDeathNotifier> _aliveEnemies = new();
+    private int _aliveEnemies;
 
     private void Awake()
     {
@@ -55,7 +55,7 @@ public class Room : MonoBehaviour
         else
             AudioManager.Instance?.PlayGameplayMusic();
 
-        if (State == RoomState.Cleared) return;
+        if (State != RoomState.Unvisited) return;
         State = RoomState.Active;
 
         if (Node.type == RoomType.Boss)
@@ -65,35 +65,20 @@ public class Room : MonoBehaviour
         if (needsClearing && _spawner != null)
         {
             SetDoorsLocked(true);
-            _spawner.Spawn(Node.data, RegisterEnemy);
-            if (_aliveEnemies.Count == 0)
-                ClearRoom();
+            _aliveEnemies = _spawner.Spawn(Node.data, OnEnemyDied);
         }
-        // Challenge — очищается через ChallengeGoal.OnReached → OnChallengeGoalReached()
-        // Start/Chest/Shop/Empty/Secret — сразу Cleared
-        else if (!needsClearing)
-        {
-            ClearRoom();
-        }
+        if (_aliveEnemies == 0) ClearRoom();
     }
 
-    private void RegisterEnemy(EnemyDeathNotifier notifier)
+    private void OnEnemyDied()
     {
-        _aliveEnemies.Add(notifier);
-        notifier.OnDied += OnEnemyDied;
+        if (--_aliveEnemies == 0) ClearRoom();
+        EnemyKilled?.Invoke();
     }
-
-    private void OnEnemyDied(EnemyDeathNotifier sender)
-    {
-        _aliveEnemies.Remove(sender);
-        if (_aliveEnemies.Count == 0)
-            ClearRoom();
-    }
-
-    public void OnChallengeGoalReached() => ClearRoom();
 
     private void ClearRoom()
     {
+        if (State == RoomState.Cleared) return;
         State = RoomState.Cleared;
         SetDoorsLocked(false);
 

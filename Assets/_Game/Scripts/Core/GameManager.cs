@@ -26,13 +26,13 @@ public class GameManager : MonoBehaviour
         if (Instance != null) { Destroy(gameObject); return; }
         Instance = this;
         DontDestroyOnLoad(gameObject);
-        EnemyDeathNotifier.OnAnyEnemyKilled += HandleEnemyKilled;
+        Room.EnemyKilled += HandleEnemyKilled;
     }
 
     private void OnDestroy()
     {
         if (Instance == this)
-            EnemyDeathNotifier.OnAnyEnemyKilled -= HandleEnemyKilled;
+            Room.EnemyKilled -= HandleEnemyKilled;
     }
 
     public void StartRun()

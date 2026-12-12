@@ -18,10 +18,10 @@ public class LeechFangBuff : MonoBehaviour
     private void Awake()
     {
         _health = GetComponent<PlayerHealth>();
-        EnemyDeathNotifier.OnAnyEnemyKilled += OnKill;
+        Room.EnemyKilled += OnKill;
     }
 
-    private void OnDestroy() => EnemyDeathNotifier.OnAnyEnemyKilled -= OnKill;
+    private void OnDestroy() => Room.EnemyKilled -= OnKill;
 
     private void OnKill()
     {

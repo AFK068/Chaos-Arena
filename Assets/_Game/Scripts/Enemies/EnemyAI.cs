@@ -28,6 +28,8 @@ public class EnemyAI : MonoBehaviour
     private float _nextDamageTime;
     private float _speedMultiplier = 1f;
 
+    public void ChasePlayer() => alwaysChase = true;
+
     void Start()
     {
         aiPath = GetComponent<AIPath>();
