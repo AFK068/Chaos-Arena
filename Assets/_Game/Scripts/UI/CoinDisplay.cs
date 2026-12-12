@@ -6,14 +6,16 @@ public class CoinDisplay : MonoBehaviour
     [SerializeField] private PlayerWallet wallet;
     [SerializeField] private TMP_Text coinText;
 
-    private int _lastCoins = -1;
-
-    private void Update()
+    private void OnEnable()
     {
-        if (wallet == null) return;
-        if (wallet.Coins == _lastCoins) return;
-
-        _lastCoins = wallet.Coins;
-        coinText.text = _lastCoins.ToString();
+        wallet.Changed += ShowCoins;
+        ShowCoins(wallet.Coins);
     }
+
+    private void OnDisable()
+    {
+        if (wallet != null) wallet.Changed -= ShowCoins;
+    }
+
+    private void ShowCoins(int coins) => coinText.text = coins.ToString();
 }

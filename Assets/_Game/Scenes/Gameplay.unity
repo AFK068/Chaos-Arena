@@ -1445,6 +1445,7 @@ GameObject:
   - component: {fileID: 924298226}
   - component: {fileID: 924298229}
   - component: {fileID: 924298227}
+  - component: {fileID: 924298228}
   m_Layer: 5
   m_Name: HeartsContainer
   m_TagString: Untagged
@@ -1497,6 +1498,22 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &924298228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 924298225}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2674024914b4d83b48ee686b9d1c5f8, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::HeartDisplay
+  health: {fileID: 1867968318}
+  heartPrefab: {fileID: 943449886316603864, guid: f36bf44cb1a87473887e31d564bea14b, type: 3}
+  fullHeartSprite: {fileID: 2438762673827339831, guid: a08cffde7253944269a8e5db6c802fb4, type: 3}
+  halfHeartSprite: {fileID: -2579907860141009172, guid: 52baea084a8684c218bec8f02c1cfd2f, type: 3}
 --- !u!222 &924298229
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2247,11 +2264,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 16456d490a598410bae352c6cec51b6b, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::Health
-  heartPrefab: {fileID: 943449886316603864, guid: f36bf44cb1a87473887e31d564bea14b, type: 3}
-  heartsContainer: {fileID: 924298226}
-  fullHeartSprite: {fileID: 2438762673827339831, guid: a08cffde7253944269a8e5db6c802fb4, type: 3}
-  halfHeartSprite: {fileID: -2579907860141009172, guid: 52baea084a8684c218bec8f02c1cfd2f, type: 3}
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   maxHealth: 6
   playerRenderer: {fileID: 0}
   hitFlashDuration: 0.1

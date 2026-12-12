@@ -1,20 +1,22 @@
 using UnityEngine;
 
-public class PlayerWallet : MonoBehaviour
+public sealed class PlayerWallet : MonoBehaviour
 {
-    private int _coins;
-
-    public int Coins => _coins;
+    public int Coins { get; private set; }
+    public event System.Action<int> Changed;
 
     public void AddCoins(int amount)
     {
-        _coins += Mathf.Max(amount, 0);
+        if (amount <= 0) return;
+        Coins += amount;
+        Changed?.Invoke(Coins);
     }
 
     public bool TrySpend(int amount)
     {
-        if (_coins < amount) return false;
-        _coins -= amount;
+        if (amount < 0 || Coins < amount) return false;
+        Coins -= amount;
+        Changed?.Invoke(Coins);
         return true;
     }
 }
