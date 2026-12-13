@@ -14,7 +14,7 @@ public class PlayerInteractor : MonoBehaviour
 
     private void Update()
     {
-        if (interactPrompt == null) return;
+        if (interactPrompt == null || Time.timeScale == 0f) return;
         bool shouldShow = FindBestInteractable(out _) != null;
         if (interactPrompt.activeSelf != shouldShow)
             interactPrompt.SetActive(shouldShow);
@@ -33,16 +33,12 @@ public class PlayerInteractor : MonoBehaviour
 
     public void OnInteract(InputAction.CallbackContext context)
     {
-        if (!context.performed)
-        {
-            return;
-        }
-
-        TryInteract();
+        if (context.performed) TryInteract();
     }
 
     public void TryInteract()
     {
+        if (Time.timeScale == 0f) return;
         var target = FindBestInteractable(out var nearest);
         if (target != null)
             target.Interact(gameObject);

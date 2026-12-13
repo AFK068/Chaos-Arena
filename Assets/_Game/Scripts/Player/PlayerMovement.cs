@@ -24,14 +24,13 @@ public class PlayerMovement : MonoBehaviour
     private PlayerShoot _playerShoot;
 
     private bool _isFacingRight = true;
-    private bool _isDashing = false;
+    private bool _isDashing;
 
     private int _currentCharges;
     private float _speedMultiplier = 1f;
     private float _recoveryMultiplier = 1f;
     private float _recoveryTimer;
 
-    public bool IsDashing => _isDashing;
     public int DashCharges => dashCharges;
     public int AvailableCharges => _currentCharges;
 
@@ -113,7 +112,6 @@ public class PlayerMovement : MonoBehaviour
         _lastNonZeroMoveTime = Time.unscaledTime;
     }
 
-    /// <summary>Clears touch movement and its dash fallback on pause/orientation exit.</summary>
     public void ClearMoveInput()
     {
         _moveInput = Vector2.zero;
@@ -123,13 +121,7 @@ public class PlayerMovement : MonoBehaviour
 
     public void OnDash(InputAction.CallbackContext context)
     {
-        if (!context.started) return;
-        TryDash();
-    }
-
-    public void TryDash()
-    {
-        TryDash(_moveInput);
+        if (context.started) TryDash(_moveInput);
     }
 
     /// <summary>Touch dash may use a just-released stick direction, unlike manual Dash.</summary>
@@ -142,9 +134,9 @@ public class PlayerMovement : MonoBehaviour
         TryDash(new Vector2(direction.X, direction.Y));
     }
 
-    public void TryDash(Vector2 direction)
+    private void TryDash(Vector2 direction)
     {
-        direction = Vector2.ClampMagnitude(direction, 1f);
+        if (Time.timeScale == 0f) return;
         if (_isDashing || _currentCharges <= 0 || direction.sqrMagnitude < 0.01f) return;
 
         _currentCharges--;

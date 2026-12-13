@@ -43,8 +43,8 @@ public sealed class PlayerShoot : MonoBehaviour
         if (_projectiles != null) Destroy(_projectiles.gameObject);
     }
 
-    public void OnShoot(InputAction.CallbackContext context) => SetShootDirection(context.ReadValue<Vector2>());
-    public void SetShootDirection(Vector2 direction) => manualShootDir = Vector2.ClampMagnitude(direction, 1f);
+    public void OnShoot(InputAction.CallbackContext context) =>
+        manualShootDir = Vector2.ClampMagnitude(context.ReadValue<Vector2>(), 1f);
     public void SetMobileAutoAimDirection(Vector2 direction) => mobileAutoAimDir = Vector2.ClampMagnitude(direction, 1f);
 
     public void ModifyFireRate(float multiplier) => fireRate *= multiplier;
@@ -63,6 +63,7 @@ public sealed class PlayerShoot : MonoBehaviour
 
     private void Update()
     {
+        if (Time.timeScale == 0f) return;
         _fireTimer += Time.deltaTime;
         if (!IsShooting || _fireTimer * _rateBuff < fireRate) return;
         _fireTimer = 0f;
