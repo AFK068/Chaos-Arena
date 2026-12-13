@@ -1,0 +1,783 @@
+fileFormatVersion: 2
+guid: 73823947260dd40829619e93e0d77c7c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -912698193910303575
+    second: ColosseumUI_0
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 0
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Lobby
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 667
+        width: 1176
+        height: 660
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -588, y: 330}
+        - {x: 588, y: 330}
+        - {x: 588, y: -330}
+        - {x: -588, y: -330}
+        - {x: -588, y: -300}
+        - {x: -217, y: -297}
+        - {x: -215, y: -247}
+        - {x: -588, y: -247}
+        - {x: -588, y: -147}
+        - {x: -233, y: -147}
+        - {x: -231, y: -114}
+        - {x: -190, y: -112}
+        - {x: -190, y: 24}
+        - {x: -588, y: 24}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8905467754ef470c812a63aaa6ec44e
+      internalID: -411988024
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Field
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 842
+        width: 89
+        height: 101
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -44.5, y: -50.5}
+        - {x: -44.5, y: 50.5}
+        - {x: 44.5, y: 50.5}
+        - {x: 44.5, y: -50.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0c7f401e3c564ac6a5da3a76ceb6815
+      internalID: 1111903972
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Footer
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 670
+        width: 373
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -186.5, y: -15}
+        - {x: -186.5, y: 15}
+        - {x: 186.5, y: 15}
+        - {x: 186.5, y: -15}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 019fe567f84a645eab85803664ee134c
+      internalID: -1966668013
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Trophy
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 702
+        width: 49
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -23.5, y: 18}
+        - {x: -14.5, y: 19}
+        - {x: -12.5, y: 22}
+        - {x: 13.5, y: 22}
+        - {x: 13.5, y: 18}
+        - {x: 23.5, y: 18}
+        - {x: 23.5, y: 3}
+        - {x: 14.5, y: -3}
+        - {x: 9.5, y: -3}
+        - {x: 4.5, y: -10}
+        - {x: 13.5, y: -13}
+        - {x: 13.5, y: -21}
+        - {x: -13.5, y: -21}
+        - {x: -13.5, y: -13}
+        - {x: -4.5, y: -10}
+        - {x: -10.5, y: -3}
+        - {x: -22.5, y: 2}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: daa70182855654d4c803f8059fc4e8ae
+      internalID: 1757967844
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Record
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 705
+        width: 207
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -103.5, y: -18}
+        - {x: -103.5, y: 18}
+        - {x: 103.5, y: 18}
+        - {x: 103.5, y: -18}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7feb33d9ebef419384ac7f2fec3b98d
+      internalID: 1823842646
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuNew
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 968
+        width: 246
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -123, y: -18}
+        - {x: -123, y: 18}
+        - {x: 123, y: 18}
+        - {x: 123, y: -18}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92e7bb2720ac840bcae7d43540e60025
+      internalID: 774719071
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuSettings
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 909
+        width: 205
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -102.5, y: -18}
+        - {x: -102.5, y: 18}
+        - {x: 102.5, y: 18}
+        - {x: 102.5, y: -18}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d13a88553ab114ff0adef3a803a8c6df
+      internalID: -1488422470
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuQuit
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 854
+        width: 130
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -65, y: -18}
+        - {x: -65, y: 18}
+        - {x: 65, y: 18}
+        - {x: 65, y: -18}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78cad4bd8e5af4a069ffa9f61df9d312
+      internalID: -1727011748
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ribbon
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 952
+        width: 367
+        height: 65
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 63, y: 16, z: 55, w: 13}
+      customData:
+      outline:
+      - - {x: -183.5, y: -32.5}
+        - {x: -183.5, y: 32.5}
+        - {x: 183.5, y: 32.5}
+        - {x: 183.5, y: -32.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f4adc1cd90e140839b5065b28ef2ade
+      internalID: -1702984422
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RibbonFill
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 962
+        width: 249
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -124.5, y: -2.5}
+        - {x: -124.5, y: 2.5}
+        - {x: 124.5, y: 2.5}
+        - {x: 124.5, y: -2.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce8ea40fc2f5547e7bdcf046e84303fb
+      internalID: 1886856693
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PauseFrame
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 112
+        width: 405
+        height: 437
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -202.5, y: 147.5}
+        - {x: -163.5, y: 185.5}
+        - {x: -77.5, y: 185.5}
+        - {x: -76.5, y: 199.5}
+        - {x: -71.5, y: 207.5}
+        - {x: -57.5, y: 216.5}
+        - {x: -47.5, y: 217.5}
+        - {x: -48.5, y: 213.5}
+        - {x: -55.5, y: 205.5}
+        - {x: -57.5, y: 197.5}
+        - {x: -55.5, y: 192.5}
+        - {x: -48.5, y: 189.5}
+        - {x: -42.5, y: 189.5}
+        - {x: -39.5, y: 191.5}
+        - {x: -35.5, y: 191.5}
+        - {x: -30.5, y: 197.5}
+        - {x: -16.5, y: 203.5}
+        - {x: -8.5, y: 204.5}
+        - {x: -3.5, y: 209.5}
+        - {x: 3.5, y: 209.5}
+        - {x: 8.5, y: 204.5}
+        - {x: 19.5, y: 202.5}
+        - {x: 31.5, y: 197.5}
+        - {x: 37.5, y: 192.5}
+        - {x: 40.5, y: 190.5}
+        - {x: 50.5, y: 189.5}
+        - {x: 55.5, y: 192.5}
+        - {x: 56.5, y: 199.5}
+        - {x: 51.5, y: 208.5}
+        - {x: 46.5, y: 213.5}
+        - {x: 46.5, y: 217.5}
+        - {x: 54.5, y: 217.5}
+        - {x: 66.5, y: 210.5}
+        - {x: 72.5, y: 203.5}
+        - {x: 76.5, y: 195.5}
+        - {x: 76.5, y: 185.5}
+        - {x: 162.5, y: 185.5}
+        - {x: 202.5, y: 147.5}
+        - {x: 202.5, y: -181.5}
+        - {x: 165.5, y: -218.5}
+        - {x: -166.5, y: -218.5}
+        - {x: -202.5, y: -182.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd85312fa9f774a4a8c2c29dcfee8c84
+      internalID: 1889597903
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PanelFill
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 360
+        width: 51
+        height: 103
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -25.5, y: -51.5}
+        - {x: -25.5, y: 51.5}
+        - {x: 25.5, y: 51.5}
+        - {x: 25.5, y: -51.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2259e3ef9fc6348348c2df55e3c3ab95
+      internalID: -976153159
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PauseTitle
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 399
+        width: 251
+        height: 59
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -125.5, y: -29.5}
+        - {x: -125.5, y: 29.5}
+        - {x: 125.5, y: 29.5}
+        - {x: 125.5, y: -29.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c7a43e5bd5e54d0fb6b0c573fbf129c
+      internalID: 119077248
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Floor
+      rect:
+        serializedVersion: 2
+        x: 469
+        y: 357
+        width: 81
+        height: 27
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -40.5, y: -13.5}
+        - {x: -40.5, y: 13.5}
+        - {x: 40.5, y: 13.5}
+        - {x: 40.5, y: -13.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64539791add704dd89b2c7b105ad4cca
+      internalID: 1494208636
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coin
+      rect:
+        serializedVersion: 2
+        x: 633
+        y: 355
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -4, y: 15}
+        - {x: 6, y: 15}
+        - {x: 15, y: 5}
+        - {x: 15, y: -5}
+        - {x: 5, y: -15}
+        - {x: -7, y: -15}
+        - {x: -15, y: -5}
+        - {x: -15, y: 6}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 218f4b64d893b42bc8f8adf7f3d6663e
+      internalID: -2039953804
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rule
+      rect:
+        serializedVersion: 2
+        x: 439
+        y: 329
+        width: 303
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -151.5, y: -3}
+        - {x: -151.5, y: 3}
+        - {x: 151.5, y: 3}
+        - {x: 151.5, y: -3}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86b901e05837246059ed809201fdc9a0
+      internalID: 1367432540
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Resume
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 267
+        width: 216
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -108, y: -18}
+        - {x: -108, y: 18}
+        - {x: 108, y: 18}
+        - {x: 108, y: -18}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 814f8e96540cd4857aaf707f07d499b0
+      internalID: 338891286
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PauseSettings
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 212
+        width: 180
+        height: 38
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -90, y: -19}
+        - {x: -90, y: 19}
+        - {x: 90, y: 19}
+        - {x: 90, y: -19}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4dda8539d583248dfa841286133ec7c6
+      internalID: 552062931
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BackToMenu
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 160
+        width: 269
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -134.5, y: -18}
+        - {x: -134.5, y: 18}
+        - {x: 134.5, y: 18}
+        - {x: 134.5, y: -18}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35cd07135d76d43e09f808c9fc95552c
+      internalID: 2141561005
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dash
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 594
+        width: 35
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -17.5, y: 2}
+        - {x: -13.5, y: 7}
+        - {x: 13.5, y: 7}
+        - {x: 17.5, y: 2}
+        - {x: 17.5, y: -3}
+        - {x: 14.5, y: -7}
+        - {x: -13.5, y: -7}
+        - {x: -17.5, y: -3}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4a78c73ce1a646d38cef886162efebf
+      internalID: -1099776191
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Room
+      rect:
+        serializedVersion: 2
+        x: 1103
+        y: 620
+        width: 29
+        height: 25
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -14.5, y: -12.5}
+        - {x: -14.5, y: 12.5}
+        - {x: 14.5, y: 12.5}
+        - {x: 14.5, y: -12.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c368dfa09f96047019fc95b7d4d0b4e6
+      internalID: 2122509229
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Current
+      rect:
+        serializedVersion: 2
+        x: 1103
+        y: 592
+        width: 29
+        height: 25
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -14.5, y: -12.5}
+        - {x: -14.5, y: 12.5}
+        - {x: 14.5, y: 12.5}
+        - {x: 14.5, y: -12.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 295bf7c03c1f743ef9890f78a68d20d4
+      internalID: 958813800
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 8b9d9c6c91b8544e98dd8503044510bd
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      BackToMenu: 2141561005
+      Coin: -2039953804
+      Current: 958813800
+      Dash: -1099776191
+      Field: 1111903972
+      Floor: 1494208636
+      Footer: -1966668013
+      Lobby: -411988024
+      MenuNew: 774719071
+      MenuQuit: -1727011748
+      MenuSettings: -1488422470
+      PanelFill: -976153159
+      PauseFrame: 1889597903
+      PauseSettings: 552062931
+      PauseTitle: 119077248
+      Record: 1823842646
+      Resume: 338891286
+      Ribbon: -1702984422
+      RibbonFill: 1886856693
+      Room: 2122509229
+      Rule: 1367432540
+      Trophy: 1757967844
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:
