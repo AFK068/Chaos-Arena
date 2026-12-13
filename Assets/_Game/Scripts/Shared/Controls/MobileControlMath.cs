@@ -53,18 +53,8 @@ namespace ChaosArena.Shared
 
         public static bool IsTouchRuntime(bool mobile, bool handheld) => mobile || handheld;
 
-        /// <summary>
-        /// CanvasScaler with Match Width Or Height = 0.5 scales controls by the
-        /// geometric mean of the width and height ratios.
-        /// </summary>
-        public static float GetBalancedCanvasScale(float screenWidth, float screenHeight,
-            float referenceWidth = 1920f, float referenceHeight = 1080f)
-        {
-            if (screenWidth <= 0f || screenHeight <= 0f || referenceWidth <= 0f || referenceHeight <= 0f)
-                return 0f;
-
-            return System.MathF.Sqrt((screenWidth / referenceWidth) * (screenHeight / referenceHeight));
-        }
+        public static float CanvasHeightWeight(float width, float height) =>
+            width > 2.4f * height ? 1f : 0.5f;
 
         /// <summary>
         /// Keeps an already acquired target until another candidate is materially
@@ -145,15 +135,6 @@ namespace ChaosArena.Shared
             return new MobileSidePlacement(0f, 0.5f, inset, 0f);
         }
 
-        public static MobileUiRect GetAnchoredRect(float canvasWidth, float canvasHeight,
-            float anchorX, float anchorY, float pivotX, float pivotY,
-            float positionX, float positionY, float width, float height)
-        {
-            var originX = canvasWidth * anchorX + positionX - width * pivotX;
-            var originY = canvasHeight * anchorY + positionY - height * pivotY;
-            return new MobileUiRect(originX, originY, originX + width, originY + height);
-        }
-
         private static float Clamp01(float value) => value < 0f ? 0f : value > 1f ? 1f : value;
     }
 
@@ -215,24 +196,5 @@ namespace ChaosArena.Shared
         public float AnchorY { get; }
         public float PositionX { get; }
         public float PositionY { get; }
-    }
-
-    public readonly struct MobileUiRect
-    {
-        public MobileUiRect(float minX, float minY, float maxX, float maxY)
-        {
-            MinX = minX;
-            MinY = minY;
-            MaxX = maxX;
-            MaxY = maxY;
-        }
-
-        public float MinX { get; }
-        public float MinY { get; }
-        public float MaxX { get; }
-        public float MaxY { get; }
-
-        public bool Overlaps(MobileUiRect other) =>
-            MinX < other.MaxX && MaxX > other.MinX && MinY < other.MaxY && MaxY > other.MinY;
     }
 }

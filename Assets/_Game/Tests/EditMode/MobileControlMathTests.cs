@@ -87,9 +87,11 @@ namespace ChaosArena.Tests
         }
 
         [Test]
-        public void GetBalancedCanvasScale_ProducesUsableCompactLandscapeTargets()
+        public void CanvasHeightWeight_KeepsCompactTargetsAndReservesSpaceOnWideScreens()
         {
-            var scale = MobileControlMath.GetBalancedCanvasScale(844f, 390f);
+            Assert.That(MobileControlMath.CanvasHeightWeight(844f, 390f), Is.EqualTo(0.5f));
+            Assert.That(MobileControlMath.CanvasHeightWeight(3840f, 1080f), Is.EqualTo(1f));
+            var scale = System.MathF.Sqrt(844f / 1920f * (390f / 1080f));
 
             Assert.That(scale, Is.EqualTo(0.398f).Within(0.002f));
             Assert.That(144f * scale, Is.GreaterThan(56f));

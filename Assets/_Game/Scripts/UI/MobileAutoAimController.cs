@@ -3,7 +3,7 @@ using UnityEngine;
 
 /// <summary>
 /// Runtime-only touch aim source. It does not own projectile firing: it merely
-/// supplies a direction to PlayerShoot while landscape touch gameplay is live.
+/// supplies a direction to PlayerShoot while touch gameplay is live.
 /// </summary>
 public sealed class MobileAutoAimController : MonoBehaviour
 {

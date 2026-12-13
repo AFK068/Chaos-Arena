@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Runtime-only landscape touch overlay. It deliberately calls the same player
+/// Runtime-only touch overlay. It deliberately calls the same player
 /// intent methods as input actions, leaving keyboard, mouse and gamepad intact.
 /// </summary>
 public sealed class MobileControlsController : MonoBehaviour
@@ -26,7 +26,6 @@ public sealed class MobileControlsController : MonoBehaviour
     [SerializeField] private Sprite pauseGlyph;
 
     private PlayerMovement _movement;
-    private PlayerShoot _shoot;
     private PlayerInteractor _interactor;
     private PauseMenu _pauseMenu;
     private MobileAutoAimController _autoAim;
@@ -35,8 +34,6 @@ public sealed class MobileControlsController : MonoBehaviour
     private Rect _lastSafeArea;
     private Vector2Int _lastScreenSize;
     private bool _pauseOverlayOpen;
-    private bool _landscapeGameplayActive;
-    private bool _landscapeVisibilityInitialized;
     private MobileHand _hand;
     private RectTransform _moveStickRect;
     private RectTransform _dashButtonRect;
@@ -47,7 +44,6 @@ public sealed class MobileControlsController : MonoBehaviour
     private void Awake()
     {
         _movement = GetComponent<PlayerMovement>();
-        _shoot = GetComponent<PlayerShoot>();
         _interactor = GetComponent<PlayerInteractor>();
     }
 
@@ -72,8 +68,8 @@ public sealed class MobileControlsController : MonoBehaviour
             _autoAim = gameObject.AddComponent<MobileAutoAimController>();
         _hand = MobileHandPreference.Load(new PlayerPrefsMobileHandStore());
         CreateOverlay();
-        RefreshSafeArea();
-        UpdateLandscapeVisibility();
+        RefreshSafeArea(Screen.width, Screen.height, Screen.safeArea);
+        UpdateVisibility();
     }
 
     private void LateUpdate()
@@ -81,13 +77,14 @@ public sealed class MobileControlsController : MonoBehaviour
         if (_safeAreaRoot == null || (_lastSafeArea == Screen.safeArea && _lastScreenSize.x == Screen.width && _lastScreenSize.y == Screen.height))
             return;
 
-        RefreshSafeArea();
-        UpdateLandscapeVisibility();
+        RefreshSafeArea(Screen.width, Screen.height, Screen.safeArea);
     }
 
     private void OnDisable()
     {
-        ClearMobileGameplayInput();
+        if (_overlay == null) return;
+        _movement?.ClearMoveInput();
+        _autoAim?.SetGameplayActive(false);
     }
 
     private void OnDestroy()
@@ -109,7 +106,6 @@ public sealed class MobileControlsController : MonoBehaviour
         var scaler = _overlay.GetComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1920f, 1080f);
-        scaler.matchWidthOrHeight = 0.5f;
 
         _safeAreaRoot = CreateRect("SafeArea", _overlay.transform);
         Stretch(_safeAreaRoot);
@@ -228,16 +224,25 @@ public sealed class MobileControlsController : MonoBehaviour
         image.pixelsPerUnitMultiplier = 4f;
     }
 
-    private void RefreshSafeArea()
+    private void RefreshSafeArea(int width, int height, Rect safeArea)
     {
-        _lastSafeArea = Screen.safeArea;
-        _lastScreenSize = new Vector2Int(Screen.width, Screen.height);
-        var anchors = MobileControlMath.ToAnchors(_lastSafeArea.x, _lastSafeArea.y, _lastSafeArea.width, _lastSafeArea.height,
-            Screen.width, Screen.height);
+        _lastSafeArea = safeArea;
+        _lastScreenSize = new Vector2Int(width, height);
+        var anchors = MobileControlMath.ToAnchors(safeArea.x, safeArea.y, safeArea.width, safeArea.height, width, height);
         _safeAreaRoot.anchorMin = new Vector2(anchors.MinX, anchors.MinY);
         _safeAreaRoot.anchorMax = new Vector2(anchors.MaxX, anchors.MaxY);
         _safeAreaRoot.offsetMin = Vector2.zero;
         _safeAreaRoot.offsetMax = Vector2.zero;
+        // Leave enough height for the pause button above the two stacked actions.
+        var scaler = _overlay.GetComponent<CanvasScaler>();
+        scaler.matchWidthOrHeight = MobileControlMath.CanvasHeightWeight(width, height);
+        if (width >= height)
+            PlaceLeftMiddle(_pauseButtonRect);
+        else
+        {
+            _pauseButtonRect.anchorMin = _pauseButtonRect.anchorMax = _pauseButtonRect.pivot = new Vector2(0.5f, 1f);
+            _pauseButtonRect.anchoredPosition = new Vector2(0f, -HorizontalEdgePadding);
+        }
     }
 
     private void ApplyHandLayout()
@@ -251,10 +256,6 @@ public sealed class MobileControlsController : MonoBehaviour
             new Vector2(HorizontalEdgePadding, BottomEdgePadding));
         PlaceBottomControl(_interactButtonRect, interactionSide, new Vector2(HorizontalEdgePadding,
             MobileControlMath.GetStackedControlOffsetY(BottomEdgePadding, ActionButtonHeight, ControlGap)));
-
-        // The safe-area left-middle remains clear of the status HUD, minimap,
-        // first-room tutorial and the bottom control clusters in both hand modes.
-        PlaceLeftMiddle(_pauseButtonRect);
     }
 
     private static void PlaceBottomControl(RectTransform rect, MobileHandPlacement placement, Vector2 offset)
@@ -278,18 +279,12 @@ public sealed class MobileControlsController : MonoBehaviour
         rect.anchoredPosition = new Vector2(placement.PositionX, placement.PositionY);
     }
 
-    private void UpdateLandscapeVisibility()
+    private void UpdateVisibility()
     {
-        var visible = Screen.width >= Screen.height && !_pauseOverlayOpen;
-        if (_landscapeVisibilityInitialized && _landscapeGameplayActive == visible)
-            return;
-
-        _landscapeVisibilityInitialized = true;
-        _landscapeGameplayActive = visible;
+        var visible = !_pauseOverlayOpen;
         _overlay.SetActive(visible);
         _autoAim?.SetGameplayActive(visible);
-        if (!visible)
-            ClearMobileGameplayInput();
+        if (!visible) _movement?.ClearMoveInput();
     }
 
     private void OnPauseOverlayVisibilityChanged(bool isOpen)
@@ -300,20 +295,13 @@ public sealed class MobileControlsController : MonoBehaviour
             _hand = MobileHandPreference.Load(new PlayerPrefsMobileHandStore());
             ApplyHandLayout();
         }
-        UpdateLandscapeVisibility();
+        UpdateVisibility();
     }
 
     private void OnLanguageChanged(string _)
     {
         foreach (var label in _localizedLabels)
             label.Text.text = LocalizationService.GetText(label.Key);
-    }
-
-    private void ClearMobileGameplayInput()
-    {
-        _movement?.ClearMoveInput();
-        _shoot?.SetMobileAutoAimDirection(Vector2.zero);
-        _autoAim?.SetGameplayActive(false);
     }
 
     private static RectTransform CreateRect(string name, Transform parent)

@@ -11,8 +11,6 @@ using UnityEngine.UI;
 /// </summary>
 public sealed class FirstRoomTutorial : MonoBehaviour
 {
-    private const float WorldScale = 0.009f;
-
     private readonly List<RowVisual> _rows = new();
     private PauseMenu _pauseMenu;
     private Room _room;
@@ -65,7 +63,7 @@ public sealed class FirstRoomTutorial : MonoBehaviour
 
         var rect = GetComponent<RectTransform>();
         rect.sizeDelta = new Vector2(FirstRoomTutorialLayout.PanelWidth, FirstRoomTutorialLayout.PanelHeight);
-        rect.localScale = Vector3.one * WorldScale;
+        rect.localScale = Vector3.one * FirstRoomTutorialLayout.WorldScale;
 
         var frame = new GameObject("Frame", typeof(RectTransform), typeof(Image));
         frame.transform.SetParent(transform, false);
@@ -102,13 +100,10 @@ public sealed class FirstRoomTutorial : MonoBehaviour
         if (_rows.Count != FirstRoomTutorialLayout.RowCount)
             return;
 
-        var language = LocalizationService.Instance != null
-            ? LocalizationService.Instance.CurrentLanguage
-            : LocalizationLanguagePolicy.English;
         var scheme = MobileControlMath.UseTouchControls
             ? FirstRoomTutorialLayout.ControlScheme.Touch
             : FirstRoomTutorialLayout.ControlScheme.Desktop;
-        var rows = FirstRoomTutorialLayout.GetRows(scheme, language);
+        var rows = FirstRoomTutorialLayout.GetRows(scheme, LocalizationService.Language);
         for (var index = 0; index < rows.Count; index++)
         {
             _rows[index].Control.text = rows[index].Control;
@@ -131,8 +126,7 @@ public sealed class FirstRoomTutorial : MonoBehaviour
         rowRect.anchorMax = new Vector2(1f, 1f);
         rowRect.pivot = new Vector2(0.5f, 1f);
         rowRect.sizeDelta = new Vector2(0f, FirstRoomTutorialLayout.RowHeight);
-        rowRect.anchoredPosition = new Vector2(0f,
-            -index * (FirstRoomTutorialLayout.RowHeight + FirstRoomTutorialLayout.RowGap));
+        rowRect.anchoredPosition = new Vector2(0f, -FirstRoomTutorialLayout.RowOffset(index));
 
         var control = CreateCell("Control", rowRect, font, TextAlignmentOptions.MidlineLeft, new Color(1f, 0.76f, 0.38f, 1f));
         var controlRect = control.rectTransform;
