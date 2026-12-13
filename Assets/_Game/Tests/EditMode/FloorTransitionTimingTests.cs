@@ -71,7 +71,8 @@ namespace ChaosArena.Tests
         {
             Assert.That(FloorTransitionTiming.ClampRunDuration(requestedDuration),
                 Is.EqualTo(FloorTransitionTiming.MinimumRunDuration));
-            Assert.That(FloorTransitionTiming.GetProgress(100f, requestedDuration), Is.EqualTo(1f));
+            Assert.That(FloorTransitionTiming.GetCenterHoldPosition(-1f, 1f, 100f, requestedDuration, 0f),
+                Is.EqualTo(1f));
         }
 
         [Test]
@@ -93,11 +94,11 @@ namespace ChaosArena.Tests
             const string midpointInvocation = "onMidpoint?.Invoke();";
 
             Assert.That(CountOccurrences(source, midpointInvocation), Is.EqualTo(1));
-            Assert.That(source.IndexOf(midpointInvocation), Is.LessThan(source.IndexOf("float halfW")));
+            Assert.That(source.IndexOf(midpointInvocation), Is.LessThan(source.IndexOf("GetCentralTravelEndpoint")));
             Assert.That(source, Does.Contain("Time.deltaTime"));
             Assert.That(source, Does.Not.Contain("Time.unscaledDeltaTime"));
             Assert.That(source, Does.Not.Contain("moveSpeed * Time.deltaTime"));
-            Assert.That(source, Does.Contain("CanvasScaler.ScaleMode.ConstantPixelSize"));
+            Assert.That(source, Does.Contain("MessageOverlay.CreateCanvas(gameObject, 200)"));
             Assert.That(source, Does.Contain("GetCenterHoldPosition"));
             Assert.That(source, Does.Contain("new Vector2(520f, 96f)"));
         }
@@ -111,7 +112,7 @@ namespace ChaosArena.Tests
             Assert.That(scene, Does.Contain("travelWidthFraction: 0.56"));
             Assert.That(scene, Does.Contain("labelHoldDuration: 0.4"));
             Assert.That(scene, Does.Contain("fadeDuration: 0.15"));
-            Assert.That(scene, Does.Contain("legacyMoveSpeed: 800"));
+            Assert.That(scene, Does.Not.Contain("legacyMoveSpeed:"));
             Assert.That(scene, Does.Contain("spacing: 334"));
             Assert.That(scene, Does.Contain("fontSize: 52"));
         }

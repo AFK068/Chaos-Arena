@@ -2,7 +2,6 @@ using System.Collections;
 using ChaosArena.Shared;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 public class FloorTransitionFX : MonoBehaviour
@@ -22,9 +21,6 @@ public class FloorTransitionFX : MonoBehaviour
     [SerializeField, Min(FloorTransitionTiming.MinimumRunDuration)] private float runDuration = FloorTransitionTiming.DefaultRunDuration;
     [SerializeField, Range(0.1f, 1f)] private float travelWidthFraction = FloorTransitionTiming.DefaultTravelWidthFraction;
     [SerializeField, Min(0f)] private float labelHoldDuration = FloorTransitionTiming.DefaultLabelHoldDuration;
-    // Keep legacy scenes readable without treating their old pixels-per-second value as seconds.
-    [FormerlySerializedAs("moveSpeed")]
-    [SerializeField, HideInInspector] private float legacyMoveSpeed;
     [SerializeField] private float spacing = 334f;
 
     [Header("Text")]
@@ -50,11 +46,7 @@ public class FloorTransitionFX : MonoBehaviour
 
     private void Build()
     {
-        var canvas = gameObject.AddComponent<Canvas>();
-        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = 200;
-        var scaler = gameObject.AddComponent<CanvasScaler>();
-        scaler.uiScaleMode = CanvasScaler.ScaleMode.ConstantPixelSize;
+        MessageOverlay.CreateCanvas(gameObject, 200);
         gameObject.AddComponent<GraphicRaycaster>();
 
         _canvasRect = GetComponent<RectTransform>();
@@ -76,7 +68,10 @@ public class FloorTransitionFX : MonoBehaviour
 
         _label = new GameObject("Label").AddComponent<TextMeshProUGUI>();
         _label.transform.SetParent(transform, false);
-        _label.fontSize = fontSize;
+        _label.fontSize = _label.fontSizeMax = fontSize;
+        _label.enableAutoSizing = true;
+        _label.fontSizeMin = fontSize * 0.5f;
+        _label.textWrappingMode = TextWrappingModes.NoWrap;
         _label.color = textColor;
         _label.alignment = TextAlignmentOptions.Center;
         var canonicalFont = Resources.Load<TMP_FontAsset>("Fonts & Materials/Press Start 2P Font");
@@ -125,11 +120,6 @@ public class FloorTransitionFX : MonoBehaviour
         if (fadeIn) yield return Fade(0f, 1f);
         onMidpoint?.Invoke();
 
-        float halfW = _canvasRect.rect.width > 0f ? _canvasRect.rect.width * 0.5f : Screen.width * 0.5f;
-        float travelEndpoint = FloorTransitionTiming.GetCentralTravelEndpoint(halfW, travelWidthFraction);
-        float startX = -travelEndpoint;
-        float endX = travelEndpoint;
-
         SetSprite(_monster, monsterFrames, 0);
         SetSprite(_player, playerFrames, 0);
 
@@ -141,9 +131,10 @@ public class FloorTransitionFX : MonoBehaviour
         while (elapsed < safeRunDuration)
         {
             elapsed = Mathf.Min(elapsed + Time.deltaTime, safeRunDuration);
+            float endpoint = FloorTransitionTiming.GetCentralTravelEndpoint(_canvasRect.rect.width * 0.5f, travelWidthFraction);
             float x = FloorTransitionTiming.GetCenterHoldPosition(
-                startX,
-                endX,
+                -endpoint,
+                endpoint,
                 elapsed,
                 safeRunDuration,
                 labelHoldDuration);

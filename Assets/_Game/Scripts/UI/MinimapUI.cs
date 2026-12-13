@@ -10,6 +10,7 @@ public class MinimapUI : MonoBehaviour
     [SerializeField] private float spacing = 32f;
     [SerializeField] private float padding = 16f;
     [SerializeField] private Sprite playerIcon;
+    [SerializeField] private Sprite roomIcon;
 
     private readonly Dictionary<int, Image> _roomIcons = new();
     private readonly Dictionary<int, FloorNode> _nodes = new();
@@ -51,8 +52,8 @@ public class MinimapUI : MonoBehaviour
                 var key = (node.id, neighborId);
                 var dir = (Direction)i;
                 bool horizontal = dir == Direction.East || dir == Direction.West;
-                float w = horizontal ? spacing - iconSize : iconSize * 0.5f;
-                float h = horizontal ? iconSize * 0.5f : spacing - iconSize;
+                float w = horizontal ? spacing - iconSize + 2f : iconSize * 0.2f;
+                float h = horizontal ? iconSize * 0.2f : spacing - iconSize + 2f;
 
                 var conn = CreateImage("Connector", w, h);
                 conn.color = Color.clear;
@@ -66,21 +67,22 @@ public class MinimapUI : MonoBehaviour
         foreach (var node in nodes)
         {
             var icon = CreateImage($"Room_{node.id}", iconSize, iconSize);
+            icon.sprite = roomIcon;
             icon.color = Color.clear;
             icon.rectTransform.anchoredPosition = GridToMinimap(node.gridPos);
             _roomIcons[node.id] = icon;
         }
 
         _playerMarker.transform.SetAsLastSibling();
-        FitToMap(nodes);
     }
 
-    private void FitToMap(List<FloorNode> nodes)
+    private void FitVisibleRooms()
     {
         var minPos = new Vector2Int(int.MaxValue, int.MaxValue);
         var maxPos = new Vector2Int(int.MinValue, int.MinValue);
-        foreach (var node in nodes)
+        foreach (var node in _nodes.Values)
         {
+            if (_roomIcons[node.id].color.a == 0f) continue;
             minPos = Vector2Int.Min(minPos, node.gridPos);
             maxPos = Vector2Int.Max(maxPos, node.gridPos);
         }
@@ -89,12 +91,13 @@ public class MinimapUI : MonoBehaviour
         Vector2 maxMinimap = GridToMinimap(maxPos);
         Vector2 center = (minMinimap + maxMinimap) / 2f;
 
-        container.anchoredPosition = -center;
-
-        float width  = (maxPos.x - minPos.x) * spacing + iconSize + padding * 2f;
-        float height = (maxPos.y - minPos.y) * spacing + iconSize + padding * 2f;
+        float width  = (maxPos.x - minPos.x) * spacing + iconSize;
+        float height = (maxPos.y - minPos.y) * spacing + iconSize;
+        float scale = Mathf.Min(1f, 232f / width, 166f / height);
+        container.localScale = Vector3.one * scale;
+        container.anchoredPosition = -center * scale;
         if (panel != null)
-            panel.sizeDelta = new Vector2(width, height);
+            panel.sizeDelta = new Vector2(width, height) * scale + Vector2.one * (padding * 2f);
     }
 
     public void RevealRoom(int nodeId)
@@ -102,7 +105,7 @@ public class MinimapUI : MonoBehaviour
         if (!_roomIcons.TryGetValue(nodeId, out var icon)) return;
         if (!_nodes.TryGetValue(nodeId, out var node)) return;
 
-        _revealedRooms.Add(nodeId);
+        if (!_revealedRooms.Add(nodeId)) return;
         icon.color = GetRoomColor(node.type);
 
         foreach (var neighbor in node.neighbors)
@@ -110,21 +113,16 @@ public class MinimapUI : MonoBehaviour
             if (!neighbor.HasValue) continue;
             int nId = neighbor.Value;
 
-            // Показать соседнюю комнату: Boss — настоящим цветом, остальные — тёмно-серым
             if (!_revealedRooms.Contains(nId) && _roomIcons.TryGetValue(nId, out var neighborIcon))
-                if (neighborIcon.color == Color.clear)
-                {
-                    var neighborNode = _nodes[nId];
-                    neighborIcon.color = neighborNode.type == RoomType.Boss
-                        ? GetRoomColor(RoomType.Boss)
-                        : new Color(0.25f, 0.25f, 0.25f, 1f);
-                }
+                neighborIcon.color = _nodes[nId].type == RoomType.Boss ? GetRoomColor(RoomType.Boss) : Color.white;
 
             // Показать коннектор между текущей и соседней комнатой
             var key = nodeId < nId ? (nodeId, nId) : (nId, nodeId);
             if (_connectors.TryGetValue(key, out var conn))
-                conn.color = new Color(0.4f, 0.4f, 0.4f, 1f);
+                conn.color = new Color(0.74f, 0.69f, 0.6f);
         }
+
+        FitVisibleRooms();
     }
 
     public void SetCurrentRoom(int nodeId)

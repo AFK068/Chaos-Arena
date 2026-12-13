@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -6,6 +7,9 @@ public class PauseMenu : MonoBehaviour
 {
     [SerializeField] private GameObject pausePanel;
     [SerializeField] private GameObject settingsPanel;
+    [SerializeField] private PlayerWallet wallet;
+    [SerializeField] private TMP_Text floorValue;
+    [SerializeField] private TMP_Text coinValue;
 
     private bool _isPaused;
 
@@ -33,6 +37,11 @@ public class PauseMenu : MonoBehaviour
 
     private void SetPaused(bool paused)
     {
+        if (paused)
+        {
+            floorValue.text = FloorManager.FloorNumber.ToString("D2");
+            coinValue.text = wallet.Coins.ToString();
+        }
         _isPaused = paused;
         SetSimulationPaused(paused);
         if (pausePanel != null) pausePanel.SetActive(paused);

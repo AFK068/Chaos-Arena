@@ -4,7 +4,6 @@ using UnityEngine.UI;
 public class DashUI : MonoBehaviour
 {
     [SerializeField] private Sprite fullChargeSprite;
-    [SerializeField] private Sprite emptyChargeSprite;
     [SerializeField] private Transform chargesContainer;
 
     private PlayerMovement _playerMovement;
@@ -21,11 +20,9 @@ public class DashUI : MonoBehaviour
         int ready = _playerMovement.AvailableCharges;
         for (int i = 0; i < _chargeImages.Length; i++)
         {
-            var image = _chargeImages[i];
-            image.sprite = i < ready ? fullChargeSprite : emptyChargeSprite;
-            var color = image.color;
-            color.a = i == ready ? 0.4f + 0.6f * Mathf.Abs(Mathf.Sin(Time.time * 3f)) : 1f;
-            image.color = color;
+            float alpha = i < ready ? 1f : 0.18f;
+            if (i == ready) alpha += 0.42f * Mathf.Abs(Mathf.Sin(Time.time * 3f));
+            _chargeImages[i].color = new Color(1f, 1f, 1f, alpha);
         }
     }
 
@@ -37,8 +34,10 @@ public class DashUI : MonoBehaviour
             var go = new GameObject("DashCharge_" + i, typeof(Image));
             go.transform.SetParent(chargesContainer, false);
             var rect = go.GetComponent<RectTransform>();
-            rect.sizeDelta = new Vector2(24f, 24f);
+            rect.sizeDelta = new Vector2(54f, 21f);
             _chargeImages[i] = go.GetComponent<Image>();
+            _chargeImages[i].raycastTarget = false;
+            _chargeImages[i].preserveAspect = true;
             _chargeImages[i].sprite = fullChargeSprite;
         }
     }

@@ -1,3 +1,4 @@
+using ChaosArena.Shared;
 using UnityEngine;
 
 public class CameraFollow : MonoBehaviour
@@ -39,10 +40,7 @@ public class CameraFollow : MonoBehaviour
     {
         _screen = new Vector2Int(width, height);
         if (width <= 0 || height <= 0) return;
-        float aspect = (float)width / height;
-        float w = Mathf.Min(1f, 1.82f / aspect);
-        float h = Mathf.Min(1f, aspect / 1.44f);
-        GetComponent<Camera>().rect = new Rect((1f - w) / 2f, (1f - h) / 2f, w, h);
+        GetComponent<Camera>().rect = HudLayout.Viewport((float)width / height);
     }
 
     private void LateUpdate()

@@ -1,6 +1,7 @@
 using ChaosArena.Shared;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 /// <summary>
 /// Settings-only control for choosing which hand owns the movement stick.
@@ -20,6 +21,11 @@ public sealed class MobileHandToggleUI : MonoBehaviour
             gameObject.SetActive(false);
             return;
         }
+
+        // The extra row shares the same panel and divider as desktop settings.
+        var column = transform.parent.GetComponent<VerticalLayoutGroup>();
+        column.spacing = 4f;
+        ((RectTransform)column.transform).anchoredPosition = new Vector2(0f, -145f);
 
         if (LocalizationService.Instance != null)
             LocalizationService.Instance.LanguageChanged += OnLanguageChanged;

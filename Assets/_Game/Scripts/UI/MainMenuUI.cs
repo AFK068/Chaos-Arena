@@ -1,9 +1,11 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class MainMenuUI : MonoBehaviour
 {
     [SerializeField] private GameObject mainPanel;
     [SerializeField] private GameObject settingsPanel;
+    [SerializeField] private GameObject statsPanel;
 
     private void Start()
     {
@@ -12,16 +14,26 @@ public class MainMenuUI : MonoBehaviour
 
     public void OnNewRun() => GameManager.Instance.StartRun();
 
-    public void OnOpenSettings()
+    private void Update()
     {
-        if (settingsPanel != null) settingsPanel.SetActive(true);
-        if (mainPanel != null) mainPanel.SetActive(false);
+        if (!mainPanel.activeSelf && Keyboard.current?.escapeKey.wasPressedThisFrame == true)
+            OnBack();
     }
 
-    public void OnCloseSettings()
+    public void OnOpenSettings() => Open(settingsPanel);
+    public void OnOpenStats() => Open(statsPanel);
+
+    private void Open(GameObject panel)
     {
-        if (settingsPanel != null) settingsPanel.SetActive(false);
-        if (mainPanel != null) mainPanel.SetActive(true);
+        mainPanel.SetActive(false);
+        panel.SetActive(true);
+    }
+
+    public void OnBack()
+    {
+        settingsPanel.SetActive(false);
+        statsPanel.SetActive(false);
+        mainPanel.SetActive(true);
     }
 
     public void OnQuit()

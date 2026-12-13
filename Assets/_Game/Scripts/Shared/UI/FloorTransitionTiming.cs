@@ -12,9 +12,6 @@ namespace ChaosArena.Shared
         public static float ClampRunDuration(float duration) =>
             Mathf.Max(MinimumRunDuration, duration);
 
-        public static float GetProgress(float elapsed, float duration) =>
-            Mathf.Clamp01(elapsed / ClampRunDuration(duration));
-
         public static float GetCentralTravelEndpoint(float halfCanvasWidth, float travelWidthFraction) =>
             Mathf.Max(0f, halfCanvasWidth) * Mathf.Clamp01(travelWidthFraction);
 
