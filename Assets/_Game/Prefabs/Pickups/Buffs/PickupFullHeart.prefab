@@ -289,4 +289,4 @@ MonoBehaviour:
   contentKey: content.buff.full_heart
   labelText: A Full Heart\n\nSomeone left this behind.\nTheir loss, your gain.\n\nRestores
     one full heart
-  offset: {x: 0, y: 1.2, z: 0}
+  offset: {x: 0, y: 1.05, z: 0}

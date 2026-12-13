@@ -149,7 +149,7 @@ MonoBehaviour:
   labelText: "Cursed Hourglass\\n\\nTime doesn't stop. It just forgets about them
     for a moment.\\nPain has its own gravity \u2014 and they all feel it.\\n\\nOn
     hit: slows all nearby enemies to 30% speed for 1.5s"
-  offset: {x: 0, y: 1.3, z: 0}
+  offset: {x: 0, y: 1.15, z: 0}
 --- !u!114 &2178810739748445137
 MonoBehaviour:
   m_ObjectHideFlags: 0

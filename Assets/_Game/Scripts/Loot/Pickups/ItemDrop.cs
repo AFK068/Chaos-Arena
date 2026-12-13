@@ -3,9 +3,12 @@ using UnityEngine;
 
 public class ItemDrop : MonoBehaviour
 {
+    public Vector3 LandingPosition { get; private set; }
+
     public static void Throw(GameObject item, Vector3 target, float duration = 0.4f)
     {
         if (!item.TryGetComponent<ItemDrop>(out var drop)) drop = item.AddComponent<ItemDrop>();
+        drop.LandingPosition = target;
         if (item.TryGetComponent<PickupFloat>(out var floating)) floating.enabled = false;
         drop.StartCoroutine(drop.ThrowRoutine(target, duration));
     }

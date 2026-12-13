@@ -43,7 +43,7 @@ public sealed class PickupNotificationUI : MonoBehaviour
 
         _instance = this;
 
-        MessageOverlay.CreateCanvas(gameObject, 101);
+        MessageOverlay.CreateCanvas(gameObject, 101, 1080f);
         var container = new GameObject("Notification");
         container.transform.SetParent(transform, false);
         var containerRect = container.AddComponent<RectTransform>();

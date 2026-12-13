@@ -239,7 +239,7 @@ MonoBehaviour:
   contentKey: content.item.scroll_of_splitting
   labelText: Scroll of Splitting\n\nOne thought, three arrows.\nThe scroll does not
     care which one hits.\n\n+2 projectiles per shot / -50% fire rate
-  offset: {x: 0, y: 1.4, z: 0}
+  offset: {x: 0, y: 1.25, z: 0}
 --- !u!114 &6736371264340089185
 MonoBehaviour:
   m_ObjectHideFlags: 0

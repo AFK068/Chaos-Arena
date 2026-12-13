@@ -22,16 +22,17 @@ public class PickupFloat : MonoBehaviour
     [Header("Shadow")]
     [SerializeField] private SpriteRenderer shadow;
 
-    private Vector3 _startPos;
+    public Vector3 Origin { get; private set; }
+
     private Vector3 _baseScale;
     private Vector3 _shadowBaseScale;
     private float _timeOffset;
 
-    public void SetOrigin(Vector3 position) => _startPos = position;
+    public void SetOrigin(Vector3 position) => Origin = position;
 
     private void Start()
     {
-        _startPos = transform.position;
+        Origin = transform.position;
         _baseScale = transform.localScale;
         _timeOffset = Random.Range(0f, Mathf.PI * 2f);
 
@@ -52,7 +53,7 @@ public class PickupFloat : MonoBehaviour
             offset.y += (Mathf.PerlinNoise(0f, noise) - 0.5f) * 2f * shakeIntensity;
         }
 
-        transform.position = _startPos + offset;
+        transform.position = Origin + offset;
         float sway = Mathf.Sin(rare ? t * swaySpeed : Time.time * swaySpeed + _timeOffset);
         transform.rotation = Quaternion.Euler(0f, 0f, sway * swayAngle);
         float pulse = rare ? Mathf.Abs(Mathf.Sin(t * pulseSpeed)) : Mathf.Sin(phase * pulseSpeed * 0.5f);

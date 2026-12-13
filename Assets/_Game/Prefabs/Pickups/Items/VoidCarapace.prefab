@@ -148,7 +148,7 @@ MonoBehaviour:
   contentKey: content.item.void_carapace
   labelText: Void Carapace\n\nThe attack finds nothing.\nYou were never there\n\n+15%
     Evasio
-  offset: {x: 0, y: 1.2, z: 0}
+  offset: {x: 0, y: 1.05, z: 0}
 --- !u!114 &532338549176446607
 MonoBehaviour:
   m_ObjectHideFlags: 0

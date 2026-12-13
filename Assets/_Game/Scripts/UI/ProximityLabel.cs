@@ -8,12 +8,11 @@ public class ProximityLabel : MonoBehaviour
     [SerializeField] private string labelText = "Item";
     [SerializeField] private Vector3 offset = new Vector3(0f, 0.6f, 0f);
 
-    public string ContentKey => contentKey;
     public string LabelText =>
         string.IsNullOrWhiteSpace(contentKey) || !LocalizationCatalog.HasKey(contentKey)
             ? labelText
             : LocalizationService.GetText(contentKey);
-    public Vector3 Offset => offset;
+    public Vector3 AnchorPosition { get; private set; }
 
     public void SetContent(string key, string fallback)
     {
@@ -33,7 +32,15 @@ public class ProximityLabel : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (!other.TryGetComponent<PlayerWallet>(out _)) return;
-        LabelUI.Instance.Register(this, other.transform);
+
+        var origin = transform.position;
+        if (TryGetComponent<ItemDrop>(out var drop))
+            origin = drop.LandingPosition;
+        else if (TryGetComponent<PickupFloat>(out var floating))
+            origin = floating.Origin;
+
+        AnchorPosition = origin + offset;
+        LabelUI.Instance.Register(this);
     }
 
     private void OnDisable()
@@ -43,7 +50,7 @@ public class ProximityLabel : MonoBehaviour
 
     private void OnTriggerExit2D(Collider2D other)
     {
-        if (!other.TryGetComponent<PlayerWallet>(out _)) return;
-        LabelUI.Instance.Unregister(this);
+        if (LabelUI.Instance != null && other.TryGetComponent<PlayerWallet>(out _))
+            LabelUI.Instance.Unregister(this);
     }
 }

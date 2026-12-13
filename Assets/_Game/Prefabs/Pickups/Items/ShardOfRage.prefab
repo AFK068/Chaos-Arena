@@ -149,7 +149,7 @@ MonoBehaviour:
   labelText: "Shard of Rage\\n\\nEach kill sharpens the hand.\\nOne wound \u2014
     and the shard goes cold.\\n\\nOn kill: +5% attack speed (max 5 stacks). Resets
     on hit"
-  offset: {x: 0, y: 1.3, z: 0}
+  offset: {x: 0, y: 1.15, z: 0}
 --- !u!114 &7546130295992637889
 MonoBehaviour:
   m_ObjectHideFlags: 0

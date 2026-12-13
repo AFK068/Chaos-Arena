@@ -4,15 +4,15 @@ using UnityEngine.UI;
 
 public static class MessageOverlay
 {
-    public static Canvas CreateCanvas(GameObject root, int order)
+    public static Canvas CreateCanvas(GameObject root, int order, float referenceWidth = 1920f)
     {
         var canvas = root.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         canvas.sortingOrder = order;
         var scaler = root.AddComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scaler.referenceResolution = new Vector2(1920f, 1080f);
-        scaler.matchWidthOrHeight = 0.5f;
+        scaler.referenceResolution = new Vector2(referenceWidth, 1080f);
+        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
         return canvas;
     }
 
