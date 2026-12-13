@@ -39,44 +39,12 @@ namespace ChaosArena.Tests
                 Is.EqualTo(LocalizationLanguagePolicy.English));
         }
 
-        [Test]
-        public void ManualLanguageWinsUntilResetToAuto()
+        [TestCase("en", "ru")]
+        [TestCase("ru", "tr")]
+        [TestCase("tr", "en")]
+        public void LanguageButtonCyclesToTheNextLanguage(string current, string expected)
         {
-            var state = new LocalizationSelectionState();
-            state.SetSystemLanguage("ru");
-            state.SetManualLanguage("tr");
-            state.SetSystemLanguage("uz");
-
-            Assert.That(state.CurrentLanguage, Is.EqualTo(LocalizationLanguagePolicy.Turkish));
-            Assert.That(state.UsesManualLanguage, Is.True);
-
-            state.ResetToAuto();
-
-            Assert.That(state.CurrentLanguage, Is.EqualTo(LocalizationLanguagePolicy.Russian));
-            Assert.That(state.UsesManualLanguage, Is.False);
-        }
-
-        [Test]
-        public void LanguageModeCycleIncludesReachableSystemAutoMode()
-        {
-            Assert.That(LocalizationLanguagePolicy.NextLanguageMode(false, "ru"), Is.EqualTo("en"));
-            Assert.That(LocalizationLanguagePolicy.NextLanguageMode(true, "en"), Is.EqualTo("ru"));
-            Assert.That(LocalizationLanguagePolicy.NextLanguageMode(true, "ru"), Is.EqualTo("tr"));
-            Assert.That(LocalizationLanguagePolicy.NextLanguageMode(true, "tr"), Is.Null);
-        }
-
-        [Test]
-        public void SettingsLanguageControlCanReturnToAutoAndClearsTheManualOverride()
-        {
-            var toggle = System.IO.File.ReadAllText("Assets/_Game/Scripts/UI/LanguageToggleUI.cs");
-            var service = System.IO.File.ReadAllText("Assets/_Game/Scripts/Shared/Localization/LocalizationService.cs");
-            var settingsPrefab = System.IO.File.ReadAllText("Assets/_Game/Prefabs/UI/SettingsPanel.prefab");
-
-            Assert.That(toggle, Does.Contain("NextLanguageMode"));
-            Assert.That(toggle, Does.Contain("service.ResetToAuto();"));
-            Assert.That(toggle, Does.Contain("AUTO · {languageCode}"));
-            Assert.That(service, Does.Contain("PlayerPrefs.DeleteKey(ManualLanguagePreferenceKey);"));
-            Assert.That(settingsPrefab, Does.Contain("m_MethodName: ToggleLanguage"));
+            Assert.That(LocalizationLanguagePolicy.NextLanguage(current), Is.EqualTo(expected));
         }
 
         [Test]
@@ -88,13 +56,14 @@ namespace ChaosArena.Tests
                     LocalizationCatalog.NewRun, LocalizationCatalog.Settings, LocalizationCatalog.Quit,
                     LocalizationCatalog.BestFloor, LocalizationCatalog.Deaths, LocalizationCatalog.TotalCoins,
                     LocalizationCatalog.Kills, LocalizationCatalog.Sounds, LocalizationCatalog.Music,
-                    LocalizationCatalog.Return, LocalizationCatalog.SettingsTitle,
+                    LocalizationCatalog.Return, LocalizationCatalog.SettingsTitle, LocalizationCatalog.Language,
                     LocalizationCatalog.Paused,
-                    LocalizationCatalog.Continue, LocalizationCatalog.GameOver, LocalizationCatalog.EnemiesSlain,
+                    LocalizationCatalog.Continue, LocalizationCatalog.PauseExit, LocalizationCatalog.Floor,
+                    LocalizationCatalog.GameOver, LocalizationCatalog.EnemiesSlain,
                     LocalizationCatalog.CoinsCollected, LocalizationCatalog.RunTime, LocalizationCatalog.FloorReached,
                     LocalizationCatalog.MainMenu, LocalizationCatalog.GameTitle, LocalizationCatalog.FloorFormat, LocalizationCatalog.Item,
                     LocalizationCatalog.MobileDash, LocalizationCatalog.MobileInteract,
-                    LocalizationCatalog.TutorialDesktop, LocalizationCatalog.TutorialMobile,
+                    LocalizationCatalog.TutorialDesktopMoveControl, LocalizationCatalog.TutorialTouchMoveControl,
                     LocalizationCatalog.PickupRageNotice, LocalizationCatalog.PickupDashChargeNotice
                 });
 

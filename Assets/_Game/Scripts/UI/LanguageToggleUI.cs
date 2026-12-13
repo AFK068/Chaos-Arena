@@ -8,59 +8,23 @@ public sealed class LanguageToggleUI : MonoBehaviour
 
     private void OnEnable()
     {
-        if (LocalizationService.Instance != null)
-        {
-            LocalizationService.Instance.LanguageChanged += OnLanguageChanged;
-            LocalizationService.Instance.LanguageModeChanged += RefreshLabel;
-        }
+        var service = LocalizationService.Instance;
+        if (service == null) return;
 
-        RefreshLabel();
+        service.LanguageChanged += RefreshLabel;
+        RefreshLabel(service.CurrentLanguage);
     }
 
     private void OnDisable()
     {
         if (LocalizationService.Instance != null)
-        {
-            LocalizationService.Instance.LanguageChanged -= OnLanguageChanged;
-            LocalizationService.Instance.LanguageModeChanged -= RefreshLabel;
-        }
+            LocalizationService.Instance.LanguageChanged -= RefreshLabel;
     }
 
-    public void ToggleLanguage()
+    public void ToggleLanguage() => LocalizationService.Instance?.CycleLanguage();
+
+    private void RefreshLabel(string language)
     {
-        if (LocalizationService.Instance == null)
-            return;
-
-        var service = LocalizationService.Instance;
-        var nextManualLanguage = LocalizationLanguagePolicy.NextLanguageMode(
-            service.UsesManualLanguage, service.CurrentLanguage);
-        if (nextManualLanguage == null)
-            service.ResetToAuto();
-        else
-            service.SetManualLanguage(nextManualLanguage);
-    }
-
-    public void UseRussian() => LocalizationService.Instance?.UseRussian();
-    public void UseEnglish() => LocalizationService.Instance?.UseEnglish();
-    public void UseTurkish() => LocalizationService.Instance?.UseTurkish();
-    public void ResetToAuto() => LocalizationService.Instance?.ResetToAuto();
-
-    private void OnLanguageChanged(string _) => RefreshLabel();
-
-    private void RefreshLabel()
-    {
-        if (label == null)
-            return;
-
-        var service = LocalizationService.Instance;
-        var languageCode = service?.CurrentLanguage switch
-        {
-            LocalizationLanguagePolicy.Russian => "RU",
-            LocalizationLanguagePolicy.Turkish => "TR",
-            _ => "EN"
-        };
-        label.text = service != null && !service.UsesManualLanguage
-            ? $"AUTO · {languageCode}"
-            : languageCode;
+        if (label != null) label.text = language.ToUpperInvariant();
     }
 }

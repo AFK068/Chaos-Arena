@@ -3,6 +3,7 @@ using System.IO;
 using System.Text.RegularExpressions;
 using ChaosArena.Shared;
 using NUnit.Framework;
+using UnityEngine;
 
 namespace ChaosArena.Tests
 {
@@ -94,6 +95,10 @@ namespace ChaosArena.Tests
             Assert.That(interactOffsetY - (bottomPadding + actionHeight), Is.EqualTo(gap));
         }
 
+        private static Rect AnchoredRect(float anchorX, float anchorY, float pivotX, float pivotY,
+            float x, float y, float width, float height) =>
+            new(1920f * anchorX + x - width * pivotX, 1080f * anchorY + y - height * pivotY, width, height);
+
         [Test]
         public void CompactPauseKeepsAFullTouchTargetAtLeftMiddleWithoutUiOverlap()
         {
@@ -101,21 +106,14 @@ namespace ChaosArena.Tests
             const float minimumTarget = 136f;
             var padding = MobileControlMath.GetRaycastPaddingForMinimumTarget(visualSize, minimumTarget);
             var pausePlacement = MobileControlMath.GetLeftMiddlePlacement(28f);
-            var pause = MobileControlMath.GetAnchoredRect(1920f, 1080f,
-                pausePlacement.AnchorX, pausePlacement.AnchorY, 0f, 0.5f,
+            var pause = AnchoredRect(pausePlacement.AnchorX, pausePlacement.AnchorY, 0f, 0.5f,
                 pausePlacement.PositionX, pausePlacement.PositionY, visualSize, visualSize);
-            var minimapInitial = MobileControlMath.GetAnchoredRect(1920f, 1080f,
-                1f, 1f, 0.5f, 0.5f, -80f, -80f, 100f, 100f);
-            var minimapMaximum = MobileControlMath.GetAnchoredRect(1920f, 1080f,
-                1f, 1f, 0.5f, 0.5f, -80f, -80f, 312f, 312f);
-            var hearts = MobileControlMath.GetAnchoredRect(1920f, 1080f,
-                0f, 1f, 0.5f, 0.5f, 178f, -48f, 300f, 60f);
-            var dashHud = MobileControlMath.GetAnchoredRect(1920f, 1080f,
-                0f, 1f, 0.5f, 0.5f, 105f, -100f, 150f, 36f);
-            var tutorial = MobileControlMath.GetAnchoredRect(1920f, 1080f,
-                0.5f, 0.5f, 0.5f, 0.5f, 0f, 0f, 640f, 240f);
-            var notification = MobileControlMath.GetAnchoredRect(1920f, 1080f,
-                0.5f, 1f, 0.5f, 1f, 0f, -160f, 640f, 96f);
+            var minimapInitial = AnchoredRect(1f, 1f, 0.5f, 0.5f, -80f, -80f, 100f, 100f);
+            var minimapMaximum = AnchoredRect(1f, 1f, 0.5f, 0.5f, -80f, -80f, 312f, 312f);
+            var hearts = AnchoredRect(0f, 1f, 0.5f, 0.5f, 178f, -48f, 300f, 60f);
+            var dashHud = AnchoredRect(0f, 1f, 0.5f, 0.5f, 105f, -100f, 150f, 36f);
+            var tutorial = AnchoredRect(0.5f, 0.5f, 0.5f, 0.5f, 0f, 0f, 640f, 240f);
+            var notification = AnchoredRect(0.5f, 1f, 0.5f, 1f, 0f, -160f, 640f, 96f);
 
             Assert.That(padding, Is.EqualTo(20f));
             Assert.That(visualSize + padding * 2f, Is.EqualTo(minimumTarget));
@@ -131,11 +129,9 @@ namespace ChaosArena.Tests
             {
                 var stickSide = MobileControlMath.GetHandPlacement(hand);
                 var actionSide = MobileControlMath.GetHandPlacement(MobileControlMath.GetOppositeHand(hand));
-                var stick = MobileControlMath.GetAnchoredRect(1920f, 1080f,
-                    stickSide.AnchorX, 0f, stickSide.AnchorX, 0f,
+                var stick = AnchoredRect(stickSide.AnchorX, 0f, stickSide.AnchorX, 0f,
                     stickSide.HorizontalSign * 28f, 56f, 260f, 260f);
-                var actionStack = MobileControlMath.GetAnchoredRect(1920f, 1080f,
-                    actionSide.AnchorX, 0f, actionSide.AnchorX, 0f,
+                var actionStack = AnchoredRect(actionSide.AnchorX, 0f, actionSide.AnchorX, 0f,
                     actionSide.HorizontalSign * 28f, 210f, 250f, 136f);
 
                 Assert.That(pause.Overlaps(stick), Is.False, $"{hand} stick");
@@ -173,11 +169,11 @@ namespace ChaosArena.Tests
             {
                 Assert.That(LocalizationCatalog.Get(LocalizationCatalog.MobileHandLeft, language), Is.Not.Empty);
                 Assert.That(LocalizationCatalog.Get(LocalizationCatalog.MobileHandRight, language), Is.Not.Empty);
-                Assert.That(LocalizationCatalog.Get(LocalizationCatalog.TutorialMobile, language), Is.Not.Empty);
+                Assert.That(LocalizationCatalog.Get(LocalizationCatalog.TutorialTouchAimControl, language), Is.Not.Empty);
             }
 
-            Assert.That(LocalizationCatalog.Get(LocalizationCatalog.TutorialMobile, "en"), Does.Contain("AUTO AIM"));
-            Assert.That(LocalizationCatalog.Get(LocalizationCatalog.TutorialMobile, "tr"), Does.Contain("OTOMATİK NİŞAN"));
+            Assert.That(LocalizationCatalog.Get(LocalizationCatalog.TutorialTouchAimControl, "en"), Does.Contain("AUTO-AIM"));
+            Assert.That(LocalizationCatalog.Get(LocalizationCatalog.TutorialTouchAimControl, "tr"), Does.Contain("OTOMATİK NİŞAN"));
             Assert.That(FirstRoomTutorialGate.ShouldShow(1, 0, false), Is.True);
             Assert.That(FirstRoomTutorialGate.ShouldShow(1, 0, true), Is.False);
         }

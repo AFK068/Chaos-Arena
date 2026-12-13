@@ -34,17 +34,11 @@ namespace ChaosArena.Shared
             return English;
         }
 
-        public static string? NextLanguageMode(bool usesManualLanguage, string? currentLanguage)
+        public static string NextLanguage(string currentLanguage) => currentLanguage switch
         {
-            if (!usesManualLanguage)
-                return English;
-
-            return NormalizeSupportedLanguage(currentLanguage) switch
-            {
-                English => Russian,
-                Russian => Turkish,
-                _ => null
-            };
-        }
+            English => Russian,
+            Russian => Turkish,
+            _ => English
+        };
     }
 }
