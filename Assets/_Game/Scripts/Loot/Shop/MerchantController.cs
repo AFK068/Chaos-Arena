@@ -1,10 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
+using ChaosArena.Shared;
 using UnityEngine;
 
-[RequireComponent(typeof(SpriteSheetAnimator))]
-public sealed class MerchantController : MonoBehaviour
+[RequireComponent(typeof(SpriteSheetAnimator), typeof(ProximityLabel))]
+public sealed class MerchantController : MonoBehaviour, IInteractable
 {
+    private const int RefreshPrice = 10;
+
     [Header("Main Item Pool (overrides config)")]
     [SerializeField] private List<GameObject> mainItemPool = new();
 
@@ -35,20 +38,29 @@ public sealed class MerchantController : MonoBehaviour
     [SerializeField] private float stopPlayerRadius = 3f;
 
     private Vector3 _origin;
-    private Transform _player;
+    private PlayerWallet _wallet;
     private SpriteSheetAnimator _animation;
     private Rigidbody2D _rb;
     private bool _facingRight = true;
     private bool _isDead;
-    private readonly List<GameObject> _spawnedItems = new();
+    private bool _refreshed;
+    private ProximityLabel _label;
+    private Collider2D _range;
+    private readonly List<(GameObject drop, Vector3 position, bool extra)> _stock = new();
+    private List<Object> _upgrades;
+    private List<Object> _extras;
     private Room _room;
 
     private void Start()
     {
         _origin = transform.position;
-        _player = FloorManager.Player;
+        _wallet = FloorManager.Player.GetComponent<PlayerWallet>();
+        _wallet.Changed += OnCoinsChanged;
         _animation = GetComponent<SpriteSheetAnimator>();
         _rb = GetComponent<Rigidbody2D>();
+        _label = GetComponent<ProximityLabel>();
+        _range = System.Array.Find(GetComponents<Collider2D>(), c => c.isTrigger);
+        _label.Hint = RefreshHint;
         SpawnItems();
         StartCoroutine(WanderRoutine());
 
@@ -58,6 +70,7 @@ public sealed class MerchantController : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (_wallet != null) _wallet.Changed -= OnCoinsChanged;
         if (_room != null) _room.OnLeft -= HandleRoomLeft;
     }
 
@@ -68,9 +81,8 @@ public sealed class MerchantController : MonoBehaviour
         StopAllCoroutines();
         StopMoving();
 
-        foreach (var item in _spawnedItems)
-            if (item != null) Destroy(item);
-        _spawnedItems.Clear();
+        foreach (var slot in _stock) Destroy(slot.drop);
+        _stock.Clear();
 
         StartCoroutine(SpawnSkeletonRoutine());
     }
@@ -85,60 +97,87 @@ public sealed class MerchantController : MonoBehaviour
         Destroy(gameObject);
     }
 
-    private void SpawnItems()
+    private bool CanRefresh
     {
-        int expensivePrice = Random.Range(25, 51);
-        int cheapPrice = Random.Range(25, 51);
-        int additionalPrice = Random.Range(10, 16);
-
-        var available = LootPool.Shared.Available(mainItemPool);
-        LootPool.Shuffle(available);
-
-        var spawnList = new List<(Object item, int price)>(3);
-        if (available.Count > 0) spawnList.Add((available[0], expensivePrice));
-        if (available.Count > 1) spawnList.Add((available[1], cheapPrice));
-
-        // Дополнительный предмет — случайный из пула
-        var additionalPrefab = PickAdditional();
-        if (additionalPrefab != null) spawnList.Add((additionalPrefab, additionalPrice));
-
-        // Размещение в ряд по центру
-        int count = spawnList.Count;
-        float totalWidth = (count - 1) * columnSpacing;
-        for (int i = 0; i < count; i++)
+        get
         {
-            var (item, price) = spawnList[i];
-            var worldPos = transform.position + new Vector3(
-                -totalWidth / 2f + i * columnSpacing + gridOffset.x,
-                gridOffset.y,
-                0f);
-
-            var go = LootPool.Shared.Spawn(item, worldPos);
-            _spawnedItems.Add(go);
-            SetupShopItem(go, price, item);
-
-            var tag = go.AddComponent<ShopPriceTag>();
-            tag.Init(price);
+            if (_isDead || _refreshed || _stock.Count == 0) return false;
+            int extras = _stock.Exists(slot => slot.extra) ? 1 : 0;
+            return _extras.Count >= extras && _upgrades.Count >= _stock.Count - extras;
         }
     }
 
-    private GameObject PickAdditional()
+    private void OnCoinsChanged(int _) => LabelUI.Instance.Refresh(_label);
+
+    private string RefreshHint()
     {
-        IReadOnlyList<GameObject> pool = additionalItemPool.Count > 0
-            ? additionalItemPool
-            : LootPool.Shared.ShopExtras;
-        if (pool == null || pool.Count == 0) return null;
-        return pool[Random.Range(0, pool.Count)];
+        if (!CanRefresh) return null;
+        var text = LocalizationService.FormatText(LocalizationCatalog.MerchantSwap, RefreshPrice);
+        if (_wallet.Coins >= RefreshPrice) return text;
+        return $"{text}\n<color=#FF7561>{LocalizationService.GetText(LocalizationCatalog.NotEnoughCoins)}</color>";
     }
 
-    private void SetupShopItem(GameObject go, int price, Object item)
+    public Vector3 GetInteractionPosition() => transform.position;
+
+    public bool CanInteract(GameObject interactor) =>
+        CanRefresh && interactor == _wallet.gameObject && _wallet.Coins >= RefreshPrice &&
+        _range.OverlapPoint(interactor.transform.position);
+
+    public void Interact(GameObject interactor)
     {
+        if (!CanInteract(interactor)) return;
+        _upgrades.RemoveAll(GameManager.Instance.PlayerInventory.Contains);
+        if (!CanRefresh || !_wallet.TrySpend(RefreshPrice))
+        {
+            LabelUI.Instance.Refresh(_label);
+            return;
+        }
+
+        _refreshed = true;
+        for (int i = 0; i < _stock.Count; i++)
+        {
+            var (drop, position, extra) = _stock[i];
+            drop.SetActive(false);
+            Destroy(drop);
+            _stock[i] = (SpawnItem(position, extra), position, extra);
+        }
+        AudioManager.Instance?.PlaySfx(SfxCue.Coin);
+        LabelUI.Instance.Refresh(_label);
+    }
+
+    private void SpawnItems()
+    {
+        _upgrades = LootPool.Shared.Available(mainItemPool);
+        _extras = new List<Object>(additionalItemPool.Count > 0 ? additionalItemPool : LootPool.Shared.ShopExtras);
+        LootPool.Shuffle(_upgrades);
+        LootPool.Shuffle(_extras);
+
+        int upgrades = Mathf.Min(2, _upgrades.Count);
+        int count = upgrades + (_extras.Count > 0 ? 1 : 0);
+        for (int i = 0; i < count; i++)
+        {
+            float x = (i - (count - 1) * 0.5f) * columnSpacing;
+            var position = _origin + (Vector3)gridOffset + Vector3.right * x;
+            bool extra = i == upgrades;
+            _stock.Add((SpawnItem(position, extra), position, extra));
+        }
+    }
+
+    private GameObject SpawnItem(Vector3 position, bool extra)
+    {
+        var pool = extra ? _extras : _upgrades;
+        var item = pool[0];
+        pool.RemoveAt(0);
+        int price = extra ? Random.Range(10, 16) : Random.Range(25, 51);
+        var go = LootPool.Shared.Spawn(item, position);
+        go.AddComponent<ShopPriceTag>().Init(price);
         if (go.TryGetComponent<PickupAttract>(out var attract)) Destroy(attract);
 
         void Purchased()
         {
             GameManager.Instance?.PlayerInventory.Add(item);
-            _spawnedItems.Remove(go);
+            _stock.RemoveAll(slot => slot.drop == go);
+            LabelUI.Instance.Refresh(_label);
             if (price > 0 && coinPrefab != null)
                 StartCoroutine(ShowPayment(go.transform.position));
         }
@@ -147,13 +186,14 @@ public sealed class MerchantController : MonoBehaviour
         {
             projectile.SetPrice(price);
             projectile.OnPurchased += Purchased;
-            return;
+            return go;
         }
 
         if (!go.TryGetComponent<InteractablePickup>(out var pickup))
             pickup = go.AddComponent<InteractablePickup>();
         pickup.SetPrice(price);
         pickup.OnPurchased += Purchased;
+        return go;
     }
 
     private IEnumerator ShowPayment(Vector3 position)
@@ -221,5 +261,5 @@ public sealed class MerchantController : MonoBehaviour
     }
 
     private bool PlayerNearby() =>
-        _player != null && Vector2.Distance(transform.position, _player.position) < stopPlayerRadius;
+        _wallet != null && Vector2.Distance(transform.position, _wallet.transform.position) < stopPlayerRadius;
 }
