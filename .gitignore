@@ -38,6 +38,7 @@
 *.code-workspace
 .codex/
 .claude/
+/.docs/
 
 # Rider cache directory
 .idea/
