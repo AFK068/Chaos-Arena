@@ -39,6 +39,11 @@ namespace ChaosArena.Shared
         public const string MainMenu = "game_over.main_menu";
         public const string FloorFormat = "transition.floor";
         public const string Item = "common.item";
+        public const string ChooseItem = "chest.choose";
+        public const string GladiatorGets = "chest.gladiator";
+        public const string ItemSplit = "chest.split";
+        public const string MerchantSwap = "shop.refresh";
+        public const string NotEnoughCoins = "shop.no_coins";
         public const string MobileDash = "mobile.dash";
         public const string MobileInteract = "mobile.interact";
         public const string MobileHandLeft = "mobile.hand_left";
@@ -141,6 +146,11 @@ namespace ChaosArena.Shared
                 [MainMenu] = new("Main Menu", "Главное меню", "Ana Menü"),
                 [FloorFormat] = new("FLOOR {0}", "ЭТАЖ {0}", "KAT {0}"),
                 [Item] = new("Item", "Предмет", "Eşya"),
+                [ChooseItem] = new("Pick one item.\nThe gladiator gets the other.", "Выберите предмет.\nВторой достанется гладиатору.", "Bir eşya seç.\nDiğeri gladyatöre gider."),
+                [GladiatorGets] = new("Gladiator gets {0}", "Гладиатору — {0}", "Gladyatöre — {0}"),
+                [ItemSplit] = new("You — {0}\nGladiator — {1}", "Вам — {0}\nГладиатору — {1}", "Sana — {0}\nGladyatöre — {1}"),
+                [MerchantSwap] = new("Refresh stock once · $ {0}", "Обновить товары один раз\nза {0} монет", "Ürünleri bir kez yenile · $ {0}"),
+                [NotEnoughCoins] = new("Not enough coins", "Не хватает монет", "Yeterli para yok"),
                 [MobileDash] = new("Dash", "Рывок", "Atıl"),
                 [MobileInteract] = new("Use", "Взаим.", "Kullan"),
                 [MobileHandLeft] = new("LEFT HAND", "ЛЕВАЯ РУКА", "SOL EL"),
