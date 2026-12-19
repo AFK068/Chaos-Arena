@@ -178,7 +178,7 @@ MonoBehaviour:
   - {fileID: 710866681, guid: 7d3e41f7a2c9b48a4a6f6ec70ffc626a, type: 3}
   disappearColor: {r: 0.7254902, g: 0.8784314, b: 0.98039216, a: 1}
   openFps: 10
-  destroyDelay: 0.5
+  destroyDelay: 1
   itemPool: []
   itemDropChance: 0.4
   coinPrefab: {fileID: 7351263101010314638, guid: 0a23db569f93b47e99e8a1a3396ec8e9, type: 3}

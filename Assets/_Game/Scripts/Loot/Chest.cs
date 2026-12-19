@@ -8,7 +8,7 @@ public class Chest : MonoBehaviour, IInteractable
     [SerializeField] private Sprite[] disappearFrames;
     [SerializeField] private Color disappearColor = Color.white;
     [SerializeField] private float openFps = 12f;
-    [SerializeField] private float destroyDelay = 3f;
+    [SerializeField, Min(0f)] private float destroyDelay = 1f;
 
     [Header("Loot - Items")]
     [SerializeField] private GameObject[] guaranteedItems;
@@ -107,16 +107,16 @@ public class Chest : MonoBehaviour, IInteractable
                 var pos = _renderer.transform.position;
                 pos.y = _baseBottomY - frame.bounds.min.y * scale;
                 _renderer.transform.position = pos;
-                yield return interval;
+                if (i < openFrames.Length - 1) yield return interval;
             }
         }
 
         if (_collider != null)
             _collider.enabled = false;
 
-        yield return new WaitForSeconds(destroyDelay);
-
         SpawnDrops();
+
+        yield return new WaitForSeconds(destroyDelay);
 
         var shadow = transform.Find("Shadow");
         if (shadow != null)
