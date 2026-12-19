@@ -27,6 +27,18 @@ public sealed class LootPool : ScriptableObject
     public GameObject[] GuaranteedItems => guaranteedItems;
     public IReadOnlyList<GameObject> ShopExtras => additionalItemPool;
 
+    public List<GameObject> ChestItems(GameManager run)
+    {
+        var choices = new List<GameObject>();
+        foreach (var item in items)
+            if (item != null && !run.PlayerInventory.Contains(item) &&
+                !run.GladiatorInventory.Contains(item) && !choices.Contains(item))
+                choices.Add(item);
+
+        Shuffle(choices);
+        return choices;
+    }
+
     public static void Shuffle<T>(List<T> list)
     {
         for (int i = list.Count - 1; i > 0; i--)

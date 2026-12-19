@@ -12,6 +12,7 @@ public class GameManager : MonoBehaviour
 
     public RunStats CurrentRun { get; } = new RunStats();
     public HashSet<Object> PlayerInventory { get; } = new();
+    public HashSet<GameObject> GladiatorInventory { get; } = new();
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Bootstrap()
@@ -39,6 +40,7 @@ public class GameManager : MonoBehaviour
     {
         CurrentRun.Reset();
         PlayerInventory.Clear();
+        GladiatorInventory.Clear();
         SceneManager.LoadScene(gameplayScene);
     }
 
