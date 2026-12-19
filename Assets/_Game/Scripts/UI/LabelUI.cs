@@ -54,6 +54,9 @@ public class LabelUI : MonoBehaviour
         var sections = content.Split("\n\n");
         _text.text = sections.Length < 2 ? content
             : $"<color=#FFBC62><size=21>{sections[0]}</size></color>\n{sections[^1]}";
+        var hint = _currentLabel.Hint?.Invoke();
+        if (!string.IsNullOrEmpty(hint))
+            _text.text += $"\n<color=#FFBC62>{hint}</color>";
         var size = _text.GetPreferredValues(_text.text, MaxTextWidth, Mathf.Infinity);
         _labelRect.sizeDelta = new Vector2(Mathf.Ceil(size.x), Mathf.Ceil(size.y));
     }
@@ -77,6 +80,11 @@ public class LabelUI : MonoBehaviour
         _stack.Add(label);
         _currentLabel = label;
         RefreshText();
+    }
+
+    public void Refresh(ProximityLabel label)
+    {
+        if (_currentLabel == label) RefreshText();
     }
 
     public void Unregister(ProximityLabel label)

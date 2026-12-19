@@ -4,9 +4,7 @@ using TMPro;
 using UnityEngine;
 
 /// <summary>
-/// Brief feedback for automatically collected pickups.  These pickups do not
-/// wait for an explicit interaction, so a proximity tooltip would often vanish
-/// before it could be read; show the localized result after the effect applies.
+/// Short localized messages for pickups and chest rewards.
 /// </summary>
 public sealed class PickupNotificationUI : MonoBehaviour
 {
@@ -17,20 +15,23 @@ public sealed class PickupNotificationUI : MonoBehaviour
     private TMP_Text _text;
     private CanvasGroup _canvasGroup;
     private Coroutine _routine;
-    private string _key;
+    private System.Func<string> _message;
 
     public static void Show(string key)
     {
-        if (string.IsNullOrWhiteSpace(key) || !LocalizationCatalog.HasKey(key))
-            return;
+        if (!string.IsNullOrWhiteSpace(key) && LocalizationCatalog.HasKey(key))
+            Show(() => LocalizationService.GetText(key));
+    }
 
+    public static void Show(System.Func<string> message)
+    {
         if (_instance == null)
         {
             var notificationObject = new GameObject(nameof(PickupNotificationUI));
             _instance = notificationObject.AddComponent<PickupNotificationUI>();
         }
 
-        _instance.ShowInternal(key);
+        _instance.ShowInternal(message);
     }
 
     private void Awake()
@@ -65,10 +66,10 @@ public sealed class PickupNotificationUI : MonoBehaviour
             _instance = null;
     }
 
-    private void ShowInternal(string key)
+    private void ShowInternal(System.Func<string> message)
     {
-        _key = key;
-        _text.text = LocalizationService.GetText(_key);
+        _message = message;
+        _text.text = message();
 
         if (_routine != null)
             StopCoroutine(_routine);
@@ -87,11 +88,12 @@ public sealed class PickupNotificationUI : MonoBehaviour
         }
 
         _routine = null;
+        _message = null;
     }
 
     private void OnLanguageChanged(string _)
     {
-        if (!string.IsNullOrWhiteSpace(_key))
-            _text.text = LocalizationService.GetText(_key);
+        if (_message != null)
+            _text.text = _message();
     }
 }

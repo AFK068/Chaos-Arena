@@ -13,6 +13,8 @@ public class ProximityLabel : MonoBehaviour
             ? labelText
             : LocalizationService.GetText(contentKey);
     public Vector3 AnchorPosition { get; private set; }
+    public string ItemName => LabelText.Split('\n')[0];
+    public System.Func<string> Hint { get; set; }
 
     public void SetContent(string key, string fallback)
     {
