@@ -28,7 +28,7 @@ public class FloorGenerator
         new RoomTypeWeight { type = RoomType.Gauntlet,  weight = 15 },
     };
 
-    public List<FloorNode> Generate(RoomDataPool pool)
+    public List<FloorNode> Generate(RoomDataPool pool, bool guaranteeChest = false)
     {
         List<FloorNode> bestNodes = null;
         int bestDeadEnds = -1;
@@ -38,21 +38,15 @@ public class FloorGenerator
             var nodes = GenerateGraph();
             int deadEnds = CountDeadEnds(nodes);
 
-            if (deadEnds >= minDeadEnds)
-            {
-                AssignSpecialRooms(nodes, pool);
-                return nodes;
-            }
-
             if (deadEnds > bestDeadEnds)
             {
                 bestDeadEnds = deadEnds;
                 bestNodes = nodes;
             }
+            if (deadEnds >= minDeadEnds) break;
         }
 
-        // Не нашли граф с достаточным числом тупиков — берём лучший из попыток
-        AssignSpecialRooms(bestNodes, pool);
+        AssignSpecialRooms(bestNodes, pool, guaranteeChest);
         return bestNodes;
     }
 
@@ -113,7 +107,7 @@ public class FloorGenerator
         return count;
     }
 
-    private void AssignSpecialRooms(List<FloorNode> nodes, RoomDataPool pool)
+    private void AssignSpecialRooms(List<FloorNode> nodes, RoomDataPool pool, bool guaranteeChest)
     {
         var distances = BfsDistances(nodes, startId: 0);
 
@@ -127,16 +121,20 @@ public class FloorGenerator
         // Самый дальний тупик — всегда Boss
         if (deadEnds.Count > 0)
         {
-            deadEnds[0].type = RoomType.Boss;
+            var boss = deadEnds[0];
+            boss.type = RoomType.Boss;
             deadEnds.RemoveAt(0);
+
+            // У босса один вход, поэтому эту комнату нельзя обойти.
+            var entrance = System.Array.Find(boss.neighbors, id => id.HasValue);
+            if (guaranteeChest && entrance is int index && index != 0 && (pool == null || pool.HasContent(RoomType.Chest)))
+                nodes[index].type = RoomType.Chest;
         }
 
-        // Shop — гарантированная, кап-1.
-        // Chest — появляется только через явный проброс (chestRoomChance), кап-1.
-        // Оба типа исключаются из случайного выбора оставшихся тупиков.
         var excludeFromRandom = new HashSet<RoomType> { RoomType.Chest };
         if (TryGuaranteeType(deadEnds, RoomType.Shop, pool)) excludeFromRandom.Add(RoomType.Shop);
-        if (Random.value < chestRoomChance) TryGuaranteeType(deadEnds, RoomType.Chest, pool);
+        if (!guaranteeChest && Random.value < chestRoomChance)
+            TryGuaranteeType(deadEnds, RoomType.Chest, pool);
 
         // Остальные тупики — взвешенный рандом, без уже занятых типов
         foreach (var n in deadEnds)

@@ -64,7 +64,7 @@ public class FloorManager : MonoBehaviour
 
         if (ActivePool == null) { Debug.LogError("FloorManager: назначь хотя бы один пул в floorPools!"); return; }
 
-        _nodes = generator.Generate(ActivePool);
+        _nodes = generator.Generate(ActivePool, guaranteeChest: CurrentFloor == 1);
 
         foreach (var node in _nodes)
         {
