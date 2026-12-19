@@ -206,7 +206,7 @@ MonoBehaviour:
   coinPrefab: {fileID: 7351263101010314638, guid: 0a23db569f93b47e99e8a1a3396ec8e9, type: 3}
   coinsPerPurchase: 5
   columnSpacing: 4
-  gridOffset: {x: 0, y: -1.5}
+  gridOffset: {x: 0, y: -4}
   idleFrames:
   - {fileID: -2762970927465377512, guid: eb372b6eae5dd49a08a72d46b5c27adc, type: 3}
   - {fileID: 3144234123297727170, guid: eb372b6eae5dd49a08a72d46b5c27adc, type: 3}

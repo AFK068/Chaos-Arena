@@ -7,6 +7,7 @@ using UnityEngine;
 public sealed class MerchantController : MonoBehaviour, IInteractable
 {
     private const int RefreshPrice = 10;
+    private const float ItemRadius = 0.75f;
 
     [Header("Main Item Pool (overrides config)")]
     [SerializeField] private List<GameObject> mainItemPool = new();
@@ -18,7 +19,7 @@ public sealed class MerchantController : MonoBehaviour, IInteractable
     [SerializeField] private GameObject coinPrefab;
     [SerializeField] private int coinsPerPurchase = 5;
     [SerializeField] private float columnSpacing = 2.0f;
-    [SerializeField] private Vector2 gridOffset = new Vector2(0f, -1.5f);
+    [SerializeField] private Vector2 gridOffset = new Vector2(0f, -4f);
 
     [Header("Sprites")]
     [SerializeField] private Sprite[] idleFrames;
@@ -170,6 +171,8 @@ public sealed class MerchantController : MonoBehaviour, IInteractable
         pool.RemoveAt(0);
         int price = extra ? Random.Range(10, 16) : Random.Range(25, 51);
         var go = LootPool.Shared.Spawn(item, position);
+        // Одинаковая зона покупки для спрайтов разного масштаба.
+        go.GetComponent<CircleCollider2D>().radius = ItemRadius / go.transform.lossyScale.x;
         go.AddComponent<ShopPriceTag>().Init(price);
         if (go.TryGetComponent<PickupAttract>(out var attract)) Destroy(attract);
 
@@ -220,7 +223,7 @@ public sealed class MerchantController : MonoBehaviour, IInteractable
                 continue;
             }
 
-            var target = _origin + (Vector3)(Random.insideUnitCircle * wanderRadius);
+            var target = _origin + Vector3.right * Random.Range(-wanderRadius, wanderRadius);
 
             _animation.PlayLoop(walkFrames, fps);
             float elapsed = 0f;
