@@ -92,7 +92,7 @@ public sealed class MerchantController : MonoBehaviour
         int additionalPrice = Random.Range(10, 16);
 
         var available = LootPool.Shared.Available(mainItemPool);
-        Shuffle(available);
+        LootPool.Shuffle(available);
 
         var spawnList = new List<(Object item, int price)>(3);
         if (available.Count > 0) spawnList.Add((available[0], expensivePrice));
@@ -165,15 +165,6 @@ public sealed class MerchantController : MonoBehaviour
             var coin = Instantiate(coinPrefab, position + offset, Quaternion.identity, FloorManager.RuntimeRoot);
             coin.GetComponent<Coin>().AnimatePayment(transform);
             yield return delay;
-        }
-    }
-
-    private static void Shuffle<T>(List<T> list)
-    {
-        for (int i = list.Count - 1; i > 0; i--)
-        {
-            int j = Random.Range(0, i + 1);
-            (list[i], list[j]) = (list[j], list[i]);
         }
     }
 
