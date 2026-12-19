@@ -17,7 +17,7 @@ public class ChestSpawner : MonoBehaviour
             var prefab = chestPrefabs[Random.Range(0, chestPrefabs.Length)];
             if (prefab == null) continue;
 
-            Instantiate(prefab, point.position, Quaternion.identity, transform);
+            Instantiate(prefab, point.position, Quaternion.identity, transform).AddComponent<ChestChoice>();
         }
     }
 }

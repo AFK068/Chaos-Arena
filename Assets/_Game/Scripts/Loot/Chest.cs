@@ -51,7 +51,7 @@ public class Chest : MonoBehaviour, IInteractable
 
     public Vector3 GetInteractionPosition() => transform.position;
 
-    private void SpawnDrops()
+    private void SpawnDrops(bool rollItem)
     {
         var drops = new List<GameObject>();
         var parent = FloorManager.RuntimeRoot;
@@ -62,7 +62,7 @@ public class Chest : MonoBehaviour, IInteractable
                 if (item != null)
                     drops.Add(Instantiate(item, transform.position, Quaternion.identity, parent));
 
-        if (Random.value <= itemDropChance)
+        if (rollItem && Random.value <= itemDropChance)
         {
             var available = LootPool.Shared.Available(itemPool);
             if (available.Count > 0)
@@ -114,7 +114,8 @@ public class Chest : MonoBehaviour, IInteractable
         if (_collider != null)
             _collider.enabled = false;
 
-        SpawnDrops();
+        bool hasChoice = TryGetComponent<ChestChoice>(out var choice) && choice.Open();
+        SpawnDrops(rollItem: !hasChoice);
 
         yield return new WaitForSeconds(destroyDelay);
 
