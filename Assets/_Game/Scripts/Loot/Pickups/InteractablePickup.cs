@@ -10,6 +10,7 @@ public class InteractablePickup : MonoBehaviour, IInteractable
     [SerializeField] private int price = 0;
 
     public void SetPrice(int p) => price = p;
+    public bool RequireContact { get; set; }
 
     public event System.Action OnPurchased;
 
@@ -17,7 +18,8 @@ public class InteractablePickup : MonoBehaviour, IInteractable
 
     public bool CanInteract(GameObject interactor)
     {
-        if (_interacted || interactor == null) return false;
+        if (!isActiveAndEnabled || _interacted || interactor == null) return false;
+        if (RequireContact && !GetComponent<Collider2D>().OverlapPoint(interactor.transform.position)) return false;
         return price <= 0 || (interactor.TryGetComponent<PlayerWallet>(out var wallet) && wallet.Coins >= price);
     }
 
