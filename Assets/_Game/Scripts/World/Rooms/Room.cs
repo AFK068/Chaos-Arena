@@ -13,6 +13,7 @@ public class Room : MonoBehaviour
 
     public RoomState State { get; private set; } = RoomState.Unvisited;
     public FloorNode Node { get; private set; }
+    public bool NeedsClearing => Node.type is RoomType.Normal or RoomType.Boss or RoomType.Gauntlet;
     public Gladiator Ally { get; private set; }
     public Gladiator GladiatorPrefab => gladiatorPrefab;
     public bool AllyArrived { get; private set; }
@@ -70,6 +71,12 @@ public class Room : MonoBehaviour
         SpawnEnemies();
     }
 
+    public void RestoreCleared()
+    {
+        State = RoomState.Cleared;
+        arena.SetDoorsLocked(Node.type == RoomType.Boss);
+    }
+
     public Vector2 GladiatorLanding(Vector2 entry)
     {
         Vector2 inward = (Vector2)Center - entry;
@@ -95,9 +102,13 @@ public class Room : MonoBehaviour
 
     private void SpawnEnemies()
     {
-        bool needsClearing = Node.type is RoomType.Normal or RoomType.Boss or RoomType.Gauntlet;
-        if (needsClearing && _spawner != null)
-            _aliveEnemies = _spawner.Spawn(Node.data, OnEnemyDied);
+        if (NeedsClearing && _spawner != null)
+        {
+            var random = Random.state;
+            Random.InitState(FloorManager.Instance.Checkpoint.seed + Node.id);
+            try { _aliveEnemies = _spawner.Spawn(Node.data, OnEnemyDied); }
+            finally { Random.state = random; }
+        }
 
         if (_aliveEnemies > 0) arena.SetDoorsLocked(true);
         else ClearRoom();
@@ -119,13 +130,18 @@ public class Room : MonoBehaviour
     {
         if (State == RoomState.Cleared) return;
         State = RoomState.Cleared;
+        FloorManager.Instance.RequestSave();
         if (Node.type != RoomType.Boss)
         {
             arena.SetDoorsLocked(false);
             return;
         }
 
-        if (FloorManager.Player.GetComponent<PlayerHealth>().CurrentHealth == 0) return;
+        if (FloorManager.Player.GetComponent<PlayerHealth>().CurrentHealth > 0) OfferBossRewards();
+    }
+
+    public void OfferBossRewards()
+    {
         var waitingSpot = Center + Vector3.right * 4.65f;
         if (Ally == null || !Ally.gameObject.activeSelf)
         {

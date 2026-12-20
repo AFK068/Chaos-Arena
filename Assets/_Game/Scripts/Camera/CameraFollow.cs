@@ -40,11 +40,11 @@ public class CameraFollow : MonoBehaviour
         _transitioning = true;
     }
 
-    public void SnapToRoom(Vector3 roomCenter)
+    public void SnapToRoom(Room room)
     {
-        SetZoom(_normalSize);
-        _bossBackdrop = null;
-        transform.position = CameraPosition(roomCenter);
+        _bossBackdrop = room.BossBackdrop;
+        SetZoom(_bossBackdrop ? bossSize : _normalSize);
+        transform.position = CameraPosition(room.Center);
         _appliedShakeOffset = Vector3.zero;
         _transitioning = false;
     }

@@ -12,6 +12,7 @@ public class GameManager : MonoBehaviour
     public RunStats CurrentRun { get; } = new RunStats();
     public ItemInventory PlayerInventory { get; } = new();
     public GladiatorLoadout GladiatorInventory { get; } = new();
+    private RunSave _pendingSave;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Bootstrap()
@@ -37,14 +38,35 @@ public class GameManager : MonoBehaviour
 
     public void StartRun()
     {
-        CurrentRun.Reset();
+        RunSave.Clear();
+        LoadRun(null);
+    }
+
+    public void ContinueRun()
+    {
+        var saved = RunSave.Read();
+        if (saved != null) LoadRun(saved);
+    }
+
+    private void LoadRun(RunSave saved)
+    {
+        _pendingSave = saved;
+        CurrentRun.Reset(saved?.floor ?? 1, saved?.kills ?? 0, saved?.elapsed ?? 0);
         PlayerInventory.Clear();
         GladiatorInventory.Clear();
         SceneManager.LoadScene(gameplayScene);
     }
 
+    public RunSave TakeSave()
+    {
+        var save = _pendingSave;
+        _pendingSave = null;
+        return save;
+    }
+
     public void GoToGameOver()
     {
+        RunSave.Clear();
         if (FloorManager.Player != null && FloorManager.Player.TryGetComponent<PlayerWallet>(out var wallet))
             CurrentRun.Coins = wallet.Collected;
         CurrentRun.StopTimer();
@@ -52,7 +74,11 @@ public class GameManager : MonoBehaviour
         SceneManager.LoadScene(gameOverScene);
     }
 
-    public void GoToMainMenu() => SceneManager.LoadScene(mainMenuScene);
+    public void GoToMainMenu()
+    {
+        if (FloorManager.Instance != null) FloorManager.Instance.SaveCheckpoint();
+        SceneManager.LoadScene(mainMenuScene);
+    }
 
     private void HandleEnemyKilled() => CurrentRun.Kills++;
 
