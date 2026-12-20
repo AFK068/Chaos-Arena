@@ -8,13 +8,17 @@ public sealed class DuelHud : MonoBehaviour
     private DuelFighter _hero, _rival;
     private TMP_Text _message, _key, _heroName, _rivalName, _rivalTitle;
     private Image _icon;
+    private Canvas _canvas;
+    private PauseMenu _pause;
     private int _seconds = -1;
 
     public void Bind(DuelFighter hero, DuelFighter rival)
     {
         _hero = hero;
         _rival = rival;
-        MessageOverlay.CreateCanvas(gameObject, 45, 1920f);
+        _canvas = MessageOverlay.CreateCanvas(gameObject, 45, 1920f);
+        _pause = FindFirstObjectByType<PauseMenu>();
+        if (_pause != null) _pause.OverlayVisibilityChanged += SetHidden;
         gameObject.AddComponent<GraphicRaycaster>();
         _message = Text("Countdown", new Vector2(0f, 115f), 800, 54, TextAlignmentOptions.Center, true);
 
@@ -34,8 +38,11 @@ public sealed class DuelHud : MonoBehaviour
         LocalizationService.Instance.LanguageChanged += Refresh;
     }
 
+    private void SetHidden(bool hidden) => _canvas.enabled = !hidden;
+
     private void OnDestroy()
     {
+        if (_pause != null) _pause.OverlayVisibilityChanged -= SetHidden;
         if (LocalizationService.Instance != null) LocalizationService.Instance.LanguageChanged -= Refresh;
     }
 

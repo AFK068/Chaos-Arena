@@ -20,6 +20,7 @@ public class FloorManager : MonoBehaviour
     public CameraFollow CameraFollowRef => cameraFollow;
 
     public int CurrentFloor { get; private set; } = 1;
+    public Room BossRoom { get; private set; }
 
     public static int FloorNumber => Instance != null ? Instance.CurrentFloor : 1;
     public static Transform Player => Instance != null ? Instance.player : GameObject.FindWithTag("Player")?.transform;
@@ -67,6 +68,7 @@ public class FloorManager : MonoBehaviour
         foreach (var room in _rooms.Values)
             if (room != null) Destroy(room.gameObject);
         _rooms.Clear();
+        BossRoom = null;
 
         if (_runtimeRoot != null) Destroy(_runtimeRoot.gameObject);
         _runtimeRoot = new GameObject("FloorRuntime").transform;
@@ -88,6 +90,7 @@ public class FloorManager : MonoBehaviour
             var roomGO = Instantiate(node.data.roomPrefab, GridToWorld(node.gridPos), Quaternion.identity);
             var room = roomGO.GetComponent<Room>();
             room.Initialize(node);
+            if (node.type == RoomType.Boss) BossRoom = room;
             _rooms[node.id] = room;
         }
 

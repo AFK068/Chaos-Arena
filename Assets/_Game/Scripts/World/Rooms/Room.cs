@@ -14,6 +14,8 @@ public class Room : MonoBehaviour
     public RoomState State { get; private set; } = RoomState.Unvisited;
     public FloorNode Node { get; private set; }
     public Gladiator Ally { get; private set; }
+    public Gladiator GladiatorPrefab => gladiatorPrefab;
+    public bool AllyArrived { get; private set; }
     public Vector3 Center => transform.position;
     public GameObject BossBackdrop => Node.type == RoomType.Boss ? arena.gameObject : null;
 
@@ -84,6 +86,7 @@ public class Room : MonoBehaviour
         yield return new WaitForSeconds(0.5f);
 
         Ally = Instantiate(gladiatorPrefab, landing, Quaternion.identity, FloorManager.RuntimeRoot);
+        AllyArrived = true;
         yield return Ally.Arrive((Vector2)Center - landing, GameManager.Instance.GladiatorInventory);
         SpawnEffect.Play(Center, 2.5f);
         yield return new WaitForSeconds(0.45f);

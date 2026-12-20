@@ -8,6 +8,7 @@ public class ProximityLabel : MonoBehaviour
     [SerializeField] private string labelText = "Item";
     [SerializeField] private Vector3 offset = new Vector3(0f, 0.6f, 0f);
 
+    public string ContentKey => contentKey;
     public string LabelText =>
         string.IsNullOrWhiteSpace(contentKey) || !LocalizationCatalog.HasKey(contentKey)
             ? labelText

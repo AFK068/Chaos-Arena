@@ -7,6 +7,7 @@ using UnityEngine.UI;
 public class FloorTransitionFX : MonoBehaviour
 {
     public static FloorTransitionFX Instance { get; private set; }
+    public bool IsPlaying => _canvasGroup != null && _canvasGroup.blocksRaycasts;
 
     [Header("Monster (left)")]
     [SerializeField] private Sprite[] monsterFrames;

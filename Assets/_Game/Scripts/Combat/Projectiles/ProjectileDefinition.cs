@@ -27,6 +27,8 @@ public sealed class ProjectileDefinition : ScriptableObject
     public float Speed => speed;
     public float LifeTime => lifeTime;
     public bool Piercing => piercing;
+    public Sprite Icon => frames[0];
+    public string ContentKey => contentKey;
 
     public HitData CreateHit(float multiplier)
     {
