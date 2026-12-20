@@ -3,12 +3,14 @@ using UnityEngine;
 public sealed class PlayerWallet : MonoBehaviour
 {
     public int Coins { get; private set; }
+    public int Collected { get; private set; }
     public event System.Action<int> Changed;
 
     public void AddCoins(int amount)
     {
         if (amount <= 0) return;
         Coins += amount;
+        Collected += amount;
         Changed?.Invoke(Coins);
     }
 
