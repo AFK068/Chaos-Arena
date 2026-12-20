@@ -37,7 +37,6 @@ public sealed class ChestChoice : MonoBehaviour
 
     private static void Take(GameObject hero, GameObject gladiator, GameObject unused)
     {
-        GameManager.Instance.PlayerInventory.Add(hero);
         GameManager.Instance.GladiatorInventory.Add(gladiator);
         unused.SetActive(false);
         Destroy(unused);

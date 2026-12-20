@@ -11,7 +11,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private string gameOverScene  = "GameOver";
 
     public RunStats CurrentRun { get; } = new RunStats();
-    public HashSet<Object> PlayerInventory { get; } = new();
+    public ItemInventory PlayerInventory { get; } = new();
     public HashSet<GameObject> GladiatorInventory { get; } = new();
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]

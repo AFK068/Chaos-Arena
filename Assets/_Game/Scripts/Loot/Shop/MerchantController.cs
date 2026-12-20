@@ -178,7 +178,8 @@ public sealed class MerchantController : MonoBehaviour, IInteractable
 
         void Purchased()
         {
-            GameManager.Instance?.PlayerInventory.Add(item);
+            if (item is ProjectileDefinition shot)
+                GameManager.Instance.PlayerInventory.RememberPurchase(shot);
             _stock.RemoveAll(slot => slot.drop == go);
             LabelUI.Instance.Refresh(_label);
             if (price > 0 && coinPrefab != null)

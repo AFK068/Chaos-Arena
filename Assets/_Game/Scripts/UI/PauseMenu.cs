@@ -12,13 +12,30 @@ public class PauseMenu : MonoBehaviour
     [SerializeField] private TMP_Text coinValue;
 
     private bool _isPaused;
+    private InventoryPanel _inventory;
+    private float _gameSpeed;
+    private bool _audioPaused;
+    private bool InventoryOpen => _inventory != null && _inventory.IsOpen;
 
-    public bool IsOverlayOpen => _isPaused || (settingsPanel != null && settingsPanel.activeSelf);
+    public bool IsOverlayOpen => InventoryOpen || _isPaused || (settingsPanel != null && settingsPanel.activeSelf);
     public event Action<bool> OverlayVisibilityChanged;
+
+    private void Start()
+    {
+        _inventory = new GameObject("Inventory").AddComponent<InventoryPanel>();
+        _inventory.Initialize(ToggleInventory);
+    }
 
     void Update()
     {
-        if (Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame) return;
+        var keyboard = Keyboard.current;
+        if (keyboard?.tabKey.wasPressedThisFrame == true || Gamepad.current?.selectButton.wasPressedThisFrame == true)
+        {
+            ToggleInventory();
+            return;
+        }
+        if (keyboard?.escapeKey.wasPressedThisFrame != true &&
+            !(InventoryOpen && Gamepad.current?.buttonEast.wasPressedThisFrame == true)) return;
 
         if (settingsPanel != null && settingsPanel.activeSelf)
             OnCloseSettings();
@@ -28,8 +45,43 @@ public class PauseMenu : MonoBehaviour
 
     public void Toggle()
     {
-        if (_isPaused) Resume();
+        if (InventoryOpen) ToggleInventory();
+        else if (_isPaused) Resume();
         else Pause();
+    }
+
+    public void ChooseReplacement(GameObject item, int price, Action<int> replace)
+    {
+        if (IsOverlayOpen) return;
+        _inventory.OpenSwap(item, price, slot =>
+        {
+            ToggleInventory();
+            replace(slot);
+        });
+        SetSimulationPaused(true);
+        NotifyOverlayVisibility();
+    }
+
+    public void ToggleInventory()
+    {
+        if (InventoryOpen)
+        {
+            _inventory.Close();
+            if (_isPaused) pausePanel.SetActive(true);
+            else SetSimulationPaused(false);
+        }
+        else
+        {
+            if (settingsPanel != null && settingsPanel.activeSelf) return;
+            if (FloorTransitionFX.Instance != null && FloorTransitionFX.Instance.IsPlaying) return;
+            var boss = FloorManager.Instance.BossRoom;
+            if (boss == null || wallet.GetComponent<PlayerHealth>().CurrentHealth <= 0 ||
+                GameManager.Instance.CurrentRun.Result != DuelResult.None) return;
+            _inventory.Open(wallet.gameObject, boss);
+            if (_isPaused) pausePanel.SetActive(false);
+            else SetSimulationPaused(true);
+        }
+        NotifyOverlayVisibility();
     }
 
     public void Pause() => SetPaused(true);
@@ -37,6 +89,8 @@ public class PauseMenu : MonoBehaviour
 
     private void SetPaused(bool paused)
     {
+        if (InventoryOpen) ToggleInventory();
+        if (paused == _isPaused) return;
         if (paused)
         {
             floorValue.text = FloorManager.FloorNumber.ToString("D2");
@@ -48,10 +102,15 @@ public class PauseMenu : MonoBehaviour
         NotifyOverlayVisibility();
     }
 
-    private static void SetSimulationPaused(bool paused)
+    private void SetSimulationPaused(bool paused)
     {
-        Time.timeScale = paused ? 0f : 1f;
-        AudioListener.pause = paused;
+        if (paused)
+        {
+            _gameSpeed = Time.timeScale;
+            _audioPaused = AudioListener.pause;
+        }
+        Time.timeScale = paused ? 0f : _gameSpeed;
+        AudioListener.pause = paused || _audioPaused;
     }
 
     public void OnContinue() => Resume();
@@ -78,9 +137,13 @@ public class PauseMenu : MonoBehaviour
 
     void OnDestroy()
     {
-        if (_isPaused)
+        if (_isPaused || InventoryOpen)
             SetSimulationPaused(false);
     }
 
-    private void NotifyOverlayVisibility() => OverlayVisibilityChanged?.Invoke(IsOverlayOpen);
+    private void NotifyOverlayVisibility()
+    {
+        if (_inventory != null) _inventory.ShowShortcut(!IsOverlayOpen);
+        OverlayVisibilityChanged?.Invoke(IsOverlayOpen);
+    }
 }

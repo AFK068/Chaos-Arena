@@ -25,6 +25,7 @@ public sealed class LootPool : ScriptableObject
     }
 
     public GameObject[] GuaranteedItems => guaranteedItems;
+    public IReadOnlyList<GameObject> Items => items;
     public IReadOnlyList<GameObject> ShopExtras => additionalItemPool;
 
     public List<GameObject> ChestItems(GameManager run)
@@ -75,7 +76,11 @@ public sealed class LootPool : ScriptableObject
     {
         if (item is ProjectileDefinition definition)
             return DropProjectile(definition, position, 0f).gameObject;
-        return Instantiate((GameObject)item, position, Quaternion.identity, FloorManager.RuntimeRoot);
+        var prefab = (GameObject)item;
+        var drop = Instantiate(prefab, position, Quaternion.identity, FloorManager.RuntimeRoot);
+        if (drop.TryGetComponent<InteractablePickup>(out var pickup) && drop.TryGetComponent<IEquipmentEffect>(out _))
+            pickup.Item = prefab;
+        return drop;
     }
 
     public ProjectilePickup DropProjectile(ProjectileDefinition definition, Vector3 position, float cooldown)
