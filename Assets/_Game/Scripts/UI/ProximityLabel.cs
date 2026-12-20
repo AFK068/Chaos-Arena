@@ -16,10 +16,11 @@ public class ProximityLabel : MonoBehaviour
     public string ItemName => LabelText.Split('\n')[0];
     public System.Func<string> Hint { get; set; }
 
-    public void SetContent(string key, string fallback)
+    public void SetContent(string key, string fallback, float? height = null)
     {
         contentKey = key;
         labelText = fallback;
+        if (height.HasValue) offset.y = height.Value;
     }
 
     private void Awake()

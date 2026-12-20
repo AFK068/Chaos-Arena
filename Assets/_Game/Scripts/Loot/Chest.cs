@@ -114,8 +114,13 @@ public class Chest : MonoBehaviour, IInteractable
         if (_collider != null)
             _collider.enabled = false;
 
-        bool hasChoice = TryGetComponent<ChestChoice>(out var choice) && choice.Open();
-        SpawnDrops(rollItem: !hasChoice);
+        if (TryGetComponent<BossChest>(out var boss))
+            boss.Reveal();
+        else
+        {
+            bool hasChoice = TryGetComponent<ChestChoice>(out var choice) && choice.Open();
+            SpawnDrops(rollItem: !hasChoice);
+        }
 
         yield return new WaitForSeconds(destroyDelay);
 
