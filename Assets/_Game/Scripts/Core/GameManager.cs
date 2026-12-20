@@ -46,6 +46,8 @@ public class GameManager : MonoBehaviour
 
     public void GoToGameOver()
     {
+        if (FloorManager.Player != null && FloorManager.Player.TryGetComponent<PlayerWallet>(out var wallet))
+            CurrentRun.Coins = wallet.Coins;
         CurrentRun.StopTimer();
         PlayerStats.RecordRun(CurrentRun);
         SceneManager.LoadScene(gameOverScene);

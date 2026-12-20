@@ -51,7 +51,7 @@ public sealed class PlayerHealth : MonoBehaviour
         CurrentHealth = Mathf.Max(0, CurrentHealth - amount);
         Changed?.Invoke();
         OnDamageTaken?.Invoke();
-        AudioManager.Instance?.PlaySfx(CurrentHealth == 0 ? SfxCue.PlayerDeath : SfxCue.PlayerHit);
+        AudioManager.Instance?.PlaySfx(CurrentHealth == 0 && CompareTag("Player") ? SfxCue.PlayerDeath : SfxCue.PlayerHit);
         if (playerRenderer != null)
         {
             if (_flashCoroutine != null) StopCoroutine(_flashCoroutine);
@@ -94,8 +94,7 @@ public sealed class PlayerHealth : MonoBehaviour
     private void Die()
     {
         OnPlayerDied?.Invoke();
-        if (TryGetComponent<PlayerWallet>(out var wallet))
-            GameManager.Instance.CurrentRun.Coins = wallet.Coins;
+        if (!CompareTag("Player")) return;
         if (TryGetComponent<PlayerInput>(out var input)) input.enabled = false;
         if (TryGetComponent<PlayerMovement>(out var movement)) movement.enabled = false;
         if (TryGetComponent<PlayerShoot>(out var shoot)) shoot.enabled = false;
