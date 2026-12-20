@@ -144,6 +144,7 @@ namespace ChaosArena.Shared
                 ["duel.defeat"] = new("DEFEAT", "ПОРАЖЕНИЕ", "YENİLGİ"),
                 ["duel.choose"] = new("Choose a move.\nThe other goes to your rival.", "Выбери приём.\nВторой достанется сопернику.", "Bir hamle seç.\nDiğeri rakibine gider."),
                 ["duel.start"] = new("DUEL", "ДУЭЛЬ", "DÜELLO"),
+                ["inventory.power"] = new("Power {0}/10", "Сила {0}/10", "Güç {0}/10"),
                 ["duel.rival"] = new("Gladiator", "Гладиатор", "Gladyatör"),
                 ["duel.use"] = new("Use", "Приём", "Kullan"),
                 ["inventory.title"] = new("INVENTORY", "ИНВЕНТАРЬ", "ENVANTER"),

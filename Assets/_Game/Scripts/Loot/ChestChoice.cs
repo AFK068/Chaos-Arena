@@ -29,7 +29,15 @@ public sealed class ChestChoice : MonoBehaviour
         var drop = LootPool.Shared.Spawn(item, transform.position + Vector3.right * offset);
         var otherLabel = other.GetComponent<ProximityLabel>();
         drop.GetComponent<ProximityLabel>().Hint = () =>
-            LocalizationService.FormatText(LocalizationCatalog.GladiatorGets, otherLabel.ItemName);
+        {
+            var rival = GameManager.Instance.GladiatorInventory;
+            var removed = rival.WeakestWhenFull();
+            int score = ItemRating.Score(otherLabel.ContentKey, rival.Items, removed);
+            string reward = $"{otherLabel.ItemName} ({score}/10)";
+            if (removed == null) return LocalizationService.FormatText(LocalizationCatalog.GladiatorGets, reward);
+            string lost = $"{removed.GetComponent<ProximityLabel>().ItemName} ({ItemRating.Score(removed, rival.Items)}/10)";
+            return LocalizationService.GetText("duel.rival") + $"\n+ {reward}\n- {lost}";
+        };
         var pickup = drop.GetComponent<InteractablePickup>();
         pickup.RequireContact = true;
         return pickup;

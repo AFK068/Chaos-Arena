@@ -15,8 +15,12 @@ public sealed class FighterInventory
         public readonly Sprite Icon;
         public readonly string Kind, Title, Description;
 
-        public Entry(GameObject item) : this(item.GetComponent<SpriteRenderer>().sprite, "inventory.item",
-            item.GetComponent<ProximityLabel>().ContentKey) { }
+        public Entry(GameObject item, IReadOnlyList<GameObject> gear, GameObject removed = null)
+            : this(item.GetComponent<SpriteRenderer>().sprite, "inventory.item", item.GetComponent<ProximityLabel>().ContentKey)
+        {
+            int score = ItemRating.Score(item.GetComponent<ProximityLabel>().ContentKey, gear, removed);
+            Kind = LocalizationService.FormatText("inventory.power", score);
+        }
 
         public Entry(Sprite icon, string kind, string key)
         {
@@ -50,10 +54,10 @@ public sealed class FighterInventory
         if (actor.TryGetComponent<DuelFighter>(out var fighter))
             Entries.Add(new Entry(fighter.Move.icon, "inventory.move", fighter.Move.key));
 
-        foreach (var item in hero ? run.PlayerInventory.Items : LootPool.Shared.Items)
+        var gear = hero ? run.PlayerInventory.Items : run.GladiatorInventory.Items;
+        foreach (var item in gear)
         {
-            if (!hero && !run.GladiatorInventory.Contains(item)) continue;
-            Entries.Add(new Entry(item));
+            Entries.Add(new Entry(item, gear));
 
             // Before landing, read upgrades without spawning an actor or triggering pickup effects.
             if (!preview) continue;

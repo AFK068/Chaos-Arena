@@ -7,6 +7,7 @@ using UnityEngine.UI;
 public sealed partial class InventoryPanel
 {
     private RectTransform _swap;
+    private GameObject _incoming;
     private Action<int> _confirmSwap;
     private int _swapOpenedFrame;
     private readonly Image[] _slots = new Image[Slots];
@@ -33,7 +34,7 @@ public sealed partial class InventoryPanel
                 117f / detail.texture.width, 12f / detail.texture.height);
             _roles[i] = Label(_swap, "Action", x + 132, 45, 114, 13, 37, i == 0 ? Gold : Teal, TextAlignmentOptions.Left);
             _titles[i] = Label(_swap, "Item title", x + 132, 61, 114, 17, 28, Cream, TextAlignmentOptions.Left, true);
-            _effects[i] = Label(_swap, "Item effect", x + 132, 87, 114, 32, 36, Muted, TextAlignmentOptions.TopLeft);
+            _effects[i] = Label(_swap, "Item effect", x + 132, 87, 114, 32, 34, Muted, TextAlignmentOptions.TopLeft);
             _titles[i].textWrappingMode = _effects[i].textWrappingMode = TextWrappingModes.Normal;
         }
 
@@ -81,8 +82,7 @@ public sealed partial class InventoryPanel
     {
         _swapOpenedFrame = Time.frameCount;
         _confirmSwap = confirm;
-        _roles[0].text = Text("drop");
-        _roles[1].text = Text("take");
+        _incoming = incoming;
         _chooseSlot.text = Text("chooseSlot");
         _cancel.text = Text("cancel");
         _replace.text = Text("replace");
@@ -92,7 +92,6 @@ public sealed partial class InventoryPanel
         _replace.rectTransform.offsetMax = new Vector2(rightEdge * 4, _replace.rectTransform.offsetMax.y);
         var items = GameManager.Instance.PlayerInventory.Items;
         for (int i = 0; i < Slots; i++) _icons[i].sprite = items[i].GetComponent<SpriteRenderer>().sprite;
-        ShowItem(1, incoming);
         SelectSwap(0);
         Show(true);
     }
@@ -105,12 +104,14 @@ public sealed partial class InventoryPanel
             _slots[i].sprite = i == slot ? _skin.gold : _skin.slot;
             _slots[i].rectTransform.localScale = Vector3.one * (i == slot ? 1.1f : 0.9f);
         }
-        ShowItem(0, GameManager.Instance.PlayerInventory.Items[slot]);
+        var items = GameManager.Instance.PlayerInventory.Items;
+        ShowItem(0, new FighterInventory.Entry(items[slot], items));
+        ShowItem(1, new FighterInventory.Entry(_incoming, items, items[slot]));
     }
 
-    private void ShowItem(int side, GameObject item)
+    private void ShowItem(int side, FighterInventory.Entry entry)
     {
-        var entry = new FighterInventory.Entry(item);
+        _roles[side].text = $"{Text(side == 0 ? "drop" : "take")}  ·  {entry.Kind}";
         _portraits[side].sprite = entry.Icon;
         _titles[side].text = entry.Title;
         _effects[side].text = entry.Description.Contains('\n') ? entry.Description : entry.Description.Replace(" · ", "\n");

@@ -52,11 +52,17 @@ public class LabelUI : MonoBehaviour
         // The catalog keeps the full story between the name and the effect.
         var content = _currentLabel.LabelText;
         var sections = content.Split("\n\n");
+        var title = sections[0];
+        if (_currentLabel.TryGetComponent<IEquipmentEffect>(out _) && GameManager.Instance != null)
+        {
+            int score = ItemRating.Score(_currentLabel.ContentKey, GameManager.Instance.PlayerInventory.Items);
+            title += $"\n<size=16>{LocalizationService.FormatText("inventory.power", score)}</size>";
+        }
         _text.text = sections.Length < 2 ? content
-            : $"<color=#FFBC62><size=21>{sections[0]}</size></color>\n{sections[^1]}";
+            : $"<color=#FFBC62><size=21>{title}</size></color>\n{sections[^1]}";
         var hint = _currentLabel.Hint?.Invoke();
         if (!string.IsNullOrEmpty(hint))
-            _text.text += $"\n<color=#FFBC62>{hint}</color>";
+            _text.text += $"\n<color=#FFBC62><size=17>{hint}</size></color>";
         var size = _text.GetPreferredValues(_text.text, MaxTextWidth, Mathf.Infinity);
         _labelRect.sizeDelta = new Vector2(Mathf.Ceil(size.x), Mathf.Ceil(size.y));
     }
