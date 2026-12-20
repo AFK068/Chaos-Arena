@@ -40,6 +40,13 @@ public sealed class MobileAutoAimController : MonoBehaviour
         if (!_gameplayActive)
             return;
 
+        if (_shoot.Rival != null)
+        {
+            var offset = _shoot.Rival.transform.position - transform.position;
+            _shoot.SetMobileAutoAimDirection(_shoot.Rival.Fighting ? offset.normalized : Vector3.zero);
+            return;
+        }
+
         var camera = GetCamera();
         if (camera == null)
         {

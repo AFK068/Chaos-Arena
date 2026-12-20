@@ -27,6 +27,7 @@ public sealed class MobileControlsController : MonoBehaviour
 
     private PlayerMovement _movement;
     private PlayerInteractor _interactor;
+    private DuelFighter _duelist;
     private PauseMenu _pauseMenu;
     private MobileAutoAimController _autoAim;
     private GameObject _overlay;
@@ -116,7 +117,7 @@ public sealed class MobileControlsController : MonoBehaviour
         _dashButtonRect = CreateButton("DashButton", LocalizationCatalog.MobileDash,
             new Vector2(ActionButtonWidth, ActionButtonHeight), () => _movement?.TryMobileDash(), MobileButtonStyle.Action);
         _interactButtonRect = CreateButton("InteractButton", LocalizationCatalog.MobileInteract,
-            new Vector2(ActionButtonWidth, ActionButtonHeight), () => _interactor?.TryInteract(), MobileButtonStyle.Action);
+            new Vector2(ActionButtonWidth, ActionButtonHeight), Interact, MobileButtonStyle.Action);
         _pauseButtonRect = CreatePauseButton();
         ApplyHandLayout();
     }
@@ -298,10 +299,25 @@ public sealed class MobileControlsController : MonoBehaviour
         UpdateVisibility();
     }
 
+    public void BindDuel(DuelFighter fighter)
+    {
+        _duelist = fighter;
+        OnLanguageChanged(null);
+    }
+
+    private void Interact()
+    {
+        if (_duelist != null) _duelist.TryCast();
+        else _interactor?.TryInteract();
+    }
+
     private void OnLanguageChanged(string _)
     {
         foreach (var label in _localizedLabels)
-            label.Text.text = LocalizationService.GetText(label.Key);
+        {
+            bool cast = _duelist != null && label.Key == LocalizationCatalog.MobileInteract;
+            label.Text.text = LocalizationService.GetText(cast ? "duel.use" : label.Key);
+        }
     }
 
     private static RectTransform CreateRect(string name, Transform parent)
