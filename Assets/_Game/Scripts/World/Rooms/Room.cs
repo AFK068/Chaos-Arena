@@ -87,7 +87,7 @@ public class Room : MonoBehaviour
 
         Ally = Instantiate(gladiatorPrefab, landing, Quaternion.identity, FloorManager.RuntimeRoot);
         AllyArrived = true;
-        yield return Ally.Arrive((Vector2)Center - landing, GameManager.Instance.GladiatorInventory);
+        yield return Ally.Arrive((Vector2)Center - landing, GameManager.Instance.GladiatorInventory.Items);
         SpawnEffect.Play(Center, 2.5f);
         yield return new WaitForSeconds(0.45f);
         SpawnEnemies();
@@ -130,7 +130,7 @@ public class Room : MonoBehaviour
         if (Ally == null || !Ally.gameObject.activeSelf)
         {
             Ally = Instantiate(gladiatorPrefab, waitingSpot, Quaternion.identity, FloorManager.RuntimeRoot);
-            Ally.Equip(GameManager.Instance.GladiatorInventory);
+            Ally.Equip(GameManager.Instance.GladiatorInventory.Items);
         }
         Ally.StandDown();
         Ally.GetComponent<Rigidbody2D>().position = waitingSpot;

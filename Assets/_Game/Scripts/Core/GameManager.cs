@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using System.Collections.Generic;
 
 public class GameManager : MonoBehaviour
 {
@@ -12,7 +11,7 @@ public class GameManager : MonoBehaviour
 
     public RunStats CurrentRun { get; } = new RunStats();
     public ItemInventory PlayerInventory { get; } = new();
-    public HashSet<GameObject> GladiatorInventory { get; } = new();
+    public GladiatorLoadout GladiatorInventory { get; } = new();
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Bootstrap()
