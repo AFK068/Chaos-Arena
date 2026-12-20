@@ -7,6 +7,7 @@ public sealed class PlayerProjectileLoadout : MonoBehaviour
     [SerializeField, Min(0)] private float droppedPickupCooldown = 0.5f;
 
     public ProjectileDefinition Current => current;
+    public void Restore(ProjectileDefinition saved) => current = saved;
 
     public bool CanSwapTo(ProjectileDefinition next) => next != null && next != current;
 

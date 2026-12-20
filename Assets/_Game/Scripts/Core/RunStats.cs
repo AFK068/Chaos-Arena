@@ -14,13 +14,13 @@ public class RunStats
 
     public float Duration => _finalDuration >= 0f ? _finalDuration : Time.time - StartTime;
 
-    public void Reset()
+    public void Reset(int floor = 1, int kills = 0, float elapsed = 0)
     {
         Result = DuelResult.None;
-        Floor = 1;
+        Floor = floor;
         Coins = 0;
-        Kills = 0;
-        StartTime = Time.time;
+        Kills = kills;
+        StartTime = Time.time - elapsed;
         _finalDuration = -1f;
     }
 

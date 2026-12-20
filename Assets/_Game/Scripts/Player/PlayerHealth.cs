@@ -18,6 +18,7 @@ public sealed class PlayerHealth : MonoBehaviour
     public event System.Action OnPlayerDied;
 
     public int CurrentHealth { get; private set; }
+    public int BaseMaxHealth => maxHealth;
     public int MaxHealth
     {
         get
@@ -78,6 +79,13 @@ public sealed class PlayerHealth : MonoBehaviour
     }
 
     public void PrepareForDuel() => Restore(3);
+
+    public void RestoreRun(int maximum, int current)
+    {
+        maxHealth = Mathf.Clamp(maximum, 1, absoluteMaxHealth);
+        CurrentHealth = Mathf.Clamp(current, 1, MaxHealth);
+        Changed?.Invoke();
+    }
 
     public void FinishDuel()
     {

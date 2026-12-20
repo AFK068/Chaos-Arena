@@ -17,6 +17,12 @@ public class ShardOfRageBuff : MonoBehaviour
     private const float StackBonusFactor = 1.05f;
 
     private int _stacks;
+    public int Stacks => _stacks;
+
+    public void Restore(int stacks)
+    {
+        for (int i = _stacks; i < Mathf.Min(stacks, MaxStacks); i++) OnKill();
+    }
     private PlayerShoot _shoot;
     private PlayerHealth _health;
 

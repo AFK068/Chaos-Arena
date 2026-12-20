@@ -7,6 +7,7 @@ public sealed class LootPool : ScriptableObject
 
     [Header("Chests and shops")]
     [SerializeField] private ProjectilePickup projectilePickup;
+    [SerializeField] private ProjectileDefinition defaultProjectile;
     [SerializeField] private ProjectileDefinition[] projectiles;
     [SerializeField] private GameObject[] items;
 
@@ -29,6 +30,25 @@ public sealed class LootPool : ScriptableObject
     public GameObject[] GuaranteedItems => guaranteedItems;
     public IReadOnlyList<GameObject> Items => items;
     public IReadOnlyList<GameObject> ShopExtras => additionalItemPool;
+    public IReadOnlyList<ProjectileDefinition> Projectiles => projectiles;
+
+    // Asset names survive a restart and don't depend on the order in the inspector.
+    private Dictionary<string, Object> _byName;
+
+    public Object Find(string id)
+    {
+        if (string.IsNullOrEmpty(id)) return null;
+        if (_byName == null)
+        {
+            _byName = new Dictionary<string, Object> { [defaultProjectile.name] = defaultProjectile };
+            foreach (var item in items) _byName[item.name] = item;
+            foreach (var shot in projectiles) _byName[shot.name] = shot;
+            foreach (var extra in additionalItemPool) _byName[extra.name] = extra;
+            foreach (var entry in Resources.Load<CoinDropConfig>("CoinDropConfig").coinPool)
+                _byName[entry.prefab.name] = entry.prefab;
+        }
+        return _byName.GetValueOrDefault(id);
+    }
 
     public List<GameObject> ChestItems(GameManager run)
     {

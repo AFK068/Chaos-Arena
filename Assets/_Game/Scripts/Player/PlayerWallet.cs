@@ -6,6 +6,13 @@ public sealed class PlayerWallet : MonoBehaviour
     public int Collected { get; private set; }
     public event System.Action<int> Changed;
 
+    public void Restore(int coins, int collected)
+    {
+        Coins = coins;
+        Collected = collected;
+        Changed?.Invoke(Coins);
+    }
+
     public void AddCoins(int amount)
     {
         if (amount <= 0) return;
