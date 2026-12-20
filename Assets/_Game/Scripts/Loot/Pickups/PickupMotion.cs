@@ -9,6 +9,7 @@ public static class PickupMotion
         if (player != null)
             foreach (var effect in item.GetComponents<IPickupEffect>())
                 effect.OnPickup(player);
+        GroundLoot.Collected(item);
         Object.Destroy(item);
     }
 

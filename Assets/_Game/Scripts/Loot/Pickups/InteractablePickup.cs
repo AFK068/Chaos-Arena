@@ -54,7 +54,10 @@ public class InteractablePickup : MonoBehaviour, IInteractable
             Item.GetComponent<IEquipmentEffect>().OnPickup(player);
         }
 
+        if (Item == null && price > 0)
+            foreach (var effect in GetComponents<IPickupEffect>()) effect.OnPickup(player);
         OnPurchased?.Invoke();
+        GroundLoot.Collected(gameObject);
         StartCoroutine(Collect(player));
     }
 
@@ -66,6 +69,7 @@ public class InteractablePickup : MonoBehaviour, IInteractable
         drop.GetComponent<InteractablePickup>()._availableAt = Time.time + 0.45f;
         var target = transform.position;
         if ((target - origin).sqrMagnitude < 0.25f) target = origin + Vector3.down * 0.65f;
+        GroundLoot.Track(drop, removed, target);
         ItemDrop.Throw(drop, target);
     }
 
@@ -73,7 +77,7 @@ public class InteractablePickup : MonoBehaviour, IInteractable
 
     private IEnumerator Collect(GameObject player)
     {
-        if (Item != null)
+        if (Item != null || price > 0)
         {
             yield return PickupMotion.Fly(gameObject, player.transform, attractSpeed, destroyDistance, 1f);
             Destroy(gameObject);

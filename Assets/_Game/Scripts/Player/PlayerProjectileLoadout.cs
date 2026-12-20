@@ -15,7 +15,11 @@ public sealed class PlayerProjectileLoadout : MonoBehaviour
     {
         if (!CanSwapTo(next)) return;
         if (current != null)
-            LootPool.Shared.DropProjectile(current, (Vector2)transform.position + dropOffset, droppedPickupCooldown);
+        {
+            var position = (Vector2)transform.position + dropOffset;
+            var drop = LootPool.Shared.DropProjectile(current, position, droppedPickupCooldown);
+            GroundLoot.Track(drop.gameObject, current, position);
+        }
         current = next;
     }
 }

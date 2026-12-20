@@ -35,6 +35,7 @@ public sealed class ProjectilePickup : MonoBehaviour, IInteractable
         _taken = true;
         interactor.GetComponent<PlayerProjectileLoadout>().SwapProjectile(_definition);
         OnPurchased?.Invoke();
+        GroundLoot.Collected(gameObject);
         Destroy(gameObject);
     }
 

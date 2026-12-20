@@ -16,12 +16,30 @@ public sealed class ChestChoice : MonoBehaviour
 
         var first = items[0];
         var second = items[1];
+        var save = FloorManager.Instance.Checkpoint;
+        save.chestOpened = true;
+        save.choice = new[] { first.name, second.name };
+        Offer(first, second);
+        PickupNotificationUI.Show(LocalizationCatalog.ChooseItem);
+        return true;
+    }
+
+    private void Start()
+    {
+        var save = FloorManager.Instance.Checkpoint;
+        if (!save.chestOpened) return;
+        if (save.choice.Length == 2)
+            Offer((GameObject)LootPool.Shared.Find(save.choice[0]), (GameObject)LootPool.Shared.Find(save.choice[1]));
+        gameObject.SetActive(false);
+        Destroy(gameObject);
+    }
+
+    private void Offer(GameObject first, GameObject second)
+    {
         var left = Spawn(first, second, -Spacing);
         var right = Spawn(second, first, Spacing);
         left.OnPurchased += () => Take(first, second, right.gameObject);
         right.OnPurchased += () => Take(second, first, left.gameObject);
-        PickupNotificationUI.Show(LocalizationCatalog.ChooseItem);
-        return true;
     }
 
     private InteractablePickup Spawn(GameObject item, GameObject other, float offset)
@@ -45,6 +63,7 @@ public sealed class ChestChoice : MonoBehaviour
 
     private static void Take(GameObject hero, GameObject gladiator, GameObject unused)
     {
+        FloorManager.Instance.Checkpoint.choice = System.Array.Empty<string>();
         GameManager.Instance.GladiatorInventory.Add(gladiator);
         unused.SetActive(false);
         Destroy(unused);

@@ -23,6 +23,7 @@ public class CoinDrop : MonoBehaviour
         if (prefab == null) return;
         var instance = Instantiate(prefab, position, Quaternion.identity, FloorManager.RuntimeRoot);
         var target = position + (Vector3)(Random.insideUnitCircle.normalized * spawnRadius);
+        GroundLoot.Track(instance, prefab, target);
         ItemDrop.Throw(instance, target);
     }
 

@@ -53,14 +53,13 @@ public class Chest : MonoBehaviour, IInteractable
 
     private void SpawnDrops(bool rollItem)
     {
-        var drops = new List<GameObject>();
-        var parent = FloorManager.RuntimeRoot;
+        var drops = new List<Object>();
 
         var guaranteed = (guaranteedItems != null && guaranteedItems.Length > 0) ? guaranteedItems : LootPool.Shared.GuaranteedItems;
         if (guaranteed != null)
             foreach (var item in guaranteed)
                 if (item != null)
-                    drops.Add(Instantiate(item, transform.position, Quaternion.identity, parent));
+                    drops.Add(item);
 
         if (rollItem && Random.value <= itemDropChance)
         {
@@ -68,7 +67,7 @@ public class Chest : MonoBehaviour, IInteractable
             if (available.Count > 0)
             {
                 var item = available[Random.Range(0, available.Count)];
-                drops.Add(LootPool.Shared.Spawn(item, transform.position));
+                drops.Add(item);
             }
         }
 
@@ -76,7 +75,7 @@ public class Chest : MonoBehaviour, IInteractable
         {
             int count = Random.Range(minCoins, maxCoins + 1);
             for (int i = 0; i < count; i++)
-                drops.Add(Instantiate(coinPrefab, transform.position, Quaternion.identity, parent));
+                drops.Add(coinPrefab);
         }
 
         if (drops.Count == 0) return;
@@ -90,7 +89,9 @@ public class Chest : MonoBehaviour, IInteractable
                 Mathf.Cos(rad) * dropRadius,
                 Mathf.Sin(rad) * dropRadius, 0f);
 
-            ItemDrop.Throw(drops[i], target, dropDuration);
+            var drop = LootPool.Shared.Spawn(drops[i], transform.position);
+            GroundLoot.Track(drop, drops[i], target);
+            ItemDrop.Throw(drop, target, dropDuration);
         }
     }
 
@@ -120,6 +121,7 @@ public class Chest : MonoBehaviour, IInteractable
         {
             bool hasChoice = TryGetComponent<ChestChoice>(out var choice) && choice.Open();
             SpawnDrops(rollItem: !hasChoice);
+            FloorManager.Instance.RequestSave();
         }
 
         yield return new WaitForSeconds(destroyDelay);
