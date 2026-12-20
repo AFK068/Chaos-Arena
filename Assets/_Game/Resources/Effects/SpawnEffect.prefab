@@ -57,6 +57,7 @@ MonoBehaviour:
   - {fileID: 8359197249225859400, guid: fa47112729ea34be8924c4ed01187c03, type: 3}
   fps: 12
   autoResizeCollider: 0
+  destroyAfterPlay: 1
 --- !u!212 &5109040448062599086
 SpriteRenderer:
   serializedVersion: 2
@@ -116,4 +117,3 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
-  destroyAfterPlay: 1
