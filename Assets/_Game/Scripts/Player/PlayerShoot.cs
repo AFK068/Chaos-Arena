@@ -24,6 +24,15 @@ public sealed class PlayerShoot : MonoBehaviour
     private Vector2 Aim => manualShootDir.sqrMagnitude >= 0.01f ? manualShootDir : mobileAutoAimDir;
     public bool IsShooting => Aim.sqrMagnitude >= 0.01f;
 
+    public void CeaseFire()
+    {
+        enabled = false;
+        manualShootDir = mobileAutoAimDir = Vector2.zero;
+        _fireTimer = 0f;
+        foreach (var shot in _projectiles.GetComponentsInChildren<Projectile>())
+            _pool.Release(shot);
+    }
+
     private void Awake()
     {
         _movement = GetComponent<PlayerMovement>();
@@ -44,7 +53,8 @@ public sealed class PlayerShoot : MonoBehaviour
     }
 
     public void OnShoot(InputAction.CallbackContext context) =>
-        manualShootDir = Vector2.ClampMagnitude(context.ReadValue<Vector2>(), 1f);
+        SetAimDirection(context.ReadValue<Vector2>());
+    public void SetAimDirection(Vector2 direction) => manualShootDir = Vector2.ClampMagnitude(direction, 1f);
     public void SetMobileAutoAimDirection(Vector2 direction) => mobileAutoAimDir = Vector2.ClampMagnitude(direction, 1f);
 
     public void ModifyFireRate(float multiplier) => fireRate *= multiplier;

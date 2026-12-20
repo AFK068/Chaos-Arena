@@ -25,6 +25,9 @@ public class PlayerMovement : MonoBehaviour
 
     private bool _isFacingRight = true;
     private bool _isDashing;
+    private bool _locked;
+    private float _slowUntil;
+    private float _slowFactor;
 
     private int _currentCharges;
     private float _speedMultiplier = 1f;
@@ -33,6 +36,7 @@ public class PlayerMovement : MonoBehaviour
 
     public int DashCharges => dashCharges;
     public int AvailableCharges => _currentCharges;
+    public bool IsDashing => _isDashing;
 
     private void Awake()
     {
@@ -40,6 +44,12 @@ public class PlayerMovement : MonoBehaviour
         _animator = GetComponent<Animator>();
         _playerShoot = GetComponent<PlayerShoot>();
         _currentCharges = dashCharges;
+    }
+
+    public void RefillDashCharges()
+    {
+        _currentCharges = dashCharges;
+        _recoveryTimer = 0f;
     }
 
     public bool RestoreDashCharge()
@@ -67,14 +77,15 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (_isDashing) return;
+        if (_isDashing || _locked) return;
 
-        _rb.linearVelocity = _moveInput * (moveSpeed * _speedMultiplier);
+        float slow = Time.time < _slowUntil ? _slowFactor : 1f;
+        _rb.linearVelocity = _moveInput * (moveSpeed * _speedMultiplier * slow);
 
         if (_playerShoot != null && !_playerShoot.IsShooting && _moveInput.sqrMagnitude > 0.01f)
             _lastFacingDirection = _moveInput.normalized;
 
-        UpdateAnimation();
+        if (_animator != null) UpdateAnimation();
     }
 
     private void UpdateAnimation()
@@ -134,23 +145,48 @@ public class PlayerMovement : MonoBehaviour
         TryDash(new Vector2(direction.X, direction.Y));
     }
 
-    private void TryDash(Vector2 direction)
+    public void TryDash(Vector2 direction)
     {
-        if (Time.timeScale == 0f) return;
+        if (Time.timeScale == 0f || _locked) return;
         if (_isDashing || _currentCharges <= 0 || direction.sqrMagnitude < 0.01f) return;
 
         _currentCharges--;
         AudioManager.Instance?.PlaySfx(SfxCue.Dash);
-        StartCoroutine(DashRoutine(direction));
+        Burst(direction, dashSpeed, dashDuration);
     }
 
-    private IEnumerator DashRoutine(Vector2 direction)
+    public void SetLocked(bool locked)
+    {
+        _locked = locked;
+        if (!locked) return;
+        StopAllCoroutines();
+        _isDashing = false;
+        trail.emitting = false;
+        _rb.linearVelocity = Vector2.zero;
+        ClearMoveInput();
+        if (_animator != null) UpdateAnimation();
+    }
+
+    public void Slow(float factor, float seconds)
+    {
+        _slowFactor = factor;
+        _slowUntil = Time.time + seconds;
+    }
+
+    public void Burst(Vector2 direction, float speed, float duration)
+    {
+        if (_locked) return;
+        StopAllCoroutines();
+        StartCoroutine(DashRoutine(direction * speed, duration));
+    }
+
+    private IEnumerator DashRoutine(Vector2 velocity, float duration)
     {
         _isDashing = true;
         trail.emitting = true;
-        _rb.linearVelocity = direction * dashSpeed;
+        _rb.linearVelocity = velocity;
 
-        yield return new WaitForSeconds(dashDuration);
+        yield return new WaitForSeconds(duration);
 
         trail.emitting = false;
         _isDashing = false;
