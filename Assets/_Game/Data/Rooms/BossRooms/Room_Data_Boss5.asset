@@ -21,5 +21,9 @@ MonoBehaviour:
   - prefab: {fileID: 3323176362265702555, guid: 650ecdc299d40477cba33017b9e56bd0, type: 3}
     count: 1
   chestCount: 1
-  bossDropPool: []
-  bossDropCount: 1
+  leftMove:
+    key: boss.move.Fault
+    icon: {fileID: 464102469, guid: 91d41c9e83f194adfb8d65ab329c7647, type: 3}
+  rightMove:
+    key: boss.move.Rift
+    icon: {fileID: -1881295885, guid: 91d41c9e83f194adfb8d65ab329c7647, type: 3}

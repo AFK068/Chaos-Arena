@@ -21,6 +21,18 @@ public class RoomData : ScriptableObject
 
     // Chest
     public int chestCount = 1;
+
+    [Header("Boss rewards")]
+    public BossMove leftMove;
+    public BossMove rightMove;
+}
+
+[Serializable]
+public struct BossMove
+{
+    public string key;
+    public Sprite icon;
+    public string Name => ChaosArena.Shared.LocalizationService.GetText(key).Split('\n')[0];
 }
 
 [Serializable]
