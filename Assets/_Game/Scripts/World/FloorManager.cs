@@ -110,7 +110,7 @@ public class FloorManager : MonoBehaviour
 
         Direction entryDir = FloorNode.Opposite(fromDirection);
         player.position = targetRoom.GetEntryPosition(entryDir);
-        cameraFollow.PanToRoom(targetRoom.Center);
+        cameraFollow.PanToRoom(targetRoom);
         EnterRoom(targetRoom);
 
         _transitioning = false;

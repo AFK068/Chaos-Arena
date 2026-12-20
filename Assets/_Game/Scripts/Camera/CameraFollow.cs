@@ -5,7 +5,13 @@ public class CameraFollow : MonoBehaviour
 {
     [SerializeField] private float panSpeed = 6f;
     [SerializeField] private float verticalOffset;
+    [SerializeField] private ArenaStands sideStands;
+    [SerializeField] private float bossSize = 9.65f;
 
+    private Camera _camera;
+    private GameObject _bossBackdrop;
+    private float _normalSize;
+    private float _targetSize;
     private Vector2Int _screen;
     private bool _transitioning;
     private Vector3 _target;
@@ -14,20 +20,30 @@ public class CameraFollow : MonoBehaviour
     private float _shakeMagnitude;
     private Vector3 _appliedShakeOffset;
 
+    private void Awake()
+    {
+        _camera = GetComponent<Camera>();
+        _normalSize = _camera.orthographicSize;
+    }
+
     public void Shake(float duration, float magnitude)
     {
         _shakeTimeRemaining = duration;
         _shakeMagnitude = magnitude;
     }
 
-    public void PanToRoom(Vector3 roomCenter)
+    public void PanToRoom(Room room)
     {
-        _target = CameraPosition(roomCenter);
+        if (room.BossBackdrop) _bossBackdrop = room.BossBackdrop;
+        _targetSize = room.BossBackdrop ? bossSize : _normalSize;
+        _target = CameraPosition(room.Center);
         _transitioning = true;
     }
 
     public void SnapToRoom(Vector3 roomCenter)
     {
+        SetZoom(_normalSize);
+        _bossBackdrop = null;
         transform.position = CameraPosition(roomCenter);
         _appliedShakeOffset = Vector3.zero;
         _transitioning = false;
@@ -36,11 +52,21 @@ public class CameraFollow : MonoBehaviour
     private Vector3 CameraPosition(Vector3 center) =>
         new(center.x, center.y + verticalOffset, transform.position.z);
 
+    private void SetZoom(float size)
+    {
+        _camera.orthographicSize = size;
+        // The oversized stands overlap adjacent rooms. Swap them halfway through the pan.
+        bool showArena = size > (_normalSize + bossSize) * 0.5f;
+        if (_bossBackdrop && _bossBackdrop.activeSelf != showArena)
+            _bossBackdrop.SetActive(showArena);
+        if (sideStands) sideStands.enabled = !showArena;
+    }
+
     private void FitArena(int width, int height)
     {
         _screen = new Vector2Int(width, height);
         if (width <= 0 || height <= 0) return;
-        GetComponent<Camera>().rect = HudLayout.Viewport((float)width / height);
+        _camera.rect = HudLayout.Viewport((float)width / height);
     }
 
     private void LateUpdate()
@@ -54,10 +80,13 @@ public class CameraFollow : MonoBehaviour
 
         if (_transitioning)
         {
-            transform.position = Vector3.Lerp(transform.position, _target, panSpeed * Time.deltaTime);
+            float t = panSpeed * Time.deltaTime;
+            transform.position = Vector3.Lerp(transform.position, _target, t);
+            SetZoom(Mathf.Lerp(_camera.orthographicSize, _targetSize, t));
             if (Vector3.Distance(transform.position, _target) < 0.05f)
             {
                 transform.position = _target;
+                SetZoom(_targetSize);
                 _transitioning = false;
             }
         }

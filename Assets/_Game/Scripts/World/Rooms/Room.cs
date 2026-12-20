@@ -6,12 +6,16 @@ public enum RoomState { Unvisited, Active, Cleared }
 public class Room : MonoBehaviour
 {
     [SerializeField] private Colosseum arena;
+    [SerializeField] private ArenaReturn returnMarker;
+    [SerializeField] private Gladiator gladiatorPrefab;
     // Точки появления игрока при входе с каждой стороны: [0]=North [1]=South [2]=East [3]=West
     [SerializeField] private Transform[] entryPoints = new Transform[4];
 
     public RoomState State { get; private set; } = RoomState.Unvisited;
     public FloorNode Node { get; private set; }
+    public Gladiator Ally { get; private set; }
     public Vector3 Center => transform.position;
+    public GameObject BossBackdrop => Node.type == RoomType.Boss ? arena.gameObject : null;
 
     public static event System.Action EnemyKilled;
     public event System.Action OnLeft;
@@ -39,6 +43,8 @@ public class Room : MonoBehaviour
     {
         Node = node;
         arena.Initialize(node);
+        returnMarker?.Initialize(node);
+        BossBackdrop?.SetActive(false);
     }
 
     public void OnRoomEntered()

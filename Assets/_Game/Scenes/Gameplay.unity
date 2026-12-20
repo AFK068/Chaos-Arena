@@ -1661,6 +1661,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CameraFollow
   panSpeed: 6
   verticalOffset: 0.65
+  sideStands: {fileID: 1840366740}
+  bossSize: 9.65
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
