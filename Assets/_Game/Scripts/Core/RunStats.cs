@@ -1,7 +1,10 @@
 using UnityEngine;
 
+public enum DuelResult { None, Victory, Defeat }
+
 public class RunStats
 {
+    public DuelResult Result;
     public int Floor;
     public int Coins;
     public int Kills;
@@ -13,6 +16,7 @@ public class RunStats
 
     public void Reset()
     {
+        Result = DuelResult.None;
         Floor = 1;
         Coins = 0;
         Kills = 0;
@@ -22,6 +26,6 @@ public class RunStats
 
     public void StopTimer()
     {
-        _finalDuration = Time.time - StartTime;
+        if (_finalDuration < 0f) _finalDuration = Time.time - StartTime;
     }
 }

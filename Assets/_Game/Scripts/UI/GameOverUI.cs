@@ -3,6 +3,7 @@ using TMPro;
 
 public class GameOverUI : MonoBehaviour
 {
+    [SerializeField] private LocalizedText title;
     [SerializeField] private TMP_Text floorValue;
     [SerializeField] private TMP_Text coinsValue;
     [SerializeField] private TMP_Text killsValue;
@@ -11,6 +12,8 @@ public class GameOverUI : MonoBehaviour
     void Start()
     {
         var run = GameManager.Instance.CurrentRun;
+        if (run.Result == DuelResult.Victory) title.SetKey("duel.victory");
+        if (run.Result == DuelResult.Defeat) title.SetKey("duel.defeat");
         if (floorValue != null) floorValue.text = run.Floor.ToString();
         if (coinsValue != null) coinsValue.text = run.Coins.ToString();
         if (killsValue != null) killsValue.text = run.Kills.ToString();

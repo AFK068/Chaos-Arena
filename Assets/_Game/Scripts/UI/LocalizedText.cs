@@ -12,6 +12,12 @@ public sealed class LocalizedText : MonoBehaviour
 
     public string Key => key;
 
+    public void SetKey(string value)
+    {
+        key = value;
+        Refresh();
+    }
+
     private void Awake()
     {
         if (targetText == null)

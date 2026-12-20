@@ -833,6 +833,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 684d42182250f449199010f0f94291af, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::GameOverUI
+  title: {fileID: 2126811144}
   floorValue: {fileID: 358676074}
   coinsValue: {fileID: 210314408}
   killsValue: {fileID: 675898274}
