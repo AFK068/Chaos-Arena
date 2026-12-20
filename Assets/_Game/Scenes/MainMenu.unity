@@ -3199,6 +3199,8 @@ MonoBehaviour:
   mainPanel: {fileID: 611037320}
   settingsPanel: {fileID: 1604541120}
   statsPanel: {fileID: 680931179}
+  newRun: {fileID: 891058200}
+  resumeLettering: {fileID: 338891286, guid: 73823947260dd40829619e93e0d77c7c, type: 3}
 --- !u!114 &1013195558
 MonoBehaviour:
   m_ObjectHideFlags: 0

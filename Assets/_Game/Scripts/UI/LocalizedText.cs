@@ -44,7 +44,7 @@ public sealed class LocalizedText : MonoBehaviour
         targetText.text = LocalizationService.GetText(key);
         if (russianLettering == null) return;
 
-        bool useArtwork = LocalizationService.Language == LocalizationLanguagePolicy.Russian;
+        bool useArtwork = russianLettering.sprite != null && LocalizationService.Language == LocalizationLanguagePolicy.Russian;
         russianLettering.enabled = useArtwork;
         targetText.enabled = !useArtwork;
     }

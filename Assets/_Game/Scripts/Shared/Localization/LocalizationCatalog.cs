@@ -124,6 +124,8 @@ namespace ChaosArena.Shared
                 // proper noun.
                 [GameTitle] = new("Chaos Arena", "Арена Хаоса", "Kaos Arenası"),
                 [NewRun] = new("New Run", "Новый забег", "Yeni Koşu"),
+                ["menu.replace_run"] = new("Your save on floor {0} will be lost.", "Сохранение на этаже {0} будет потеряно.", "{0}. kattaki kaydın silinecek."),
+                ["menu.start_over"] = new("Start over", "Начать заново", "Baştan başla"),
                 [Settings] = new("Settings", "Настройки", "Ayarlar"),
                 [Quit] = new("Quit", "Выйти", "Çıkış"),
                 [BestFloor] = new("Best floor", "Лучший этаж", "En iyi kat"),
