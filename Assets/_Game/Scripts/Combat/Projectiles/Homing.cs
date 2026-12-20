@@ -13,6 +13,9 @@ public readonly struct Homing
         _minDot = Mathf.Cos(seekAngle * Mathf.Deg2Rad);
     }
 
+    public bool CanLock(Vector2 offset, Vector2 forward) =>
+        offset.sqrMagnitude <= _rangeSquared && Vector2.Dot(forward, offset.normalized) >= _minDot;
+
     public EnemyHealth FindTarget(Vector2 origin, Vector2 forward)
     {
         EnemyHealth nearest = null;
@@ -23,7 +26,7 @@ public readonly struct Homing
 
             Vector2 offset = (Vector2)enemy.transform.position - origin;
             float distance = offset.sqrMagnitude;
-            if (distance > bestDistance || Vector2.Dot(forward, offset.normalized) < _minDot) continue;
+            if (distance > bestDistance || !CanLock(offset, forward)) continue;
 
             bestDistance = distance;
             nearest = enemy;

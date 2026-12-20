@@ -23,6 +23,7 @@ public sealed class PlayerShoot : MonoBehaviour
 
     private Vector2 Aim => manualShootDir.sqrMagnitude >= 0.01f ? manualShootDir : mobileAutoAimDir;
     public bool IsShooting => Aim.sqrMagnitude >= 0.01f;
+    public DuelFighter Rival { get; set; }
 
     public void CeaseFire()
     {
@@ -96,6 +97,6 @@ public sealed class PlayerShoot : MonoBehaviour
 
     private void Fire(Vector2 direction, Homing homing = default)
     {
-        _pool.Get().Launch(_pool, _loadout.Current, shootPoint.position, direction, _damageMultiplier, homing);
+        _pool.Get().Launch(_pool, _loadout.Current, shootPoint.position, direction, _damageMultiplier, homing, Rival);
     }
 }

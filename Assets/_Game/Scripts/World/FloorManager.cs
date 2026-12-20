@@ -24,6 +24,7 @@ public class FloorManager : MonoBehaviour
     public static int FloorNumber => Instance != null ? Instance.CurrentFloor : 1;
     public static Transform Player => Instance != null ? Instance.player : GameObject.FindWithTag("Player")?.transform;
     public static Transform RuntimeRoot => Instance != null ? Instance._runtimeRoot : null;
+    public static Room CurrentRoom => Instance != null ? Instance._currentRoom : null;
 
     private List<FloorNode> _nodes;
     private readonly Dictionary<int, Room> _rooms = new();

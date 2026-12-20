@@ -67,6 +67,14 @@ public sealed class PlayerHealth : MonoBehaviour
         Changed?.Invoke();
     }
 
+    public void PrepareForDuel()
+    {
+        absoluteMaxHealth *= 3;
+        maxHealth *= 3;
+        CurrentHealth = maxHealth;
+        Changed?.Invoke();
+    }
+
     public void AddMaxHealth(int amount)
     {
         if (CurrentHealth == 0) return;
@@ -104,7 +112,7 @@ public sealed class PlayerHealth : MonoBehaviour
             body.bodyType = RigidbodyType2D.Static;
         }
 
-        StartCoroutine(DeathRoutine());
+        if (!TryGetComponent<DuelFighter>(out _)) StartCoroutine(DeathRoutine());
     }
 
     private IEnumerator DeathRoutine()

@@ -31,6 +31,9 @@ public class CursedHourglassBuff : MonoBehaviour
     private void OnDamage()
     {
         float rangeSquared = SlowRadius * SlowRadius;
+        if (TryGetComponent<DuelFighter>(out var fighter) && fighter.Fighting &&
+            (fighter.Position - fighter.Rival.Position).sqrMagnitude <= rangeSquared)
+            fighter.Rival.Movement.Slow(SlowMultiplier, SlowDuration);
         foreach (var enemy in EnemyHealth.ActiveEnemies)
         {
             if ((enemy.transform.position - transform.position).sqrMagnitude > rangeSquared) continue;

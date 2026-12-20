@@ -14,6 +14,7 @@ public sealed class Projectile : MonoBehaviour
     private HashSet<IDamageable> _hitTargets;
     private Homing _homing;
     private EnemyHealth _target;
+    private DuelFighter _rival;
     private float _nextScan;
 
     private void Awake()
@@ -23,7 +24,7 @@ public sealed class Projectile : MonoBehaviour
     }
 
     public void Launch(IObjectPool<Projectile> pool, ProjectileDefinition definition,
-        Vector3 origin, Vector2 direction, float damageMultiplier, Homing homing)
+        Vector3 origin, Vector2 direction, float damageMultiplier, Homing homing, DuelFighter rival = null)
     {
         _pool = pool;
         _definition = definition;
@@ -31,6 +32,7 @@ public sealed class Projectile : MonoBehaviour
         _expiresAt = Time.time + definition.LifeTime;
         _hitTargets?.Clear();
         _homing = homing;
+        _rival = rival;
         _target = null;
         _nextScan = 0f;
 
@@ -57,14 +59,23 @@ public sealed class Projectile : MonoBehaviour
 
         if (_homing.TurnSpeed <= 0f) return;
         Vector2 forward = _body.linearVelocity.normalized;
-        if (Time.time >= _nextScan)
+        Vector2 offset;
+        if (_rival != null)
         {
-            _nextScan = Time.time + 0.2f;
-            _target = _homing.FindTarget(_body.position, forward);
+            offset = _rival.Position - _body.position;
+            if (!_homing.CanLock(offset, forward)) return;
         }
-        if (_target == null || !_target.isActiveAndEnabled || !_target.IsAlive) return;
+        else
+        {
+            if (Time.time >= _nextScan)
+            {
+                _nextScan = Time.time + 0.2f;
+                _target = _homing.FindTarget(_body.position, forward);
+            }
+            if (_target == null || !_target.IsAlive) return;
+            offset = (Vector2)_target.transform.position - _body.position;
+        }
 
-        Vector2 offset = (Vector2)_target.transform.position - _body.position;
         float angle = Vector2.SignedAngle(forward, offset);
         float step = _homing.TurnSpeed * Time.fixedDeltaTime;
         SetDirection(Quaternion.Euler(0f, 0f, Mathf.Clamp(angle, -step, step)) * forward);
@@ -75,6 +86,7 @@ public sealed class Projectile : MonoBehaviour
         if (!isActiveAndEnabled) return;
         if (other.TryGetComponent<IDamageable>(out var target))
         {
+            if (target is DuelFighter fighter && fighter != _rival) return;
             if (_definition.Piercing)
             {
                 _hitTargets ??= new HashSet<IDamageable>();
@@ -82,7 +94,7 @@ public sealed class Projectile : MonoBehaviour
             }
 
             target.ApplyHit(_hit);
-            if (!_definition.Piercing) _pool.Release(this);
+            if (!_definition.Piercing && isActiveAndEnabled) _pool.Release(this);
         }
         else if (other.CompareTag("Wall"))
         {
