@@ -116,28 +116,22 @@ public class Room : MonoBehaviour
     {
         if (State == RoomState.Cleared) return;
         State = RoomState.Cleared;
-        arena.SetDoorsLocked(false);
+        if (Node.type != RoomType.Boss)
+        {
+            arena.SetDoorsLocked(false);
+            return;
+        }
 
-        if (Node.type == RoomType.Boss)
-            SpawnBossLoot();
-    }
-
-    private void SpawnBossLoot()
-    {
-        const float horizontalOffset = 4f;
-
-        var chestPos = Center + new Vector3(-horizontalOffset, 0f, 0f);
-        var portalPos = Center + new Vector3(horizontalOffset, 0f, 0f);
-
-        StartCoroutine(SpawnWithEffect(FloorManager.Instance.BossChestPrefab, chestPos));
-        StartCoroutine(SpawnWithEffect(FloorManager.Instance.PortalPrefab, portalPos));
-    }
-
-    private IEnumerator SpawnWithEffect(GameObject prefab, Vector3 pos)
-    {
-        if (prefab == null) yield break;
-        float delay = SpawnEffect.Play(pos, 2f);
-        if (delay > 0f) yield return new WaitForSeconds(delay);
-        Instantiate(prefab, pos, Quaternion.identity, FloorManager.RuntimeRoot);
+        if (FloorManager.Player.GetComponent<PlayerHealth>().CurrentHealth == 0) return;
+        var waitingSpot = Center + Vector3.right * 4.65f;
+        if (Ally == null || !Ally.gameObject.activeSelf)
+        {
+            Ally = Instantiate(gladiatorPrefab, waitingSpot, Quaternion.identity, FloorManager.RuntimeRoot);
+            Ally.Equip(GameManager.Instance.GladiatorInventory);
+        }
+        Ally.StandDown();
+        Ally.GetComponent<Rigidbody2D>().position = waitingSpot;
+        Physics2D.IgnoreCollision(Ally.GetComponent<Collider2D>(), FloorManager.Player.GetComponent<Collider2D>());
+        gameObject.AddComponent<BossDuel>().OfferRewards(this);
     }
 }

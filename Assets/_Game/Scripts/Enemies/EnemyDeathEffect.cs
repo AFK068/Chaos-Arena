@@ -51,7 +51,8 @@ public sealed class EnemyDeathEffect : MonoBehaviour
     private IEnumerator DeathRoutine()
     {
         yield return SpriteSheetAnimator.PlayOnce(GetComponentInChildren<SpriteRenderer>(), deathFrames, fps);
-        yield return new WaitForSeconds(Mathf.Max(0f, lingerDuration));
+        float linger = TryGetComponent<EnemyHealth>(out var enemy) && enemy.IsBoss ? 0.3f : lingerDuration;
+        yield return new WaitForSeconds(Mathf.Max(0f, linger));
         Destroy(gameObject);
     }
 }
