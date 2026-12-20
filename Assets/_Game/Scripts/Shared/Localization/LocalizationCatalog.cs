@@ -71,6 +71,7 @@ namespace ChaosArena.Shared
         public const string BuffHalfHeart = "content.buff.half_heart";
         public const string BuffMaxHeart = "content.buff.max_heart";
         public const string ProjectileDefault = "content.projectile.default";
+        public const string ProjectileGladiator = "content.projectile.gladiator";
         public const string ProjectileFire = "content.projectile.fire";
         public const string ProjectileFrozen = "content.projectile.frozen";
         public const string ProjectilePiercing = "content.projectile.piercing";
@@ -95,7 +96,7 @@ namespace ChaosArena.Shared
         public static readonly IReadOnlyList<string> ProximityContentKeys = new[]
         {
             BuffFullHeart, BuffHalfHeart, BuffMaxHeart,
-            ProjectileDefault, ProjectileFire, ProjectileFrozen, ProjectilePiercing, ProjectilePoisonous,
+            ProjectileDefault, ProjectileGladiator, ProjectileFire, ProjectileFrozen, ProjectilePiercing, ProjectilePoisonous,
             ItemArmorAmulet, ItemCursedHourglass, ItemDeathMask, ItemTrackersLens, ItemHollowVein,
             ItemLeechFang, ItemQuickHands, ItemScrollOfSplitting, ItemShardOfRage, ItemSwiftLegs,
             ItemVoidCarapace, ItemVoodoo,
@@ -192,6 +193,7 @@ namespace ChaosArena.Shared
                 [BuffHalfHeart] = new("Half a Heart\n\nStill beats.\nJust not as loud.\n\nRestores half a heart", "Половина сердца\n\nВсё ещё бьётся.\nПросто тише.\n\nВосстанавливает полсердца", "Yarım Kalp\n\nHâlâ atıyor.\nSadece daha sessiz.\n\nYarım kalbi yeniler"),
                 [BuffMaxHeart] = new("Room for More\n\nThe body adapts.\nSo does the will to survive.\n\n+1 max heart (up to 5)", "Место для большего\n\nТело приспосабливается.\nКак и воля выжить.\n\n+1 к максимуму сердец (до 5)", "Daha Fazlasına Yer\n\nBeden uyum sağlar.\nHayatta kalma isteği de.\n\nAzami kalp +1 (en çok 5)"),
                 [ProjectileDefault] = new("Iron Will\n\nNo element. No trick.\nJust the shot, and whoever is in the way.\n\nStandard projectiles", "Железная воля\n\nБез стихии. Без трюков.\nТолько выстрел и тот, кто встал на пути.\n\nОбычные снаряды", "Demir İrade\n\nElement yok. Hile yok.\nSadece atış ve yolundaki kişi.\n\nStandart mermiler"),
+                [ProjectileGladiator] = new("Gladiator's Bolt\n\nStandard ally projectile", "Выстрел гладиатора\n\nОбычный снаряд союзника", "Gladyatörün Atışı\n\nMüttefikin standart mermisi"),
                 [ProjectileFire] = new("Ember Flask\n\nThe fire does not ask permission.\nIt simply continues.\n\nShots burn enemies over time", "Колба углей\n\nОгонь не спрашивает разрешения.\nОн просто не останавливается.\n\nСнаряды поджигают врагов", "Kor Şişesi\n\nAteş izin istemez.\nSadece sürer.\n\nMermiler düşmanları yakar"),
                 [ProjectileFrozen] = new("Shard of Stillness\n\nTime does not freeze.\nOnly the things caught inside it do.\n\nShots slow enemies", "Осколок покоя\n\nВремя не замирает.\nЗамирает лишь то, что в нём поймано.\n\nСнаряды замедляют врагов", "Durgunluk Parçası\n\nZaman donmaz.\nYalnızca içinde yakalananlar donar.\n\nMermiler yavaşlatır"),
                 [ProjectilePiercing] = new("Phase Round\n\nThe wall did not stop it.\nNeither did the man behind it.\n\nShots pierce enemies", "Фазовый заряд\n\nСтена его не остановила.\nКак и человек за ней.\n\nСнаряды пробивают врагов", "Faz Mermisi\n\nDuvar onu durdurmadı.\nArkasındaki adam da.\n\nMermiler düşmanları deler"),

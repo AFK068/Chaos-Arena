@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92172fe3e6264632adac249146d5a2b9, type: 3}
+  m_Name: GladiatorBolt
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileDefinition
+  contentKey: content.projectile.gladiator
+  labelText: Gladiator's Bolt\n\nStandard ally projectile
+  frames:
+  - {fileID: -7191590243321321034, guid: 9b73b33d6508047f0a393537a1b51726, type: 3}
+  - {fileID: -3463065975594492902, guid: 9b73b33d6508047f0a393537a1b51726, type: 3}
+  - {fileID: -1138103493246115229, guid: 9b73b33d6508047f0a393537a1b51726, type: 3}
+  - {fileID: -173398645421005097, guid: 9b73b33d6508047f0a393537a1b51726, type: 3}
+  framesPerSecond: 7.5
+  speed: 10
+  lifeTime: 2
+  damage: 1
+  debuffType: 0
+  debuffDuration: 1
+  debuffPower: 0
+  debuffTickInterval: 0.5
+  debuffEffectPrefab: {fileID: 0}
+  piercing: 0
