@@ -3,6 +3,8 @@ using UnityEngine;
 
 public sealed class LootPool : ScriptableObject
 {
+    private const int MaxChestGap = 2;
+
     [Header("Chests and shops")]
     [SerializeField] private ProjectilePickup projectilePickup;
     [SerializeField] private ProjectileDefinition[] projectiles;
@@ -37,7 +39,40 @@ public sealed class LootPool : ScriptableObject
                 choices.Add(item);
 
         Shuffle(choices);
+        if (choices.Count <= 2) return choices;
+
+        // The chest takes the first two items. The editor preview uses the entire list.
+        var (first, second) = FindChestPair(choices, run);
+        (choices[0], choices[first]) = (choices[first], choices[0]);
+        (choices[1], choices[second]) = (choices[second], choices[1]);
         return choices;
+    }
+
+    private static (int first, int second) FindChestPair(List<GameObject> choices, GameManager run)
+    {
+        var rival = run.GladiatorInventory;
+        var removed = rival.WeakestWhenFull();
+        var scores = choices.ConvertAll(item =>
+        {
+            var key = item.GetComponent<ProximityLabel>().ContentKey;
+            return (hero: ItemRating.Score(key, run.PlayerInventory.Items),
+                    rival: ItemRating.Score(key, rival.Items, removed));
+        });
+
+        var closest = (0, 1);
+        int smallestGap = int.MaxValue;
+        for (int i = 0; i < scores.Count; i++)
+        for (int j = i + 1; j < scores.Count; j++)
+        {
+            // Either item can go to the hero, so both splits must be fair.
+            int gap = Mathf.Max(Mathf.Abs(scores[i].hero - scores[j].rival),
+                                Mathf.Abs(scores[j].hero - scores[i].rival));
+            if (gap <= MaxChestGap) return (i, j);
+            if (gap >= smallestGap) continue;
+            smallestGap = gap;
+            closest = (i, j);
+        }
+        return closest;
     }
 
     public static void Shuffle<T>(List<T> list)
