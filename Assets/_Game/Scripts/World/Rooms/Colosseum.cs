@@ -8,6 +8,8 @@ public sealed class Colosseum : MonoBehaviour
     [SerializeField] private Sprite[] flameFrames;
     [SerializeField] private SpriteRenderer eyelid;
     [SerializeField] private Spectator[] spectators;
+    [SerializeField] private Vector2 blinkInterval = new(0.15f, 0.65f);
+    [SerializeField] private float blinkDuration = 0.12f;
 
     [System.Serializable]
     private struct Spectator
@@ -21,6 +23,7 @@ public sealed class Colosseum : MonoBehaviour
     private float _skullTimer;
     private float _fireTimer;
     private int _frame;
+    private int _spectator;
 
     public void Initialize(FloorNode room)
     {
@@ -33,6 +36,8 @@ public sealed class Colosseum : MonoBehaviour
                 doors[i].Initialize((Direction)i, id.Value);
         }
         _skullTimer = _random.Next(25, 55) * 0.1f;
+        _crowdTimer = NextBlink();
+        _spectator = _random.Next(spectators.Length);
     }
 
     public void SetDoorsLocked(bool locked)
@@ -51,7 +56,7 @@ public sealed class Colosseum : MonoBehaviour
         _skullTimer -= dt;
         if (_fireTimer <= 0f) AnimateFire();
         if (_crowdTimer <= 0f) Blink();
-        if (_skullTimer <= 0f && doors[(int)Direction.North].gameObject.activeSelf)
+        if (skullEyes && _skullTimer <= 0f && doors[(int)Direction.North].gameObject.activeSelf)
         {
             skullEyes.SetActive(!skullEyes.activeSelf);
             _skullTimer = skullEyes.activeSelf ? _random.Next(30, 75) * 0.1f : 0.16f;
@@ -71,15 +76,19 @@ public sealed class Colosseum : MonoBehaviour
         }
     }
 
+    private float NextBlink() =>
+        Mathf.Lerp(blinkInterval.x, blinkInterval.y, (float)_random.NextDouble());
+
     private void Blink()
     {
         eyelid.enabled = !eyelid.enabled;
         if (eyelid.enabled)
         {
-            var spectator = spectators[_random.Next(spectators.Length)];
+            var spectator = spectators[_spectator];
+            _spectator = (_spectator + 1) % spectators.Length;
             eyelid.transform.localPosition = spectator.position;
             eyelid.sprite = spectator.closedEyes;
         }
-        _crowdTimer = eyelid.enabled ? 0.12f : _random.Next(15, 65) * 0.01f;
+        _crowdTimer = eyelid.enabled ? blinkDuration : NextBlink();
     }
 }
