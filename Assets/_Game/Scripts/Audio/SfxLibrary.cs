@@ -12,6 +12,8 @@ public enum SfxCue
     Coin,
     Chest,
     UiClick,
+    Gong,
+    Cast,
 }
 
 [Serializable]

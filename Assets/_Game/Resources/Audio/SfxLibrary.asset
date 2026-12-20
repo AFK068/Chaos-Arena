@@ -76,3 +76,17 @@ MonoBehaviour:
     minInterval: 0.05
     minPitch: 0.98
     maxPitch: 1.02
+  - cue: 9
+    clips:
+    - {fileID: 8300000, guid: bde079b26d4d146cfbe08df83ad64a95, type: 3}
+    volume: 1
+    minInterval: 0.05
+    minPitch: 1
+    maxPitch: 1
+  - cue: 10
+    clips:
+    - {fileID: 8300000, guid: ab1506861ead948369a0d8be4ae820fc, type: 3}
+    volume: 0.55
+    minInterval: 0.05
+    minPitch: 0.95
+    maxPitch: 1.05
