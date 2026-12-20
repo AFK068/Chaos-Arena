@@ -1,15 +1,23 @@
 using UnityEngine;
 
-public class HollowVeinPickup : MonoBehaviour, IPickupEffect
+public class HollowVeinPickup : MonoBehaviour, IEquipmentEffect
 {
+    public const int HealthCap = 4;
+    private const float Speed = 1.2f;
+
     public void OnPickup(GameObject player)
     {
         if (player.TryGetComponent<HollowVeinBuff>(out _)) return;
         player.AddComponent<HollowVeinBuff>();
-        var health = player.GetComponent<PlayerHealth>();
-        int newMax = Mathf.Clamp(health.MaxHealth, 2, 4);
-        if (newMax != health.MaxHealth) health.AddMaxHealth(newMax - health.MaxHealth);
-        player.GetComponent<PlayerMovement>().ModifyMoveSpeed(1.2f);
+        player.GetComponent<PlayerHealth>().ApplyMaxHealthCap(HealthCap);
+        player.GetComponent<PlayerMovement>().ModifyMoveSpeed(Speed);
+    }
+
+    public void OnDrop(GameObject player)
+    {
+        Destroy(player.GetComponent<HollowVeinBuff>());
+        player.GetComponent<PlayerHealth>().RemoveMaxHealthCap(HealthCap);
+        player.GetComponent<PlayerMovement>().ModifyMoveSpeed(1f / Speed);
     }
 }
 

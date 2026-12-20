@@ -18,6 +18,7 @@ public sealed class DeathMaskBuff : MonoBehaviour
     private void OnDestroy()
     {
         if (_health != null) _health.OnDamageTaken -= TriggerRage;
+        if (TryGetComponent<RageEffect>(out var rage) && rage.Source == _rage) rage.enabled = false;
     }
 
     private void TriggerRage()

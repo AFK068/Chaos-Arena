@@ -1,7 +1,9 @@
 using UnityEngine;
 
-public class CursedHourglassPickup : MonoBehaviour, IPickupEffect
+public class CursedHourglassPickup : MonoBehaviour, IEquipmentEffect
 {
+    public void OnDrop(GameObject player) => Destroy(player.GetComponent<CursedHourglassBuff>());
+
     public void OnPickup(GameObject player)
     {
         if (player.GetComponent<CursedHourglassBuff>() != null) return;

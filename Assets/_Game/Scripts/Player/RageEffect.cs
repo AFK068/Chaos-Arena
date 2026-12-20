@@ -23,6 +23,7 @@ public sealed class RageEffect : MonoBehaviour
     private PlayerShoot _shoot;
     private GameObject _visual;
     private float _endsAt;
+    public RageSettings Source { get; private set; }
 
     private void Awake()
     {
@@ -32,6 +33,7 @@ public sealed class RageEffect : MonoBehaviour
 
     public void Activate(RageSettings settings)
     {
+        Source = settings;
         enabled = true;
         _endsAt = Time.time + settings.duration;
         _movement.SetRageMultipliers(settings.speedMultiplier, settings.dashCooldownMultiplier);

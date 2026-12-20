@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-public class ArmorAmuletPickup : MonoBehaviour, IPickupEffect
+public class ArmorAmuletPickup : MonoBehaviour, IEquipmentEffect
 {
     [SerializeField] private float shieldDuration = 5f;
     [SerializeField] private float auraYOffset = -0.3f;
@@ -13,6 +13,8 @@ public class ArmorAmuletPickup : MonoBehaviour, IPickupEffect
         var buff = player.AddComponent<ArmorAmuletBuff>();
         buff.Init(shieldDuration, auraYOffset, auraPrefab);
     }
+
+    public void OnDrop(GameObject player) => Destroy(player.GetComponent<ArmorAmuletBuff>());
 }
 
 public class ArmorAmuletBuff : MonoBehaviour
@@ -37,7 +39,9 @@ public class ArmorAmuletBuff : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (_auraInstance != null) Destroy(_auraInstance);
         if (_health == null) return;
+        _health.RemoveShield();
         _health.OnDamageTaken -= OnDamageTaken;
         _health.OnShieldBroken -= DeactivateShield;
     }

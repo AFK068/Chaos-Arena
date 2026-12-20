@@ -1,7 +1,9 @@
 using UnityEngine;
 
-public class ShardOfRagePickup : MonoBehaviour, IPickupEffect
+public class ShardOfRagePickup : MonoBehaviour, IEquipmentEffect
 {
+    public void OnDrop(GameObject player) => Destroy(player.GetComponent<ShardOfRageBuff>());
+
     public void OnPickup(GameObject player)
     {
         if (player.GetComponent<ShardOfRageBuff>() != null) return;
@@ -23,13 +25,14 @@ public class ShardOfRageBuff : MonoBehaviour
         _shoot = GetComponent<PlayerShoot>();
         _health = GetComponent<PlayerHealth>();
         Room.EnemyKilled += OnKill;
-        _health.OnDamageTaken += OnDamage;
+        _health.OnDamageTaken += ResetStacks;
     }
 
     private void OnDestroy()
     {
+        ResetStacks();
         Room.EnemyKilled -= OnKill;
-        if (_health != null) _health.OnDamageTaken -= OnDamage;
+        if (_health != null) _health.OnDamageTaken -= ResetStacks;
     }
 
     private void OnKill()
@@ -39,7 +42,7 @@ public class ShardOfRageBuff : MonoBehaviour
         _shoot?.ModifyFireRate(1f / StackBonusFactor);
     }
 
-    private void OnDamage()
+    private void ResetStacks()
     {
         if (_stacks == 0) return;
         _shoot?.ModifyFireRate(Mathf.Pow(StackBonusFactor, _stacks));

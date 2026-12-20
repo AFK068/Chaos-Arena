@@ -23,6 +23,10 @@ public sealed class PlayerShoot : MonoBehaviour
 
     private Vector2 Aim => manualShootDir.sqrMagnitude >= 0.01f ? manualShootDir : mobileAutoAimDir;
     public bool IsShooting => Aim.sqrMagnitude >= 0.01f;
+    public float ShotsPerSecond => _rateBuff / fireRate;
+    public float DamageMultiplier => _damageMultiplier;
+    public int VolleySize => _spreadAngle.HasValue ? 3 : 1;
+    public const float SplitInterval = 2f;
     public DuelFighter Rival { get; set; }
 
     public void CeaseFire()
@@ -67,7 +71,14 @@ public sealed class PlayerShoot : MonoBehaviour
     {
         if (_spreadAngle.HasValue) return;
         _spreadAngle = spreadAngle;
-        ModifyFireRate(2f);
+        ModifyFireRate(SplitInterval);
+    }
+
+    public void DisableSplit()
+    {
+        if (!_spreadAngle.HasValue) return;
+        _spreadAngle = null;
+        ModifyFireRate(1f / SplitInterval);
     }
 
     public void SetRageFireRate(float multiplier) => _rateBuff = multiplier;

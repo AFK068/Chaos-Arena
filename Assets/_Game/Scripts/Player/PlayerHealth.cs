@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -17,10 +18,20 @@ public sealed class PlayerHealth : MonoBehaviour
     public event System.Action OnPlayerDied;
 
     public int CurrentHealth { get; private set; }
-    public int MaxHealth => maxHealth;
+    public int MaxHealth
+    {
+        get
+        {
+            int limit = maxHealth;
+            foreach (int cap in _healthCaps) limit = Mathf.Min(limit, cap * _healthScale);
+            return limit;
+        }
+    }
     public bool ShieldActive { get; private set; }
 
     private float _dodgeChance;
+    private int _healthScale = 1;
+    private readonly List<int> _healthCaps = new();
     private Color _baseColor;
     private Coroutine _flashCoroutine;
 
@@ -31,8 +42,7 @@ public sealed class PlayerHealth : MonoBehaviour
         if (playerRenderer != null) _baseColor = playerRenderer.color;
     }
 
-    public void AddDodgeChance(float amount) =>
-        _dodgeChance = Mathf.Max(_dodgeChance, Mathf.Clamp01(amount));
+    public void SetDodgeChance(float amount) => _dodgeChance = Mathf.Clamp01(amount);
 
     public void GrantShield() => ShieldActive = true;
     public void RemoveShield() => ShieldActive = false;
@@ -62,16 +72,18 @@ public sealed class PlayerHealth : MonoBehaviour
 
     public void Heal(int amount)
     {
-        if (CurrentHealth == 0 || amount <= 0 || CurrentHealth == maxHealth) return;
-        CurrentHealth = Mathf.Min(CurrentHealth + amount, maxHealth);
+        if (CurrentHealth == 0 || amount <= 0 || CurrentHealth == MaxHealth) return;
+        CurrentHealth = Mathf.Min(CurrentHealth + amount, MaxHealth);
         Changed?.Invoke();
     }
 
     public void PrepareForDuel()
     {
-        absoluteMaxHealth *= 3;
-        maxHealth *= 3;
-        CurrentHealth = maxHealth;
+        const int duelScale = 3;
+        absoluteMaxHealth *= duelScale;
+        maxHealth *= duelScale;
+        _healthScale *= duelScale;
+        CurrentHealth = MaxHealth;
         Changed?.Invoke();
     }
 
@@ -79,16 +91,20 @@ public sealed class PlayerHealth : MonoBehaviour
     {
         if (CurrentHealth == 0) return;
         maxHealth = Mathf.Clamp(maxHealth + amount, 1, absoluteMaxHealth);
-        CurrentHealth = Mathf.Clamp(CurrentHealth + amount, 1, maxHealth);
+        CurrentHealth = Mathf.Clamp(CurrentHealth + amount, 1, MaxHealth);
         Changed?.Invoke();
     }
 
     public void ApplyMaxHealthCap(int cap)
     {
-        absoluteMaxHealth = Mathf.Max(1, cap);
-        maxHealth = Mathf.Min(maxHealth, absoluteMaxHealth);
-        CurrentHealth = Mathf.Min(CurrentHealth, maxHealth);
+        _healthCaps.Add(Mathf.Max(1, cap));
+        CurrentHealth = Mathf.Min(CurrentHealth, MaxHealth);
         Changed?.Invoke();
+    }
+
+    public void RemoveMaxHealthCap(int cap)
+    {
+        if (_healthCaps.Remove(cap)) Changed?.Invoke();
     }
 
     private IEnumerator HitFlash()

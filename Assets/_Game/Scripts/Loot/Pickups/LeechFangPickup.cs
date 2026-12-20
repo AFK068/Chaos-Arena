@@ -1,7 +1,9 @@
 using UnityEngine;
 
-public class LeechFangPickup : MonoBehaviour, IPickupEffect
+public class LeechFangPickup : MonoBehaviour, IEquipmentEffect
 {
+    public void OnDrop(GameObject player) => Destroy(player.GetComponent<LeechFangBuff>());
+
     public void OnPickup(GameObject player)
     {
         if (player.GetComponent<LeechFangBuff>() != null) return;

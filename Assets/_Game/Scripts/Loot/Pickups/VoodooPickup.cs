@@ -1,9 +1,12 @@
 using UnityEngine;
 
-public class VoodooPickup : MonoBehaviour, IPickupEffect
+public class VoodooPickup : MonoBehaviour, IEquipmentEffect
 {
     [SerializeField] private int maxHealthCap = 4;
-    [SerializeField] private float damageMultiplier = 2f;
+    [SerializeField, Min(0.01f)] private float damageMultiplier = 2f;
+
+    public int MaxHealthCap => maxHealthCap;
+    public float DamageMultiplier => damageMultiplier;
 
     public void OnPickup(GameObject player)
     {
@@ -11,6 +14,13 @@ public class VoodooPickup : MonoBehaviour, IPickupEffect
         player.AddComponent<VoodooBuff>();
         player.GetComponent<PlayerHealth>().ApplyMaxHealthCap(maxHealthCap);
         player.GetComponent<PlayerShoot>().ModifyProjectileDamage(damageMultiplier);
+    }
+
+    public void OnDrop(GameObject player)
+    {
+        Destroy(player.GetComponent<VoodooBuff>());
+        player.GetComponent<PlayerHealth>().RemoveMaxHealthCap(maxHealthCap);
+        player.GetComponent<PlayerShoot>().ModifyProjectileDamage(1f / damageMultiplier);
     }
 }
 
