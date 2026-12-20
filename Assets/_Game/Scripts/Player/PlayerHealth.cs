@@ -23,8 +23,8 @@ public sealed class PlayerHealth : MonoBehaviour
         get
         {
             int limit = maxHealth;
-            foreach (int cap in _healthCaps) limit = Mathf.Min(limit, cap * _healthScale);
-            return limit;
+            foreach (int cap in _healthCaps) limit = Mathf.Min(limit, cap);
+            return limit * _healthScale;
         }
     }
     public bool ShieldActive { get; private set; }
@@ -77,12 +77,21 @@ public sealed class PlayerHealth : MonoBehaviour
         Changed?.Invoke();
     }
 
-    public void PrepareForDuel()
+    public void PrepareForDuel() => Restore(3);
+
+    public void FinishDuel()
     {
-        const int duelScale = 3;
-        absoluteMaxHealth *= duelScale;
-        maxHealth *= duelScale;
-        _healthScale *= duelScale;
+        if (ShieldActive)
+        {
+            RemoveShield();
+            OnShieldBroken?.Invoke();
+        }
+        Restore(1);
+    }
+
+    private void Restore(int scale)
+    {
+        _healthScale = scale;
         CurrentHealth = MaxHealth;
         Changed?.Invoke();
     }

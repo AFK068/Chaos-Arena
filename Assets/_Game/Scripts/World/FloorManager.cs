@@ -67,11 +67,20 @@ public class FloorManager : MonoBehaviour
     {
         _tutorialShownForFloor = false;
         foreach (var room in _rooms.Values)
-            if (room != null) Destroy(room.gameObject);
+        {
+            if (room == null) continue;
+            room.gameObject.SetActive(false);
+            Destroy(room.gameObject);
+        }
         _rooms.Clear();
         BossRoom = null;
+        _currentRoom = null;
 
-        if (_runtimeRoot != null) Destroy(_runtimeRoot.gameObject);
+        if (_runtimeRoot != null)
+        {
+            _runtimeRoot.gameObject.SetActive(false);
+            Destroy(_runtimeRoot.gameObject);
+        }
         _runtimeRoot = new GameObject("FloorRuntime").transform;
         _runtimeRoot.SetParent(transform, false);
 
@@ -98,11 +107,13 @@ public class FloorManager : MonoBehaviour
             _rooms[node.id] = room;
         }
 
+        Physics2D.SyncTransforms();
         AstarPath.active.Scan();
         minimap.BuildMinimap(_nodes);
 
         var startRoom = _rooms[0];
         player.position = startRoom.Center;
+        player.GetComponent<Rigidbody2D>().position = startRoom.Center;
         cameraFollow.SnapToRoom(startRoom.Center);
         EnterRoom(startRoom);
         ShowFirstRoomTutorial(startRoom);
@@ -112,6 +123,7 @@ public class FloorManager : MonoBehaviour
     {
         CurrentFloor++;
         GameManager.Instance.CurrentRun.Floor = CurrentFloor;
+        GameManager.Instance.CurrentRun.Result = DuelResult.None;
         GenerateFloor();
     }
 

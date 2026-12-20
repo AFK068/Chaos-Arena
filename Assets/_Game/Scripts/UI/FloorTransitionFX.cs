@@ -97,9 +97,9 @@ public class FloorTransitionFX : MonoBehaviour
         return img;
     }
 
-    public void Play(int floor, System.Action onMidpoint)
+    public void Play(int floor, System.Action onMidpoint, System.Action onComplete = null)
     {
-        StartCoroutine(Routine(floor, onMidpoint, fadeIn: true));
+        StartCoroutine(Routine(floor, onMidpoint, true, onComplete));
     }
 
     public void PlayFromBlack(int floor, System.Action onMidpoint)
@@ -109,7 +109,7 @@ public class FloorTransitionFX : MonoBehaviour
         StartCoroutine(Routine(floor, onMidpoint, fadeIn: false));
     }
 
-    private IEnumerator Routine(int floor, System.Action onMidpoint, bool fadeIn = true)
+    private IEnumerator Routine(int floor, System.Action onMidpoint, bool fadeIn, System.Action onComplete = null)
     {
         _monster.rectTransform.anchoredPosition = new Vector2(-9999f, 0f);
         _player.rectTransform.anchoredPosition = new Vector2(-9999f, 0f);
@@ -159,6 +159,7 @@ public class FloorTransitionFX : MonoBehaviour
 
         yield return Fade(1f, 0f);
         _canvasGroup.blocksRaycasts = false;
+        onComplete?.Invoke();
     }
 
     private void SetSprite(Image img, Sprite[] frames, int index)

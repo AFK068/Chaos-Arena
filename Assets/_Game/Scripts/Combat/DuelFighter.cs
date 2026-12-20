@@ -65,6 +65,19 @@ public sealed class DuelFighter : MonoBehaviour, IDamageable
         Movement.SetLocked(true);
     }
 
+    public void ReturnToRun()
+    {
+        _gun.Rival = null;
+        _gun.enabled = true;
+        Movement.Slow(1f, 0f);
+        Movement.RefillDashCharges();
+        Movement.SetLocked(false);
+        Health.FinishDuel();
+        if (TryGetComponent<RageEffect>(out var rage)) rage.enabled = false;
+        if (TryGetComponent<MobileControlsController>(out var touch)) touch.BindDuel(null);
+        Destroy(this);
+    }
+
     private void Update()
     {
         if (!Fighting || Time.timeScale == 0f) return;

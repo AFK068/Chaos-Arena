@@ -70,20 +70,40 @@ public sealed class BossDuel : MonoBehaviour
     {
         if (!_hero.Fighting) return;
         StopAllCoroutines();
+        _hero.Health.OnPlayerDied -= Lose;
+        _rival.Health.OnPlayerDied -= Win;
         var run = GameManager.Instance.CurrentRun;
         run.Result = result;
-        run.StopTimer();
         _hero.Stop();
         _rival.Stop();
         _gladiator.StandDown();
-        if (result == DuelResult.Victory) _gladiator.Leave();
-        _hud.gameObject.SetActive(false);
-        StartCoroutine(ShowResult());
+        if (result == DuelResult.Victory)
+        {
+            _gladiator.Leave();
+            _hud.Announce(LocalizationService.GetText("duel.victory"));
+        }
+        else
+        {
+            run.StopTimer();
+            _hud.gameObject.SetActive(false);
+        }
+        StartCoroutine(ShowResult(result));
     }
 
-    private IEnumerator ShowResult()
+    private IEnumerator ShowResult(DuelResult result)
     {
         yield return new WaitForSeconds(1.2f);
-        GameManager.Instance.GoToGameOver();
+        if (result == DuelResult.Defeat)
+        {
+            GameManager.Instance.GoToGameOver();
+            yield break;
+        }
+
+        Destroy(_hud.gameObject);
+        _hero.ReturnToRun();
+        var floor = FloorManager.Instance;
+        yield return new WaitForSeconds(SpawnEffect.Play(transform.position, 2f));
+        Instantiate(floor.PortalPrefab, transform.position, Quaternion.identity, FloorManager.RuntimeRoot);
+        PickupNotificationUI.Show(() => LocalizationService.FormatText("duel.portal", floor.CurrentFloor + 1));
     }
 }

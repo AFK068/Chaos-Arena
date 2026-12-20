@@ -76,7 +76,7 @@ public class PauseMenu : MonoBehaviour
             if (FloorTransitionFX.Instance != null && FloorTransitionFX.Instance.IsPlaying) return;
             var boss = FloorManager.Instance.BossRoom;
             if (boss == null || wallet.GetComponent<PlayerHealth>().CurrentHealth <= 0 ||
-                GameManager.Instance.CurrentRun.Result != DuelResult.None) return;
+                GameManager.Instance.CurrentRun.Result == DuelResult.Defeat) return;
             _inventory.Open(wallet.gameObject, boss);
             if (_isPaused) pausePanel.SetActive(false);
             else SetSimulationPaused(true);
