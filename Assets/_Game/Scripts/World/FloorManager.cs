@@ -38,6 +38,7 @@ public class FloorManager : MonoBehaviour
 
     private List<FloorNode> _nodes;
     private readonly Dictionary<int, Room> _rooms = new();
+    private readonly BossRotation _bosses = new();
     private Room _currentRoom;
     private bool _transitioning;
     private bool _tutorialShownForFloor;
@@ -81,7 +82,9 @@ public class FloorManager : MonoBehaviour
 
         foreach (var node in _nodes)
         {
-            node.data = ActivePool.GetRandom(node.type);
+            node.data = node.type == RoomType.Boss
+                ? _bosses.Next(ActivePool.bossRooms)
+                : ActivePool.GetRandom(node.type);
             if (node.data?.roomPrefab == null)
             {
                 Debug.LogWarning($"FloorManager: нет prefab для типа {node.type} на этаже {CurrentFloor}");
