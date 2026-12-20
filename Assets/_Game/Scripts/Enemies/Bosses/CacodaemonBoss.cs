@@ -111,7 +111,9 @@ public sealed class CacodaemonBoss : MonoBehaviour
         var prefab = commonMobPrefabs[Random.Range(0, commonMobPrefabs.Length)];
         if (prefab == null || !EnemyAI.TryPatrolPoint(transform.position, summonRadius, out var point)) return;
 
+        if (Physics2D.Linecast(transform.position, point, LayerMask.GetMask("Walls"))) return;
         SpawnEffect.Play(point);
-        Instantiate(prefab, point, Quaternion.identity, FloorManager.RuntimeRoot);
+        var mob = Instantiate(prefab, point, Quaternion.identity, FloorManager.RuntimeRoot);
+        FloorManager.CurrentRoom?.RegisterSummon(mob.GetComponent<EnemyHealth>());
     }
 }

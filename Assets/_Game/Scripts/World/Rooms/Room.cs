@@ -100,6 +100,12 @@ public class Room : MonoBehaviour
         else ClearRoom();
     }
 
+    public void RegisterSummon(EnemyHealth enemy)
+    {
+        _aliveEnemies++;
+        enemy.Died += OnEnemyDied;
+    }
+
     private void OnEnemyDied()
     {
         if (--_aliveEnemies == 0) ClearRoom();
