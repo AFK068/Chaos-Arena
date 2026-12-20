@@ -47,7 +47,8 @@ public sealed class MerchantController : MonoBehaviour, IInteractable
     private bool _refreshed;
     private ProximityLabel _label;
     private Collider2D _range;
-    private readonly List<(GameObject drop, Vector3 position, bool extra)> _stock = new();
+    private readonly List<(GameObject drop, RunSave.Offer offer)> _stock = new();
+    private RunSave _save;
     private List<Object> _upgrades;
     private List<Object> _extras;
     private Room _room;
@@ -61,6 +62,12 @@ public sealed class MerchantController : MonoBehaviour, IInteractable
         _rb = GetComponent<Rigidbody2D>();
         _label = GetComponent<ProximityLabel>();
         _range = System.Array.Find(GetComponents<Collider2D>(), c => c.isTrigger);
+        _save = FloorManager.Instance.Checkpoint;
+        if (_save.shopClosed)
+        {
+            HandleRoomLeft();
+            return;
+        }
         _label.Hint = RefreshHint;
         SpawnItems();
         StartCoroutine(WanderRoutine());
@@ -84,6 +91,8 @@ public sealed class MerchantController : MonoBehaviour, IInteractable
 
         foreach (var slot in _stock) Destroy(slot.drop);
         _stock.Clear();
+        _save.shopClosed = true;
+        _save.stock.Clear();
 
         StartCoroutine(SpawnSkeletonRoutine());
     }
@@ -92,8 +101,16 @@ public sealed class MerchantController : MonoBehaviour, IInteractable
     {
         yield return new WaitForSeconds(skeletonSpawnDelay);
 
-        if (skeletonPrefab != null)
-            Instantiate(skeletonPrefab, transform.position, Quaternion.identity, FloorManager.RuntimeRoot);
+        if (skeletonPrefab != null && !_save.skeletonDefeated)
+        {
+            var skeleton = Instantiate(skeletonPrefab, transform.position, Quaternion.identity, FloorManager.RuntimeRoot);
+            var save = _save;
+            skeleton.GetComponent<EnemyHealth>().Died += () =>
+            {
+                save.skeletonDefeated = true;
+                FloorManager.Instance.RequestSave();
+            };
+        }
 
         Destroy(gameObject);
     }
@@ -103,7 +120,7 @@ public sealed class MerchantController : MonoBehaviour, IInteractable
         get
         {
             if (_isDead || _refreshed || _stock.Count == 0) return false;
-            int extras = _stock.Exists(slot => slot.extra) ? 1 : 0;
+            int extras = _stock.Exists(slot => slot.offer.extra) ? 1 : 0;
             return _extras.Count >= extras && _upgrades.Count >= _stock.Count - extras;
         }
     }
@@ -134,14 +151,15 @@ public sealed class MerchantController : MonoBehaviour, IInteractable
             return;
         }
 
-        _refreshed = true;
+        _save.shopRefreshed = _refreshed = true;
         for (int i = 0; i < _stock.Count; i++)
         {
-            var (drop, position, extra) = _stock[i];
+            var (drop, offer) = _stock[i];
             drop.SetActive(false);
             Destroy(drop);
-            _stock[i] = (SpawnItem(position, extra), position, extra);
+            _stock[i] = Roll(offer.position, offer.extra);
         }
+        SaveStock();
         AudioManager.Instance?.PlaySfx(SfxCue.Coin);
         LabelUI.Instance.Refresh(_label);
     }
@@ -153,6 +171,18 @@ public sealed class MerchantController : MonoBehaviour, IInteractable
         LootPool.Shuffle(_upgrades);
         LootPool.Shuffle(_extras);
 
+        if (_save.shopReady)
+        {
+            _refreshed = _save.shopRefreshed;
+            foreach (var offer in _save.stock)
+            {
+                var item = LootPool.Shared.Find(offer.id);
+                (offer.extra ? _extras : _upgrades).Remove(item);
+                _stock.Add((SpawnItem(item, offer.position, offer.price), offer));
+            }
+            return;
+        }
+
         int upgrades = Mathf.Min(2, _upgrades.Count);
         int count = upgrades + (_extras.Count > 0 ? 1 : 0);
         for (int i = 0; i < count; i++)
@@ -160,16 +190,30 @@ public sealed class MerchantController : MonoBehaviour, IInteractable
             float x = (i - (count - 1) * 0.5f) * columnSpacing;
             var position = _origin + (Vector3)gridOffset + Vector3.right * x;
             bool extra = i == upgrades;
-            _stock.Add((SpawnItem(position, extra), position, extra));
+            _stock.Add(Roll(position, extra));
         }
+        SaveStock();
     }
 
-    private GameObject SpawnItem(Vector3 position, bool extra)
+    private void SaveStock()
+    {
+        _save.shopReady = true;
+        _save.stock = _stock.ConvertAll(slot => slot.offer);
+        FloorManager.Instance.RequestSave();
+    }
+
+    private (GameObject, RunSave.Offer) Roll(Vector3 position, bool extra)
     {
         var pool = extra ? _extras : _upgrades;
         var item = pool[0];
         pool.RemoveAt(0);
         int price = extra ? Random.Range(10, 16) : Random.Range(25, 51);
+        var offer = new RunSave.Offer { id = item.name, position = position, extra = extra, price = price };
+        return (SpawnItem(item, position, price), offer);
+    }
+
+    private GameObject SpawnItem(Object item, Vector3 position, int price)
+    {
         var go = LootPool.Shared.Spawn(item, position);
         // Одинаковая зона покупки для спрайтов разного масштаба.
         go.GetComponent<CircleCollider2D>().radius = ItemRadius / go.transform.lossyScale.x;
@@ -181,6 +225,7 @@ public sealed class MerchantController : MonoBehaviour, IInteractable
             if (item is ProjectileDefinition shot)
                 GameManager.Instance.PlayerInventory.RememberPurchase(shot);
             _stock.RemoveAll(slot => slot.drop == go);
+            SaveStock();
             LabelUI.Instance.Refresh(_label);
             if (price > 0 && coinPrefab != null)
                 StartCoroutine(ShowPayment(go.transform.position));
