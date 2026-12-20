@@ -21,11 +21,14 @@ public sealed class BossTrapSpawner : MonoBehaviour
         if (Time.time < _nextSpawn) return;
         _nextSpawn = Time.time + spawnInterval;
 
-        var player = FloorManager.Player;
+        var player = FloorManager.ClosestFighter(transform.position);
         if (player == null || trapPrefabs == null || trapPrefabs.Length == 0) return;
 
         var prefab = trapPrefabs[Random.Range(0, trapPrefabs.Length)];
-        Vector3 position = player.position + (Vector3)(Random.insideUnitCircle * spawnRadius);
+        Vector3 offset = Random.insideUnitCircle * spawnRadius;
+        Vector3 position = player.position + offset;
+        if (Physics2D.OverlapPoint(position, LayerMask.GetMask("Walls")))
+            position = player.position - offset;
         if (prefab != null) StartCoroutine(Spawn(prefab, position));
     }
 

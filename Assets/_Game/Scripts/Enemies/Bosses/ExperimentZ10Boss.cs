@@ -41,10 +41,11 @@ public sealed class ExperimentZ10Boss : MonoBehaviour
         _motor = GetComponent<BossMotor>();
         _contact = GetComponent<ContactDamage>();
         _body = GetComponent<Collider2D>();
-        _player = FloorManager.Player?.GetComponent<Collider2D>();
-
-        while (_player != null)
+        while (FloorManager.Player != null)
         {
+            var target = FloorManager.ClosestFighter(transform.position);
+            if (_player == null || _player.transform != target)
+                _player = target.GetComponent<Collider2D>();
             float distance = _body.Distance(_player).distance;
             if (!_contact.CoolingDown && Time.time >= _meleeUntil)
             {

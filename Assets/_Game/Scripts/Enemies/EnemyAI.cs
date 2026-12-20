@@ -13,7 +13,6 @@ public sealed class EnemyAI : MonoBehaviour
 
     private AIPath _path;
     private EnemyStatusEffects _effects;
-    private Transform _player;
     private Vector3 _origin;
     private Vector3 _patrolPoint;
     private bool _chasing;
@@ -22,7 +21,6 @@ public sealed class EnemyAI : MonoBehaviour
     {
         _path = GetComponent<AIPath>();
         _effects = GetComponent<EnemyStatusEffects>();
-        _player = FloorManager.Player;
         _origin = _patrolPoint = transform.position;
     }
 
@@ -30,9 +28,10 @@ public sealed class EnemyAI : MonoBehaviour
 
     private void Update()
     {
-        if (_player == null) return;
+        var target = FloorManager.ClosestFighter(transform.position);
+        if (target == null) return;
 
-        bool chase = alwaysChase || (_player.position - transform.position).sqrMagnitude <= aggroRange * aggroRange;
+        bool chase = alwaysChase || (target.position - transform.position).sqrMagnitude <= aggroRange * aggroRange;
         if (!chase && (_chasing || (transform.position - _patrolPoint).sqrMagnitude < 0.25f))
         {
             Vector3 center = canLeavePatrolArea ? transform.position : _origin;
@@ -41,7 +40,7 @@ public sealed class EnemyAI : MonoBehaviour
 
         _chasing = chase;
         _path.maxSpeed = (chase ? chaseSpeed : patrolSpeed) * _effects.SpeedMultiplier;
-        _path.destination = chase ? _player.position : _patrolPoint;
+        _path.destination = chase ? target.position : _patrolPoint;
     }
 
     public static bool TryPatrolPoint(Vector3 center, float radius, out Vector3 point)

@@ -91,7 +91,7 @@ public sealed class CacodaemonBoss : MonoBehaviour
             Summon();
         }
 
-        var player = FloorManager.Player;
+        var player = FloorManager.ClosestFighter(transform.position);
         if (_phase == Phase.Tired || player == null) return;
         if (_phase == Phase.Enrage)
         {

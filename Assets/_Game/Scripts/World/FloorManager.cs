@@ -26,6 +26,15 @@ public class FloorManager : MonoBehaviour
     public static Transform RuntimeRoot => Instance != null ? Instance._runtimeRoot : null;
     public static Room CurrentRoom => Instance != null ? Instance._currentRoom : null;
 
+    public static Transform ClosestFighter(Vector3 position)
+    {
+        var hero = Player;
+        var ally = CurrentRoom?.Ally;
+        if (hero == null || ally == null || !ally.isActiveAndEnabled) return hero;
+        return (ally.transform.position - position).sqrMagnitude < (hero.position - position).sqrMagnitude
+            ? ally.transform : hero;
+    }
+
     private List<FloorNode> _nodes;
     private readonly Dictionary<int, Room> _rooms = new();
     private Room _currentRoom;

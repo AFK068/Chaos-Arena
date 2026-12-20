@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class HazardZone : MonoBehaviour
@@ -10,7 +11,8 @@ public class HazardZone : MonoBehaviour
     [SerializeField] private float fallbackLifetime = 2f;
     [SerializeField] private float postArmLifetime = 0.5f;
 
-    private float _nextDamageTime;
+    private readonly Dictionary<PlayerHealth, float> _nextHit = new();
+    private float _armedAt;
     private Coroutine _lifetime;
 
     private void OnEnable() => ArmAfterDelay(armDelay);
@@ -18,7 +20,8 @@ public class HazardZone : MonoBehaviour
     public void ArmAfterDelay(float delay)
     {
         delay = Mathf.Max(0f, delay);
-        _nextDamageTime = Time.time + delay;
+        _armedAt = Time.time + delay;
+        _nextHit.Clear();
         if (!autoDestroyAfterAnimation) return;
 
         float lifetime = fallbackLifetime;
@@ -35,9 +38,10 @@ public class HazardZone : MonoBehaviour
 
     private void TryDamage(Collider2D other)
     {
-        if (!isActiveAndEnabled || Time.time < _nextDamageTime) return;
+        if (!isActiveAndEnabled || Time.time < _armedAt) return;
         if (!other.TryGetComponent<PlayerHealth>(out var player)) return;
-        _nextDamageTime = Time.time + Mathf.Max(0.01f, damageCooldown);
+        if (_nextHit.TryGetValue(player, out var ready) && Time.time < ready) return;
+        _nextHit[player] = Time.time + Mathf.Max(0.01f, damageCooldown);
         player.TakeDamage(damage);
     }
 

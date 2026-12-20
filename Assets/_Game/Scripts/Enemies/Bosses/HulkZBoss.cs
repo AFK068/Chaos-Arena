@@ -50,14 +50,15 @@ public sealed class HulkZBoss : MonoBehaviour
             float chargeAt = Time.time + chargeInterval;
             while (Time.time < chargeAt || FloorManager.Player == null)
             {
-                if (FloorManager.Player != null) Follow(FloorManager.Player.position);
+                var target = FloorManager.ClosestFighter(transform.position);
+                if (target != null) Follow(target.position);
                 yield return null;
             }
 
             // Направление фиксируется до замаха, чтобы игрок успел увернуться.
             _traps.enabled = false;
             _motor.Stop();
-            Vector2 direction = FloorManager.Player.position - transform.position;
+            Vector2 direction = FloorManager.ClosestFighter(transform.position).position - transform.position;
             _motor.Face(direction.x);
             PlayAttack();
             yield return new WaitForSeconds(chargeWindupDuration);
