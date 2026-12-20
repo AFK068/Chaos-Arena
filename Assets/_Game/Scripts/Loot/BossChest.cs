@@ -10,6 +10,8 @@ public sealed class BossChest : MonoBehaviour
 
     public void Reveal()
     {
+        FloorManager.Instance.Checkpoint.medalsRevealed = true;
+        FloorManager.Instance.RequestSave();
         crown.SetActive(false);
         PickupNotificationUI.Show("duel.choose");
         var left = Drop(Duel.Rewards.leftMove, -2.4f);

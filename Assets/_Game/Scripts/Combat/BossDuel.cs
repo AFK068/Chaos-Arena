@@ -17,22 +17,39 @@ public sealed class BossDuel : MonoBehaviour
         _gladiator = room.Ally;
         foreach (var hazard in FloorManager.RuntimeRoot.GetComponentsInChildren<HazardZone>())
             hazard.enabled = false;
-        StartCoroutine(SpawnChest());
+        var move = FloorManager.Instance.Checkpoint.duelMove;
+        if (string.IsNullOrEmpty(move))
+        {
+            StartCoroutine(SpawnChest());
+            return;
+        }
+        Choosing = true;
+        if (move == Rewards.leftMove.key) Choose(Rewards.leftMove, Rewards.rightMove);
+        else Choose(Rewards.rightMove, Rewards.leftMove);
     }
 
     private IEnumerator SpawnChest()
     {
         Vector3 center = transform.position;
         yield return new WaitForSeconds(SpawnEffect.Play(center, 2f));
-        var chest = Instantiate(FloorManager.Instance.BossChestPrefab, center, Quaternion.identity, FloorManager.RuntimeRoot);
+        var floor = FloorManager.Instance;
+        var chest = Instantiate(floor.BossChestPrefab, center, Quaternion.identity, FloorManager.RuntimeRoot);
         chest.GetComponent<BossChest>().Duel = this;
         Choosing = true;
+        if (floor.Checkpoint.medalsRevealed)
+        {
+            chest.GetComponent<BossChest>().Reveal();
+            Destroy(chest);
+        }
     }
 
     public void Choose(BossMove heroMove, BossMove rivalMove)
     {
         if (!Choosing) return;
         Choosing = false;
+        var floor = FloorManager.Instance;
+        floor.Checkpoint.duelMove = heroMove.key;
+        floor.SaveCheckpoint();
         PickupNotificationUI.Hide();
         _hero = FloorManager.Player.gameObject.AddComponent<DuelFighter>();
         _rival = _gladiator.gameObject.AddComponent<DuelFighter>();
@@ -79,6 +96,10 @@ public sealed class BossDuel : MonoBehaviour
         _gladiator.StandDown();
         if (result == DuelResult.Victory)
         {
+            var save = FloorManager.Instance.Checkpoint;
+            save.victory = true;
+            save.elapsed = run.Duration;
+            save.Write();
             _gladiator.Leave();
             _hud.Announce(LocalizationService.GetText("duel.victory"));
         }
@@ -102,6 +123,7 @@ public sealed class BossDuel : MonoBehaviour
         Destroy(_hud.gameObject);
         _hero.ReturnToRun();
         var floor = FloorManager.Instance;
+        floor.RequestSave();
         yield return new WaitForSeconds(SpawnEffect.Play(transform.position, 2f));
         Instantiate(floor.PortalPrefab, transform.position, Quaternion.identity, FloorManager.RuntimeRoot);
         PickupNotificationUI.Show(() => LocalizationService.FormatText("duel.portal", floor.CurrentFloor + 1));
