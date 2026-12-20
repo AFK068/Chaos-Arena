@@ -17,6 +17,11 @@ public sealed class PickupNotificationUI : MonoBehaviour
     private Coroutine _routine;
     private System.Func<string> _message;
 
+    public static void Hide()
+    {
+        if (_instance != null) _instance._canvasGroup.alpha = 0f;
+    }
+
     public static void Show(string key)
     {
         if (!string.IsNullOrWhiteSpace(key) && LocalizationCatalog.HasKey(key))

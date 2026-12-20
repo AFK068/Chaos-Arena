@@ -58,9 +58,40 @@ public class Room : MonoBehaviour
         if (State != RoomState.Unvisited) return;
         State = RoomState.Active;
 
-        if (Node.type == RoomType.Boss)
-            FloorManager.Instance.CameraFollowRef?.Shake(1.5f, 0.15f);
+        if (Node.type == RoomType.Boss && gladiatorPrefab != null)
+        {
+            arena.SetDoorsLocked(true);
+            StartCoroutine(StartArenaFight());
+            return;
+        }
 
+        SpawnEnemies();
+    }
+
+    public Vector2 GladiatorLanding(Vector2 entry)
+    {
+        Vector2 inward = (Vector2)Center - entry;
+        // С боковых входов значки над гладиатором должны оставаться выше героя.
+        return Mathf.Abs(inward.x) > Mathf.Abs(inward.y)
+            ? entry + Vector2.up * 1.65f + inward.normalized * 0.9f
+            : entry + Vector2.right * 1.8f;
+    }
+
+    private IEnumerator StartArenaFight()
+    {
+        PickupNotificationUI.Hide();
+        Vector2 landing = GladiatorLanding(FloorManager.Player.position);
+        yield return new WaitForSeconds(0.5f);
+
+        Ally = Instantiate(gladiatorPrefab, landing, Quaternion.identity, FloorManager.RuntimeRoot);
+        yield return Ally.Arrive((Vector2)Center - landing, GameManager.Instance.GladiatorInventory);
+        SpawnEffect.Play(Center, 2.5f);
+        yield return new WaitForSeconds(0.45f);
+        SpawnEnemies();
+    }
+
+    private void SpawnEnemies()
+    {
         bool needsClearing = Node.type is RoomType.Normal or RoomType.Boss or RoomType.Gauntlet;
         if (needsClearing && _spawner != null)
             _aliveEnemies = _spawner.Spawn(Node.data, OnEnemyDied);
