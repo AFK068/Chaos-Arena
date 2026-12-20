@@ -77,6 +77,7 @@ public sealed class ChestChoiceTests
                 Assert.That(item.GetComponent<InteractablePickup>(), Is.Not.Null, item.name);
                 Assert.That(item.GetComponent<ProximityLabel>(), Is.Not.Null, item.name);
                 Assert.That(item.GetComponent<IPickupEffect>(), Is.Not.Null, item.name);
+                Assert.That(item.GetComponent<SpriteRenderer>().sprite, Is.Not.Null, item.name);
             }
         }
         finally { Object.DestroyImmediate(run.gameObject); }
